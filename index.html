@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뮤트 스튜디오 — 무료 사진 노란기 제거 · 무채색 스튜디오 보정</title>
+<meta name="description" content="뮤트 스튜디오는 사진을 올리면 브라우저에서 바로 노란기를 빼고 순수 블랙·무채색 스튜디오 그레이로 보정해 주는 무료 온라인 사진 도구입니다. 배경 교체·수평·선명도 조절까지 무료, 사진은 서버로 전송되지 않고 100% 내 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="뮤트 스튜디오, 사진 노란기 제거, 무채색 보정, 스튜디오 그레이, 사진 배경 바꾸기, 무료 사진 보정, 사진 색온도 보정, 제품 사진 보정">
+<meta name="author" content="Mute Studio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#141416">
+<link rel="canonical" href="https://mute-studio.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23b8b9bc%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2738%27%20font-weight%3D%27800%27%20text-anchor%3D%27middle%27%20fill%3D%27%23141416%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="뮤트 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="뮤트 스튜디오 — 무료 사진 노란기 제거 · 무채색 스튜디오 보정">
+<meta property="og:description" content="사진을 올리면 브라우저에서 바로 노란기를 빼고 순수 블랙·무채색 스튜디오 그레이로 보정. 배경 교체·수평·선명도까지 무료, 사진은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://mute-studio.vercel.app/">
+<meta property="og:image" content="https://mute-studio.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="뮤트 스튜디오 — 무료 사진 노란기 제거 · 무채색 스튜디오 보정">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="뮤트 스튜디오 — 무료 사진 노란기 제거 · 무채색 스튜디오 보정">
+<meta name="twitter:description" content="사진을 올리면 브라우저에서 바로 노란기를 빼고 무채색 스튜디오 그레이로 보정. 100% 브라우저에서만 처리되는 무료 사진 도구.">
+<meta name="twitter:image" content="https://mute-studio.vercel.app/og-image.png">
+
+<!-- 구조화 데이터: 웹 앱 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "뮤트 스튜디오",
+  "alternateName": "Mute Studio",
+  "url": "https://mute-studio.vercel.app/",
+  "description": "사진의 노란기를 제거하고 순수 블랙·무채색 스튜디오 그레이로 보정하는 무료 브라우저 기반 사진 도구. 배경 교체·수평·선명도 조절을 지원하며 사진은 서버로 전송되지 않습니다.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Web Browser (iOS, Android, Windows, macOS)",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "사진 노란기 제거 (무채색 뮤트 보정)",
+    "무채색 스튜디오 배경 교체 (스와치·내 배경 사진)",
+    "블랙 깊이·배경 밝기·선명도·수평 조절",
+    "원본 꾹 비교 · 반반 비교",
+    "100% 브라우저 내 처리 (서버 업로드 없음)"
+  ]
+}
+</script>
+<!-- 구조화 데이터: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 뮤트 스튜디오의 모든 보정 기능과 저장은 무료이고 워터마크도 없어요. 운영을 위한 광고가 페이지 일부에 표시될 수 있어요." }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 업로드되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 사진은 브라우저(기기) 안에서만 처리되고 어디로도 전송·저장되지 않아요. 페이지를 닫으면 작업 내용도 사라져요." }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 사진이 잘 보정되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "실내 조명으로 누렇게 뜬 제품·음식·일상 사진, 회색 벽을 배경으로 한 셀카·프로필 사진이 잘 어울려요. 색감을 살리고 싶으면 '쨍한 클리어' 프리셋을 고르거나 탈색 강도를 낮춰 보세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "배경 교체는 어떻게 동작하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "배경 교체 범위 슬라이더와 밝기 기준으로 사진에서 밝고 균일한 부분을 배경으로 인식해 선택한 색이나 배경 사진으로 바꿔요. 벽과 바닥이 단순한 사진에서 가장 깔끔하고, 카페처럼 복잡한 배경은 일부만 바뀔 수 있어요." }
+    },
+    {
+      "@type": "Question",
+      "name": "저장 해상도는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "빠른 처리를 위해 긴 변을 기준으로 최대 1400px 크기로 처리해 JPG 파일로 저장해요." }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰·안드로이드에서도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 모바일 Safari·Chrome과 PC Chrome·Edge·Firefox 최신 버전에서 사용할 수 있어요." }
+    }
+  ]
+}
+</script>
+
+<style>
+/*
+  뮤트 스튜디오 (Mute Studio) — 사진 빨래방 · 색깔 빼기 & 배경 바꾸기
+  Concept: Minimalist monochrome studio cyclorama (medium neutral gray #B8B9BC ground,
+  matte black #161618 hardware deck, crisp paper-white #F4F4F5 labels).
+  All image processing happens 100% client-side in the browser canvas.
+*/
+:root {
+  --bg: #141416;
+  --surface: #1e1e22;
+  --surface-2: #28282d;
+  --border: rgba(255,255,255,0.1);
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #ffffff;
+  --accent-ink: #141416;
+  --studio-gray: #b8b9bc;
+  --stage-h: 54dvh;
+  --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+.mono { font-family: var(--font-mono); }
+a { color: inherit; }
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Header */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-badge {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--studio-gray); color: #141416;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 16px;
+  flex-shrink: 0;
+}
+.brand h1 {
+  margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+}
+.brand p {
+  margin: 1px 0 0; font-size: 12px; color: var(--muted);
+}
+.top-actions {
+  display: flex; gap: 8px;
+}
+
+.site-nav {
+  display: flex; gap: 6px 14px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  padding: 0 2px;
+}
+.site-nav a {
+  text-decoration: none; padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+.site-nav a:hover { color: var(--text); border-bottom-color: var(--border); }
+
+.btn {
+  min-height: 44px; padding: 0 14px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  transition: transform .1s ease, opacity .15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: var(--accent); color: var(--accent-ink); border-color: transparent;
+}
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+
+/* Desktop two-column studio layout */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.stage-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.controls-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (min-width: 900px) {
+  :root { --stage-h: 62dvh; }
+  .studio { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: start; gap: 16px; }
+  .stage-col { position: sticky; top: 14px; }
+}
+
+/* Stage */
+.stage-wrap {
+  position: relative;
+  background: #0d0d0f;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 300px;
+  max-height: var(--stage-h);
+  display: grid; place-items: center;
+  touch-action: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.stage-wrap.dragover {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.35) inset;
+}
+.stage-empty {
+  padding: 36px 20px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.stage-empty .drop-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: var(--surface-2); display: grid; place-items: center;
+  font-size: 26px;
+}
+.stage-empty h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.stage-empty p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.stage-empty .drop-hint { font-size: 12px; color: #71717a; }
+
+canvas#viewCanvas {
+  max-width: 100%; max-height: var(--stage-h);
+  width: auto; height: auto;
+  display: none;
+}
+.stage-wrap.has-img canvas#viewCanvas { display: block; }
+.stage-wrap.has-img .stage-empty { display: none; }
+
+.stage-pills {
+  position: absolute; top: 10px; left: 10px; right: 10px;
+  display: none; justify-content: space-between; align-items: center;
+  pointer-events: none;
+}
+.stage-wrap.has-img .stage-pills { display: flex; }
+.pill {
+  pointer-events: auto;
+  background: rgba(20,20,22,0.78); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #fff; font-size: 11px; font-weight: 600;
+  padding: 6px 10px; border-radius: 999px;
+  cursor: pointer; user-select: none;
+  font-family: inherit;
+}
+.pill.active { background: #fff; color: #141416; }
+
+/* Compare divider */
+.compare-line {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 2px; background: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.6);
+  display: none; pointer-events: none;
+}
+.stage-wrap.comparing .compare-line { display: block; }
+
+/* Tabs */
+.tabs {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  background: var(--surface); padding: 5px; border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  min-height: 44px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--surface-2); color: var(--text);
+}
+
+/* Panels */
+.panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel.active { display: flex; }
+
+.presets {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+}
+@media (min-width: 640px) {
+  .presets { grid-template-columns: repeat(4, 1fr); }
+}
+.preset-btn {
+  min-height: 52px; padding: 8px 10px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  text-align: left; font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.preset-btn.active {
+  border-color: #fff; background: #2f2f36;
+}
+.preset-btn strong { font-size: 13px; }
+.preset-btn span { font-size: 11px; color: var(--muted); }
+
+/* Sliders */
+.sliders {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.slider-row {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.slider-head {
+  display: flex; justify-content: space-between; font-size: 12px;
+}
+.slider-head span:first-child { color: var(--muted); font-weight: 600; }
+.slider-head span:last-child { font-family: var(--font-mono); color: var(--text); }
+input[type="range"] {
+  width: 100%; height: 28px; accent-color: #fff; cursor: pointer;
+}
+
+/* Background swatches */
+.swatches {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+@media (min-width: 640px) {
+  .swatches { grid-template-columns: repeat(6, 1fr); }
+}
+.swatch {
+  min-height: 52px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  padding: 6px; font: inherit; font-size: 11px; font-weight: 600;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  cursor: pointer;
+}
+.swatch.active { border-color: #fff; box-shadow: 0 0 0 1px #fff inset; }
+.swatch-dot {
+  width: 20px; height: 20px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.row-btns {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.row-btns .btn { flex: 1; min-width: 120px; }
+
+.note {
+  font-size: 12px; color: var(--muted); line-height: 1.45;
+  background: rgba(255,255,255,0.04);
+  padding: 10px 12px; border-radius: 10px;
+}
+
+/* Ad slots */
+.ad-slot {
+  width: 100%;
+  display: flex; justify-content: center; align-items: center;
+  margin: 4px 0;
+}
+.ad-placeholder {
+  width: 100%; max-width: 728px; min-height: 92px;
+  border: 1px dashed rgba(255,255,255,0.14);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.02);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: #71717a; font-size: 12px; letter-spacing: -0.01em;
+  text-align: center; padding: 10px 14px;
+}
+.ad-badge {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 6px;
+  padding: 1px 5px; color: #a1a1aa; flex-shrink: 0;
+}
+
+/* Informative content (SEO / AdSense sufficient content) */
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 14px 36px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.content-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.content-card h2 {
+  margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px;
+}
+.content-card h2 .num {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: var(--muted); border: 1px solid var(--border); border-radius: 6px;
+  padding: 2px 6px;
+}
+.content-card .lead {
+  margin: 0; font-size: 14px; color: #d4d4d8; line-height: 1.7;
+}
+.feature-grid {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 640px) {
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.feature-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.feature-card .ico { font-size: 22px; line-height: 1; }
+.feature-card strong { font-size: 14px; }
+.feature-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+  counter-reset: step;
+}
+@media (min-width: 640px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+.steps li {
+  position: relative;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px 14px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.step-no {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 8px;
+  background: var(--studio-gray); color: #141416;
+  font-weight: 800; font-size: 13px;
+  font-family: var(--font-mono);
+}
+.steps li strong { font-size: 14px; }
+.steps li p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+.faq-list {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 0; padding: 0; list-style: none;
+}
+.faq-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.faq-item h3 {
+  margin: 0 0 6px; font-size: 14px; font-weight: 700;
+  display: flex; gap: 8px; align-items: baseline;
+}
+.faq-item h3::before {
+  content: "Q"; font-family: var(--font-mono); font-size: 12px; color: #141416;
+  background: var(--studio-gray); border-radius: 5px; padding: 0 5px; font-weight: 800;
+  flex-shrink: 0;
+}
+.faq-item p { margin: 0; font-size: 13px; color: #d4d4d8; line-height: 1.7; }
+
+.privacy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.privacy-list li { font-size: 13px; color: #d4d4d8; line-height: 1.7; }
+.privacy-list strong { color: var(--text); }
+.updated { margin: 0; font-size: 12px; color: var(--muted); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 14px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 12px;
+}
+.site-footer nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.site-footer a { text-decoration: none; color: var(--muted); }
+.site-footer a:hover { color: var(--text); }
+.site-footer p { margin: 0; }
+
+@media (max-width: 420px) {
+  .top-actions .btn { padding: 0 10px; font-size: 12px; }
+  .brand p { font-size: 11px; }
+  .content-card { padding: 18px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">M</div>
+      <div>
+        <h1>뮤트 스튜디오</h1>
+        <p>사진 빨래방 · 색깔 빼기 &amp; 배경 바꾸기</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn" for="fileInput">📷 사진 올리기</label>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+      <button id="saveBtn" class="btn primary" disabled>💾 저장</button>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="사이트 안내">
+    <a href="#guide">뮤트 스튜디오란?</a>
+    <a href="#howto">3단계 사용법</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#privacy">개인정보 처리 방침</a>
+  </nav>
+
+  <!-- ============================================================
+       [광고 슬롯 1 · 상단 배너]
+       Google AdSense 또는 Kakao AdFit 코드를 아래 .ad-placeholder 대신 넣으세요.
+
+       · Google AdSense 예시 (승인 후 발급되는 pub-ID / ad-slot 으로 교체):
+         <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+
+       · Kakao AdFit 예시 (반응형 래퍼 안에 배너 코드 삽입):
+         <ins class="kakao_ad_area" style="display:none;"
+              data-ad-unit="DAN-XXXXXXXX"
+              data-ad-width="320"
+              data-ad-height="100"></ins>
+         <script async src="//t1.daumcdn.net/kas/static/ba.min.js"></script>
+
+       ※ 실제 광고 코드로 바꿀 때는 .ad-placeholder div를 지우고 붙여넣으면 됩니다.
+       ============================================================ -->
+  <div class="ad-slot ad-slot-top" aria-label="광고">
+    <div class="ad-placeholder">
+      <span class="ad-badge">AD</span>
+      <span>광고 영역 · AdSense / AdFit 코드 삽입 위치</span>
+    </div>
+  </div>
+
+  <main class="studio" aria-label="뮤트 스튜디오 사진 도구">
+    <div class="stage-col">
+      <section id="stageWrap" class="stage-wrap">
+        <div class="stage-empty">
+          <div class="drop-icon">🧺</div>
+          <h2>노란 때 쏙 빼는 사진 빨래방</h2>
+          <p>사진을 올리면 바로 노란기를 빼고<br>순수 블랙 · 무채색 스튜디오 그레이로 맞춰 드려요.</p>
+          <label class="btn primary" for="fileInput">사진 선택하기</label>
+          <span class="drop-hint">PC에서는 사진 파일을 이 영역으로 끌어다 놓아도 돼요</span>
+        </div>
+        <canvas id="viewCanvas"></canvas>
+        <div id="compareLine" class="compare-line"></div>
+        <div class="stage-pills">
+          <button id="holdOrigBtn" class="pill" type="button">원본 꾹 비교</button>
+          <button id="splitBtn" class="pill" type="button">반반 비교</button>
+        </div>
+      </section>
+      <p class="note" style="margin:0;">
+        🔒 사진은 서버로 전송되지 않고 <strong>내 브라우저 안에서만</strong> 처리돼요. 페이지를 닫으면 작업 내용도 사라져요.
+      </p>
+    </div>
+
+    <div class="controls-col">
+      <nav class="tabs" aria-label="스튜디오 도구">
+        <button class="tab-btn active" data-tab="laundry" type="button">🧺 사진 빨래</button>
+        <button class="tab-btn" data-tab="bg" type="button">🎨 배경 바꾸기</button>
+      </nav>
+
+      <!-- Tab 1: 사진 빨래 -->
+      <section id="panel-laundry" class="panel active">
+        <div class="presets">
+          <button class="preset-btn active" data-preset="mute" type="button">
+            <strong>🖤 뮤트 그레이</strong>
+            <span>노란기 0% · 블랙 묵직</span>
+          </button>
+          <button class="preset-btn" data-preset="sincerely" type="button">
+            <strong>🤍 시어리 화이트</strong>
+            <span>밝고 쨍한 스튜디오</span>
+          </button>
+          <button class="preset-btn" data-preset="crisp" type="button">
+            <strong>⚡ 쨍한 클리어</strong>
+            <span>색감 유지 + 선명도 업</span>
+          </button>
+          <button class="preset-btn" data-preset="orig" type="button">
+            <strong>↩️ 세탁 전 원본</strong>
+            <span>수치 모두 초기화</span>
+          </button>
+        </div>
+
+        <div class="sliders">
+          <div class="slider-row">
+            <div class="slider-head"><span>노란기 빼기 (탈색 강도)</span><span id="valDesat">92%</span></div>
+            <input id="sDesat" type="range" min="0" max="100" value="92">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>배경 밝기</span><span id="valBright">0</span></div>
+            <input id="sBright" type="range" min="-40" max="40" value="0">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>블랙 깊이 · 대비</span><span id="valContrast">10</span></div>
+            <input id="sContrast" type="range" min="-20" max="40" value="10">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>선명도 (샤프닝)</span><span id="valSharp">25%</span></div>
+            <input id="sSharp" type="range" min="0" max="80" value="25">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>수평 미세 조정</span><span id="valRot">0.0°</span></div>
+            <input id="sRot" type="range" min="-50" max="50" value="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 배경 바꾸기 -->
+      <section id="panel-bg" class="panel">
+        <div class="swatches">
+          <button class="swatch active" data-bg="none" type="button">
+            <span class="swatch-dot" style="background:linear-gradient(135deg,#444,#888)"></span>
+            <span>원본 배경</span>
+          </button>
+          <button class="swatch" data-bg="#b8b9bc" type="button">
+            <span class="swatch-dot" style="background:#b8b9bc"></span>
+            <span>무신사 그레이</span>
+          </button>
+          <button class="swatch" data-bg="#e9eaec" type="button">
+            <span class="swatch-dot" style="background:#e9eaec"></span>
+            <span>시어리 화이트</span>
+          </button>
+          <button class="swatch" data-bg="#222326" type="button">
+            <span class="swatch-dot" style="background:#222326"></span>
+            <span>매트 블랙</span>
+          </button>
+          <button class="swatch" data-bg="#ddd6cc" type="button">
+            <span class="swatch-dot" style="background:#ddd6cc"></span>
+            <span>웜 아이보리</span>
+          </button>
+          <label class="swatch" for="bgPhotoInput">
+            <span class="swatch-dot" style="background:conic-gradient(#f87171,#facc15,#4ade80,#60a5fa,#f87171)"></span>
+            <span>배경 사진</span>
+          </label>
+          <input id="bgPhotoInput" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="sliders">
+          <div class="slider-row">
+            <div class="slider-head"><span>배경 교체 범위 (밝은 배경 분리)</span><span id="valBgThresh">55%</span></div>
+            <input id="sBgThresh" type="range" min="20" max="90" value="55">
+          </div>
+        </div>
+
+        <div class="note">
+          균일한 벽·바닥은 위 슬라이더로 바로 샥샥 바뀌어요! 배경 교체 범위를 올리면 더 어두운 부분까지 배경으로 인식하고, 내려가면 밝은 부분만 바뀌어요. 카페처럼 복잡한 배경은 일부만 분리될 수 있어요.
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="content">
+  <section class="content-card" id="guide">
+    <h2>🧺 뮤트 스튜디오란?</h2>
+    <p class="lead">
+      뮤트 스튜디오는 사진의 <strong>노란기와 탁한 색을 걷어 내고, 순수 블랙과 무채색 스튜디오 그레이</strong>로 정리해 주는 무료 온라인 사진 보정 도구예요.
+      실내 조명 탓에 누렇게 뜬 제품 사진, 카페 조명 아래 찍은 일상 사진, 스튜디오에서 찍은 듯 깔끔한 톤이 필요한 프로필 사진까지 —
+      별도 앱 설치나 회원가입 없이 브라우저에서 사진을 고르면 바로 보정이 시작돼요.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="ico" aria-hidden="true">🧺</span>
+        <strong>노란기 0% 뮤트 보정</strong>
+        <p>실내 조명의 노란기와 탁한 색을 걷어 내고, 검정은 묵직하게, 흰색은 깨끗하게 맞춰요. 프리셋 4종과 슬라이더로 강도를 세밀하게 조절할 수 있어요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="ico" aria-hidden="true">🎨</span>
+        <strong>스튜디오 배경 교체</strong>
+        <p>무신사 그레이·시어리 화이트·매트 블랙·웜 아이보리 스와치 또는 내가 가진 배경 사진으로 배경을 바꿔요. 밝고 균일한 배경일수록 깔끔하게 분리돼요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="ico" aria-hidden="true">🔒</span>
+        <strong>100% 브라우저 내 처리</strong>
+        <p>사진은 서버로 업로드되지 않고 내 기기 안에서만 처리돼요. 그래서 빠르고, 어떤 사진도 외부로 나가지 않아요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-card" id="howto">
+    <h2>📖 3단계 사용법</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-no">1</span>
+        <strong>사진 올리기</strong>
+        <p>상단의 <strong>📷 사진 올리기</strong> 버튼을 누르거나, PC에서는 사진 파일을 스테이지로 끌어다 놓으세요. JPG·PNG·WebP 등 이미지 파일을 지원하고, 아이폰 Safari에서는 HEIC 사진도 선택할 수 있어요.</p>
+      </li>
+      <li>
+        <span class="step-no">2</span>
+        <strong>보정하기</strong>
+        <p>🧺 <strong>사진 빨래</strong> 탭에서 프리셋(뮤트 그레이·시어리 화이트·쨍한 클리어)을 고르거나 노란기 빼기·배경 밝기·블랙 깊이·선명도·수평을 슬라이더로 조절하세요. <strong>원본 꾹 비교</strong>로 누르고 있으면 원본을, <strong>반반 비교</strong>로 좌우를 나눠 전후를 비교할 수 있어요.</p>
+      </li>
+      <li>
+        <span class="step-no">3</span>
+        <strong>저장하기</strong>
+        <p>🎨 <strong>배경 바꾸기</strong> 탭에서 배경 스와치나 배경 사진을 고른 뒤, 상단의 <strong>💾 저장</strong> 버튼을 누르면 보정된 사진이 JPG 파일로 저장돼요. 워터마크가 없고 파일은 내 기기에만 저장돼요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================================================
+       [광고 슬롯 2 · 본문 중간]
+       본문(사용법 ↔ FAQ) 사이에 들어가는 인아티클 광고 자리입니다.
+       Google AdSense <ins class="adsbygoogle"> 또는 Kakao AdFit <ins class="kakao_ad_area"> 코드를
+       아래 .ad-placeholder div 대신 붙여넣으세요. (형식은 상단 슬롯 주석과 동일)
+       ============================================================ -->
+  <div class="ad-slot ad-slot-middle" aria-label="광고">
+    <div class="ad-placeholder">
+      <span class="ad-badge">AD</span>
+      <span>광고 영역 · AdSense / AdFit 코드 삽입 위치</span>
+    </div>
+  </div>
+
+  <section class="content-card" id="faq">
+    <h2>💬 자주 묻는 질문</h2>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <h3>정말 무료인가요?</h3>
+        <p>네. 뮤트 스튜디오의 모든 보정 기능과 저장은 무료이고 워터마크도 없어요. 운영을 위한 광고가 페이지 일부에 표시될 수 있어요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>사진이 서버로 업로드되나요?</h3>
+        <p>아니요. 사진은 브라우저(기기) 안에서만 처리되고 어디로도 전송·저장되지 않아요. 페이지를 닫으면 작업 내용도 사라져요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>어떤 사진이 잘 보정되나요?</h3>
+        <p>실내 조명으로 누렇게 뜬 제품·음식·일상 사진, 회색 벽을 배경으로 한 셀카·프로필 사진이 잘 어울려요. 색감을 살리고 싶으면 <strong>쨍한 클리어</strong> 프리셋을 고르거나 탈색 강도를 낮춰 보세요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>배경 교체는 어떻게 동작하나요?</h3>
+        <p>배경 교체 범위 슬라이더와 밝기 기준으로 사진에서 밝고 균일한 부분을 배경으로 인식해 선택한 색이나 배경 사진으로 바꿔요. 벽과 바닥이 단순한 사진에서 가장 깔끔하고, 카페처럼 복잡한 배경은 일부만 바뀔 수 있어요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>저장 해상도는 어떻게 되나요?</h3>
+        <p>빠른 처리를 위해 긴 변을 기준으로 최대 1400px 크기로 처리해 JPG 파일로 저장해요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>아이폰·안드로이드에서도 되나요?</h3>
+        <p>네. 모바일 Safari·Chrome과 PC Chrome·Edge·Firefox 최신 버전에서 사용할 수 있어요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>보정한 사진은 어디에 저장되나요?</h3>
+        <p>저장 버튼을 누르면 브라우저의 다운로드 폴더에 JPG 파일로 저장돼요. 사이트가 사진을 보관하지 않아요.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="privacy">
+    <h2>🔒 개인정보 처리 방침</h2>
+    <ul class="privacy-list">
+      <li><strong>사진은 서버로 전송되지 않습니다.</strong> 뮤트 스튜디오는 모든 이미지 보정을 이용자의 브라우저 안에서만 처리하며, 사진 파일과 보정 결과를 서버에 업로드·저장하지 않습니다.</li>
+      <li><strong>회원가입·계정 없음.</strong> 로그인 절차가 없고, 이름·전화번호·이메일 같은 개인 식별 정보를 수집하지 않습니다. 작업 중인 사진은 현재 탭을 닫으면 사라집니다.</li>
+      <li><strong>광고 쿠키.</strong> 본 사이트는 무료 운영을 위해 제3자 광고 서비스(Google AdSense, Kakao AdFit 등)를 게재할 수 있습니다. 광고 사업자는 맞춤형 광고 제공을 위해 쿠키를 사용할 수 있으며, 이는 각 사업자의 개인정보 처리 방침을 따릅니다.</li>
+      <li><strong>브라우저 저장소.</strong> 사이트는 이용자를 식별하는 정보를 저장하지 않으며, 보정 설정은 현재 화면에서만 유지됩니다.</li>
+    </ul>
+    <p class="updated">시행일: 2026년 12월 20일</p>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <nav aria-label="하단 안내">
+    <a href="#guide">뮤트 스튜디오란?</a>
+    <a href="#howto">3단계 사용법</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#privacy">개인정보 처리 방침</a>
+  </nav>
+  <p>© 2026 뮤트 스튜디오 (Mute Studio) — 무료 사진 노란기 제거 · 무채색 스튜디오 보정</p>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stageWrap = $('stageWrap');
+  const canvas = $('viewCanvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const compareLine = $('compareLine');
+
+  let origImg = null;
+  let customBgImg = null;
+  let bgMode = 'none';
+  let comparing = false;
+  let splitRatio = 0.5;
+  let holdOriginal = false;
+  let dragCompare = false;
+
+  const state = {
+    desat: 92,
+    bright: 0,
+    contrast: 10,
+    sharp: 25,
+    rot: 0,
+    bgThresh: 55
+  };
+
+  // Offscreen buffers
+  const srcCanvas = document.createElement('canvas');
+  const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  const procCanvas = document.createElement('canvas');
+  const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
+
+  function loadImageFile(file, cb) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => cb(img);
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadMainFile(f) {
+    if (!f || !f.type || !f.type.startsWith('image/')) return;
+    loadImageFile(f, img => {
+      origImg = img;
+      // Preview max 1400px for snappy mobile performance; saved from the same canvas
+      const maxSide = 1400;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      srcCanvas.width = procCanvas.width = canvas.width = w;
+      srcCanvas.height = procCanvas.height = canvas.height = h;
+      srcCtx.drawImage(img, 0, 0, w, h);
+      stageWrap.classList.add('has-img');
+      $('saveBtn').disabled = false;
+      render();
+    });
+  }
+
+  $('fileInput').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    loadMainFile(f);
+    e.target.value = ''; // allow re-selecting the same file
+  });
+
+  // Desktop drag & drop onto the stage
+  ['dragenter', 'dragover'].forEach(ev => {
+    stageWrap.addEventListener(ev, e => {
+      e.preventDefault();
+      stageWrap.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'dragend'].forEach(ev => {
+    stageWrap.addEventListener(ev, e => {
+      e.preventDefault();
+      stageWrap.classList.remove('dragover');
+    });
+  });
+  stageWrap.addEventListener('drop', e => {
+    e.preventDefault();
+    stageWrap.classList.remove('dragover');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadMainFile(f);
+  });
+
+  $('bgPhotoInput').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    loadImageFile(f, img => {
+      customBgImg = img;
+      bgMode = 'photo';
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      render();
+    });
+    e.target.value = '';
+  });
+
+  function processPixels(targetCtx, w, h) {
+    const imgData = srcCtx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const desat = state.desat / 100;
+    const bright = state.bright * 1.4;
+    const cFactor = 1 + state.contrast / 100;
+    const bgT = (100 - state.bgThresh) * 2.55; // luminance threshold
+
+    let bgRgb = null;
+    if (bgMode !== 'none' && bgMode !== 'photo') {
+      const hex = bgMode.replace('#', '');
+      bgRgb = [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
+      ];
+    }
+
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i], g = d[i + 1], b = d[i + 2];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+      // 1. 노란기 제거 (무채색 빨래)
+      r = r * (1 - desat) + lum * desat;
+      g = g * (1 - desat) + lum * desat;
+      b = b * (1 - desat) + lum * desat;
+
+      // 2. 배경 교체 (균일한 밝은 배경)
+      if (bgRgb && lum > bgT) {
+        const blend = Math.min(1, (lum - bgT) / 45);
+        r = r * (1 - blend) + bgRgb[0] * blend;
+        g = g * (1 - blend) + bgRgb[1] * blend;
+        b = b * (1 - blend) + bgRgb[2] * blend;
+      }
+
+      // 3. 밝기(배경 위주) + 블랙 깊이/대비
+      const bgW = Math.max(0, Math.min(1, (lum - 95) / 60));
+      r += bright * bgW;
+      g += bright * bgW;
+      b += bright * bgW;
+
+      r = (r - 128) * cFactor + 128;
+      g = (g - 128) * cFactor + 128;
+      b = (b - 128) * cFactor + 128;
+
+      d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+      d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+      d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+
+    // 4. 간이 3x3 샤프닝
+    if (state.sharp > 0) {
+      const amt = state.sharp / 100;
+      const copy = new Uint8ClampedArray(d);
+      const stride = w * 4;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = y * stride + x * 4;
+          for (let c = 0; c < 3; c++) {
+            const center = copy[idx + c];
+            const avg = (copy[idx - 4 + c] + copy[idx + 4 + c] + copy[idx - stride + c] + copy[idx + stride + c]) * 0.25;
+            const v = center + (center - avg) * amt * 1.8;
+            d[idx + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+        }
+      }
+    }
+    targetCtx.putImageData(imgData, 0, 0);
+  }
+
+  function render() {
+    if (!origImg) return;
+    const w = canvas.width, h = canvas.height;
+    if (holdOriginal) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(srcCanvas, 0, 0);
+      return;
+    }
+
+    processPixels(procCtx, w, h);
+
+    ctx.clearRect(0, 0, w, h);
+    // Optional photo background underneath if bgMode === 'photo'
+    if (bgMode === 'photo' && customBgImg) {
+      ctx.drawImage(customBgImg, 0, 0, w, h);
+      ctx.globalAlpha = 0.85;
+    }
+
+    // Rotation (auto zoom slightly to hide black corners)
+    const deg = state.rot / 10;
+    const rad = deg * Math.PI / 180;
+    const zoom = 1 + Math.abs(Math.sin(rad)) * 1.4;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(zoom, zoom);
+    ctx.rotate(rad);
+    ctx.drawImage(procCanvas, -w / 2, -h / 2);
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    // Split compare
+    if (comparing) {
+      const cut = Math.round(w * splitRatio);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, cut, h);
+      ctx.clip();
+      ctx.drawImage(srcCanvas, 0, 0);
+      ctx.restore();
+      compareLine.style.left = `${splitRatio * 100}%`;
+    }
+  }
+
+  // UI Bindings
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function syncSliders() {
+    $('sDesat').value = state.desat; $('valDesat').textContent = state.desat + '%';
+    $('sBright').value = state.bright; $('valBright').textContent = state.bright;
+    $('sContrast').value = state.contrast; $('valContrast').textContent = state.contrast;
+    $('sSharp').value = state.sharp; $('valSharp').textContent = state.sharp + '%';
+    $('sRot').value = state.rot; $('valRot').textContent = (state.rot / 10).toFixed(1) + '°';
+    $('sBgThresh').value = state.bgThresh; $('valBgThresh').textContent = state.bgThresh + '%';
+  }
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.preset;
+      if (p === 'mute') { Object.assign(state, { desat: 92, bright: 0, contrast: 10, sharp: 25 }); }
+      else if (p === 'sincerely') { Object.assign(state, { desat: 92, bright: 24, contrast: 12, sharp: 25 }); }
+      else if (p === 'crisp') { Object.assign(state, { desat: 20, bright: 4, contrast: 18, sharp: 40 }); }
+      else { Object.assign(state, { desat: 0, bright: 0, contrast: 0, sharp: 0, rot: 0 }); }
+      syncSliders();
+      render();
+    });
+  });
+
+  [
+    ['sDesat', 'desat', v => v + '%', 'valDesat'],
+    ['sBright', 'bright', v => v, 'valBright'],
+    ['sContrast', 'contrast', v => v, 'valContrast'],
+    ['sSharp', 'sharp', v => v + '%', 'valSharp'],
+    ['sRot', 'rot', v => (v / 10).toFixed(1) + '°', 'valRot'],
+    ['sBgThresh', 'bgThresh', v => v + '%', 'valBgThresh']
+  ].forEach(([id, key, fmt, labelId]) => {
+    $(id).addEventListener('input', e => {
+      state[key] = Number(e.target.value);
+      $(labelId).textContent = fmt(state[key]);
+      render();
+    });
+  });
+
+  document.querySelectorAll('.swatch[data-bg]').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      bgMode = sw.dataset.bg;
+      render();
+    });
+  });
+
+  // Compare buttons
+  const holdBtn = $('holdOrigBtn');
+  holdBtn.addEventListener('pointerdown', () => { holdOriginal = true; holdBtn.classList.add('active'); render(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev =>
+    holdBtn.addEventListener(ev, () => { if (holdOriginal) { holdOriginal = false; holdBtn.classList.remove('active'); render(); } })
+  );
+
+  $('splitBtn').addEventListener('click', () => {
+    comparing = !comparing;
+    $('splitBtn').classList.toggle('active', comparing);
+    stageWrap.classList.toggle('comparing', comparing);
+    render();
+  });
+
+  // Dragging on canvas (compare split)
+  canvas.addEventListener('pointerdown', e => {
+    if (!origImg) return;
+    if (comparing) { dragCompare = true; }
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragCompare) return;
+    const rect = canvas.getBoundingClientRect();
+    const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    splitRatio = rx;
+    render();
+  });
+  window.addEventListener('pointerup', () => { dragCompare = false; });
+
+  // Save
+  $('saveBtn').addEventListener('click', () => {
+    if (!origImg) return;
+    const wasComp = comparing;
+    comparing = false;
+    render();
+    canvas.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mute-studio-${Date.now()}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      comparing = wasComp;
+      render();
+    }, 'image/jpeg', 0.94);
+  });
+})();
+</script>
+</body>
+</html>

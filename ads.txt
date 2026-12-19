@@ -1,0 +1,9 @@
+# ads.txt — 뮤트 스튜디오 (Mute Studio)
+#
+# Google AdSense 승인 후 발급받은 게시자 ID(pub-0000000000000000 형태)로 아래 줄을 채우고
+# 맨 앞의 '#'을 지우면 됩니다. (Google 은행 계정이 아닌 사이트 소유권 확인용 ID 예요.)
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Kakao AdFit은 별도의 ads.txt 등록이 필요하지 않습니다.
+# AdSense 승인 전에는 이 파일을 비워 두거나(주석만 남김) 삭제해도 문제없습니다.
