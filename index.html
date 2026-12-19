@@ -644,7 +644,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 
   <main class="studio" aria-label="뮤트 스튜디오 사진 도구">
     <div class="stage-col">
-      <section id="stageWrap" class="stage-wrap" aria-label="보정 결과 화면">
+      <section id="stageWrap" class="stage-wrap comparing" aria-label="보정 결과 화면">
         <canvas id="viewCanvas"></canvas>
 
         <div class="stage-top">
@@ -662,13 +662,13 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
         </div>
 
         <div class="stage-bottom">
+          <button id="splitBtn" class="pill active" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M12 5v14"/></svg>
+            <span>반반 비교</span>
+          </button>
           <button id="holdOrigBtn" class="pill" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             <span>원본 꾹 비교</span>
-          </button>
-          <button id="splitBtn" class="pill" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M12 5v14"/></svg>
-            <span>반반 비교</span>
           </button>
         </div>
       </section>
@@ -967,7 +967,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   let srcData = null, procData = null;
   let hasImage = false;
   let sourceIsSample = true;
-  let comparing = false, splitRatio = 0.5, holdOriginal = false, dragging = false;
+  let comparing = true, splitRatio = 0.5, holdOriginal = false, dragging = false;
   let sampleImg = null, sampleReady = false, fallbackCanvas = null;
 
   const state = { toneId: TONES[0].id, desat: 95, exposure: 0, contrast: 10, sharp: 20, rot: 0, customized: false };
