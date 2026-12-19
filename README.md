@@ -1,6 +1,6 @@
-# 뮤트 스튜디오 (Mute Studio)
+# 뮤트 스튜디오 (Mute Studio) — 톤 룩북
 
-무료 사진 노란기 제거 · 무채색 스튜디오 보정 웹 앱 — **100% 브라우저(클라이언트) 내 처리**, 서버 업로드 없음.
+무료 사진 노란기 제거 · 1클릭 그레이·블랙 톤 룩북 — **100% 브라우저(클라이언트) 내 처리**, 서버 업로드 없음.
 
 - 라이브: https://mute-studio.vercel.app
 - 저장소: https://github.com/cazis703/mute-studio
@@ -9,19 +9,40 @@
 ## 구조
 
 ```
-index.html     단일 페이지 앱 (스타일 + 캔버스 보정 로직 + 안내 콘텐츠)
+index.html     단일 페이지 앱 (스타일 + 캔버스 톤 파이프라인 + 룩북 + 안내 콘텐츠)
+sample.jpg     기본 예시 사진 (1200×800 — 따뜻한 조명의 매트 블랙 오브제, 노란기 제거 전후 비교용)
 og-image.png   1200×630 Open Graph / Twitter 카드 이미지
 robots.txt     검색 크롤러 허용 + sitemap 위치
 sitemap.xml    사이트맵
 ads.txt        AdSense 게시자 ID 템플릿 (승인 후 한 줄만 채우면 됨)
 ```
 
-## 기능
+## 기능 (톤 룩북)
 
-- 🧺 **사진 빨래**: 노란기 빼기(탈색 강도), 배경 밝기, 블랙 깊이·대비, 선명도, 수평 미세 조정 + 프리셋 4종(뮤트 그레이 · 시어리 화이트 · 쨍한 클리어 · 세탁 전 원본)
-- 🎨 **배경 바꾸기**: 무신사 그레이 · 시어리 화이트 · 매트 블랙 · 웜 아이보리 · 배경 사진 + 배경 교체 범위 슬라이더
-- 원본 꾹 비교 / 반반 비교(드래그), PC 드래그 앤 드롭 업로드
-- 저장: 긴 변 최대 1400px, JPG(품질 0.94), 워터마크 없음
+- **기본 예시 사진**: 페이지를 열면 바로 예시 사진(sample.jpg)에 톤이 입혀진 상태로 시작합니다.
+  (이미지를 불러오지 못하면 캔버스에 그린 대체 예시로 자동 전환)
+- **톤 룩북 12종**: 이름을 가진 그레이·블랙 톤 12가지가 **실제 이미지 썸네일 카드**로 보입니다.
+  - 그레이 톤(6): 뮤트 스톤(Mute Stone) · 무신사 쿨 그레이(Cool Ash) · 도쿄 콘크리트(Concrete) ·
+    실버 포그(Silver Fog) · 스모크 슬레이트(Smoke Slate) · 린넨 뉴트럴(Linen Neutral)
+  - 블랙 · 모노(6): 딥 매트 블랙(Deep Matte) · 옵시디언 크롬(Obsidian) · 차콜 에스프레소(Charcoal) ·
+    모노 필름(Mono Film) · 크리스프 클리어(Crisp Clear) · 벨벳 로우키(Velvet Low-Key)
+- **내 사진으로 바뀌는 카드**: 사진을 올리면 12개 카드의 썸네일이 240×180 오프스크린 캔버스로
+  다시 렌더링되어 모두 내 사진으로 바뀝니다. 카드를 누르면 메인 화면에 그 톤이 즉시 적용됩니다.
+- **분류 필터**: 전체 / 그레이 톤 / 블랙 · 모노
+- **전후 비교**: 반반 비교(가운데 세로선 + 좌우 화살표가 있는 원형 드래그 레버, `ew-resize`,
+  터치 드래그, BEFORE / AFTER 모노스페이스 라벨) · 원본 꾹 비교
+- **세부 수치 미세 조정**: 기본 UI는 1클릭 톤 카드가 중심이고, 접힌 `<details>` 안에
+  탈색 강도 · 밝기 · 대비 · 선명도 · 수평 슬라이더가 있습니다.
+- **저장**: 긴 변 최대 1400px, JPG(품질 0.94), 워터마크 없음. 파일명 `mute-studio-<tone>-<timestamp>.jpg`
+- UI 전체가 이모지 없는 모노크롬 에디토리얼 스타일입니다 (헤어라인 구분선, 모노스페이스 라벨, 1.5px 스트로크 SVG 아이콘).
+
+## 미니앱 판본
+
+`miniapps/mute-studio/index.html` 은 이 파일에서 웹 전용 블록(`<!-- [WEB ONLY START] -->` … `<!-- [WEB ONLY END] -->`,
+`/* [WEB ONLY CSS START] */` … `/* [WEB ONLY CSS END] */`)을 제거하고 `data-wide` 와
+`IS_MINI_APP = true`(동기 `toDataURL` 저장)를 적용한 판본입니다. `sample.jpg` 도 같은 폴더에 둡니다.
+
+> `work/mute-studio-web/index.html` 을 고친 뒤에는 미니앱 판본도 같은 규칙으로 다시 만들어 주세요.
 
 ## 광고 코드 넣는 법
 
@@ -54,7 +75,5 @@ git add -A && git commit -m "..." && git push
 
 ## 참고
 
-- 기준 원본은 피클 미니앱 `miniapps/mute-studio/index.html` (2탭 버전)이며, 독립 웹 배포를 위해
-  미니앱 전용 `prompt:` 링크·`data-wide` 속성·미사용 prop 코드를 제거하고 SEO/OG 메타, 광고 슬롯,
-  안내·FAQ·개인정보 섹션을 추가했습니다.
+- 기준 원본은 피클 미니앱 `miniapps/mute-studio/index.html` 과 같은 소스(`work/mute-studio-web/index.html`)입니다.
 - 유입 통계가 필요하면 Vercel 프로젝트 → Analytics 활성화 또는 별도 스크립트를 추가하세요.
