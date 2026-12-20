@@ -22,7 +22,7 @@ ads.txt        AdSense 게시자 ID 템플릿 (승인 후 한 줄만 채우면 �
 - **기본 예시 사진**: 페이지를 열면 바로 예시 사진(sample.jpg)에 톤이 입혀진 상태로 시작합니다.
   (이미지를 불러오지 못하면 캔버스에 그린 대체 예시로 자동 전환)
 - **톤 룩북 12종**: 이름을 가진 그레이·블랙 톤 12가지가 **실제 이미지 썸네일 카드**로 보입니다.
-  - 그레이 톤(6): 뮤트 스톤(Mute Stone) · 무신사 쿨 그레이(Cool Ash) · 도쿄 콘크리트(Concrete) ·
+  - 그레이 톤(6): 뮤트 스톤(Mute Stone) · 어반 쿨 그레이(Cool Ash) · 도쿄 콘크리트(Concrete) ·
     실버 포그(Silver Fog) · 스모크 슬레이트(Smoke Slate) · 린넨 뉴트럴(Linen Neutral)
   - 블랙 · 모노(6): 딥 매트 블랙(Deep Matte) · 옵시디언 크롬(Obsidian) · 차콜 에스프레소(Charcoal) ·
     모노 필름(Mono Film) · 크리스프 클리어(Crisp Clear) · 벨벳 로우키(Velvet Low-Key)
