@@ -299,8 +299,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   .app { max-width: 1440px; padding-left: 20px; padding-right: 20px; }
   .studio { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); align-items: start; gap: 16px; }
   .stage-col { position: sticky; top: 16px; }
-  .stage-wrap { height: var(--stage-h); min-height: 0; max-height: none; }
-  canvas#viewCanvas { max-height: calc(var(--stage-h) - 2px); }
 }
 @media (min-width: 1200px) {
   .app { max-width: 1520px; padding-left: 24px; padding-right: 24px; }
@@ -333,6 +331,10 @@ canvas#viewCanvas {
 }
 /* PC: the stage box keeps a fixed height, the canvas is fitted inside (contain) so the
    layout never shifts when portrait/landscape cuts are switched. */
+@media (min-width: 900px) {
+  .stage-wrap { height: var(--stage-h); min-height: 0; max-height: none; }
+  .stage-wrap canvas#viewCanvas { max-height: calc(var(--stage-h) - 2px); }
+}
 
 .stage-top {
   position: absolute; top: 10px; left: 10px; right: 10px;
