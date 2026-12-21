@@ -201,6 +201,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
   gap: 14px;
 }
 
+/* Slim, rounded monochrome scrollbars (thumb strip + page).  Chromium/Safari use the
+   ::-webkit-* rules; Firefox (no ::-webkit-scrollbar) gets the standard properties. */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.38); }
+::-webkit-scrollbar-corner { background: transparent; }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.35); }
+@supports not selector(::-webkit-scrollbar) {
+  html, .thumb-strip, .side-panel { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) transparent; }
+  html[data-theme="light"], html[data-theme="light"] .thumb-strip, html[data-theme="light"] .side-panel { scrollbar-color: rgba(0,0,0,0.2) transparent; }
+}
+
 /* Header */
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
@@ -303,7 +318,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visibl
 @media (min-width: 1200px) {
   .app { max-width: 1520px; padding-left: 24px; padding-right: 24px; }
   .workspace-grid { grid-template-columns: minmax(0, 1fr) minmax(288px, 312px); align-items: start; gap: 16px; }
-  .side-panel { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .side-panel { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
 }
 
 /* Stage */
@@ -385,23 +400,28 @@ canvas#viewCanvas {
 .pill svg { width: 15px; height: 15px; }
 .pill:hover { border-color: rgba(255,255,255,0.4); }
 .pill.active { background: #fff; color: var(--ink); border-color: #fff; }
-/* ON/OFF toggle pill (반반 비교) */
-.pill-toggle { gap: 8px; padding-left: 11px; padding-right: 12px; }
+/* ON/OFF toggle pill (반반 비교) — one-piece switch: the ON/OFF label sits inside the track and the knob slides across it */
+.pill-toggle { gap: 9px; padding-left: 14px; padding-right: 10px; }
 .toggle-track {
-  position: relative; width: 28px; height: 16px; flex-shrink: 0;
-  border-radius: 999px; border: 1px solid currentColor; opacity: .9;
-  transition: opacity .16s ease;
+  position: relative; width: 60px; height: 28px; flex-shrink: 0;
+  border-radius: 999px; border: 1.5px solid currentColor;
+  background: rgba(128,128,128,0.16);
+  transition: background .18s ease, border-color .18s ease;
 }
+.toggle-label {
+  position: absolute; top: 0; bottom: 0; left: 9px;
+  display: flex; align-items: center; pointer-events: none;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+  letter-spacing: .06em; line-height: 1;
+}
+.pill-toggle:not(.active) .toggle-label { left: auto; right: 9px; }
 .toggle-track::after {
-  content: ""; position: absolute; top: 2px; left: 2px;
-  width: 10px; height: 10px; border-radius: 50%; background: currentColor;
-  transition: left .16s ease;
+  content: ""; position: absolute; top: 2.5px; left: 2.5px;
+  width: 20px; height: 20px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  transition: left .2s cubic-bezier(.3,.8,.3,1);
 }
-.pill-toggle.active .toggle-track::after { left: 14px; }
-.pill-state {
-  font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .08em;
-  padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; line-height: 1.4;
-}
+.pill-toggle.active .toggle-track::after { left: 34.5px; }
 :root[data-theme="light"] .pill { border-color: rgba(17,18,20,0.16); background: rgba(255,255,255,0.86); color: #111214; }
 :root[data-theme="light"] .pill:hover { border-color: rgba(17,18,20,0.42); }
 :root[data-theme="light"] .pill.active { background: #111214; color: #ffffff; border-color: #111214; }
@@ -449,8 +469,48 @@ canvas#viewCanvas {
   flex-shrink: 0; width: 22px; height: 22px; display: grid; place-items: center; color: var(--text);
 }
 .privacy-banner .warn-badge svg { width: 18px; height: 18px; display: block; }
-.privacy-banner p { margin: 0; }
+.privacy-banner p { margin: 0; flex: 1 1 auto; min-width: 0; }
 .privacy-banner strong { font-weight: 700; }
+.notice-reopen {
+  flex-shrink: 0; align-self: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line-strong);
+  background: transparent; color: var(--text);
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.notice-reopen svg { width: 15px; height: 15px; flex-shrink: 0; }
+.notice-reopen:hover { background: rgba(255,255,255,0.08); border-color: var(--text); }
+:root[data-theme="light"] .notice-reopen:hover { background: rgba(17,18,20,0.05); }
+.notice-reopen:active { transform: scale(0.97); }
+@media (max-width: 560px) {
+  .notice-reopen { width: 44px; padding: 0; }
+  .notice-reopen-label { display: none; }
+}
+
+/* "Where to find this notice again" tooltip that drops under the banner button after the intro closes */
+.notice-tip {
+  position: fixed; z-index: 90;
+  width: max-content; max-width: calc(100vw - 16px);
+  padding: 9px 12px; border-radius: 8px;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid rgba(0,0,0,0.10);
+  font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity .3s ease, transform .3s ease;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.notice-tip[hidden] { display: none; }
+.notice-tip.show { opacity: 1; transform: translateY(0); }
+.notice-tip::before {
+  content: ""; position: absolute; top: -5px; left: var(--tip-caret, 50%);
+  width: 9px; height: 9px; margin-left: -4.5px;
+  background: var(--paper); transform: rotate(45deg);
+  border-left: 1px solid rgba(0,0,0,0.10); border-top: 1px solid rgba(0,0,0,0.10);
+}
 
 /* First-visit privacy notice modal */
 .modal-backdrop {
@@ -471,20 +531,34 @@ canvas#viewCanvas {
   display: flex; flex-direction: column; gap: 14px;
   box-shadow: 0 24px 64px rgba(0,0,0,0.55);
   color: var(--text);
+  will-change: transform, opacity;
+  transition: transform .42s cubic-bezier(.4,0,.2,1), opacity .42s ease;
 }
-.modal-head { display: flex; align-items: flex-start; gap: 12px; }
+/* [확인] → the card shrinks and flies into the top notice button */
+.modal-backdrop { transition: opacity .42s ease; }
+.modal-backdrop.closing { opacity: 0; }
+.modal-backdrop.closing .modal-card {
+  transform: translate(var(--fly-x, 0px), var(--fly-y, 0px)) scale(var(--fly-s, 0.08));
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop, .modal-card { transition-duration: .01s; }
+  .notice-tip { transition-duration: .01s; }
+}
 .modal-badge {
   flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center;
   border: 1px solid var(--line-strong); border-radius: 3px; color: var(--text);
 }
 .modal-badge svg { width: 20px; height: 20px; display: block; }
 .modal-kicker { margin: 0 0 4px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.modal-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+.modal-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; overflow-wrap: break-word; }
+.modal-lead { margin: 0; font-size: 13px; color: var(--soft); line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
+.modal-lead strong { color: var(--text); font-weight: 700; }
 .modal-list {
   margin: 0; padding: 14px 0 0; list-style: none;
   display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line);
 }
-.modal-list li { position: relative; padding-left: 16px; font-size: 13px; color: var(--soft); line-height: 1.65; }
+.modal-list li { position: relative; padding-left: 16px; font-size: 13px; color: var(--soft); line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
 .modal-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: var(--paper); }
 .modal-list strong { color: var(--text); font-weight: 700; }
 .modal-actions {
@@ -663,9 +737,16 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 .batch-bar[hidden] { display: none; }
 .thumb-strip {
   display: flex; gap: 6px; align-items: center;
-  overflow-x: auto; padding-bottom: 2px;
-  scrollbar-width: thin; -webkit-overflow-scrolling: touch; min-width: 0;
+  overflow-x: auto; padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch; min-width: 0;
 }
+.thumb-strip::-webkit-scrollbar { height: 6px; }
+.thumb-strip::-webkit-scrollbar-track { background: transparent; margin: 0; }
+.thumb-strip::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.thumb-strip::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
+.thumb-strip::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.38); }
+:root[data-theme="light"] .thumb-strip::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); }
+:root[data-theme="light"] .thumb-strip::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.35); }
 .thumb-item {
   position: relative; flex: 0 0 auto; width: 58px; height: 58px;
   border: 1px solid var(--line); border-radius: 2px; background: var(--thumb-bg); overflow: hidden;
@@ -871,7 +952,12 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   <div class="privacy-banner" role="note" aria-label="사진 처리 안내">
     <span class="warn-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 21.5 20H2.5L12 3.8Z"/><path d="M12 9.8v4.4"/><path d="M12 17.1h.01"/></svg></span>
     <p><strong>사진은 서버로 전송되지 않고 내 브라우저 안에서만 처리돼요.</strong> 페이지를 닫으면 작업 내용도 사라져요 — 보정한 사진은 꼭 저장해 두세요.</p>
+    <button id="noticeBtn" class="notice-reopen" type="button" aria-haspopup="dialog" aria-controls="introModal" aria-label="뮤트 스튜디오 안내 다시 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.6h.01"/></svg>
+      <span class="notice-reopen-label">안내</span>
+    </button>
   </div>
+  <div class="notice-tip" id="noticeTip" role="tooltip" hidden>이 안내를 여기서 다시 볼 수 있어요</div>
 
   <!-- [WEB ONLY START] -->
   <nav class="site-nav" aria-label="사이트 안내">
@@ -933,9 +1019,8 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 
         <div class="stage-bottom">
           <button id="splitBtn" class="pill pill-toggle active" type="button" aria-pressed="true" aria-label="반반 비교 켜짐 — 누르면 끄기">
-            <span class="toggle-track" aria-hidden="true"></span>
             <span class="pill-label">반반 비교</span>
-            <span class="pill-state" id="splitState">ON</span>
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-label" id="splitState">ON</span></span>
           </button>
           <button id="holdOrigBtn" class="pill" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -1200,18 +1285,19 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 <!-- [WEB ONLY END] -->
 
 <!-- 첫 방문 안내 팝업 (웹·미니앱 공통) -->
-<div class="modal-backdrop" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+<div class="modal-backdrop" id="introModal" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introLead" hidden>
   <div class="modal-card">
     <div class="modal-head">
-      <span class="modal-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 21.5 20H2.5L12 3.8Z"/><path d="M12 9.8v4.4"/><path d="M12 17.1h.01"/></svg></span>
+      <span class="modal-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4"/><path d="M12 7.6h.01"/></svg></span>
       <div>
-        <p class="modal-kicker">Mute Studio — Notice</p>
-        <h2 class="modal-title" id="introTitle">사진은 내 브라우저 안에서만 처리돼요</h2>
+        <p class="modal-kicker">Mute Studio — Tone Lookbook</p>
+        <h2 class="modal-title" id="introTitle">안녕하세요, 뮤트 스튜디오입니다.</h2>
       </div>
     </div>
+    <p class="modal-lead" id="introLead">사진의 노란기와 잡색을 덜어내는 <strong>12가지 무채색 톤 보정 도구</strong>예요. 마음에 드는 그레이·블랙 톤 카드를 누르면 올린 사진이 바로 그 톤으로 바뀌어요.</p>
     <ul class="modal-list">
-      <li><strong>서버 전송 없음</strong> — 사진은 어디로도 업로드되지 않고 100% 내 브라우저(기기) 안에서만 보정돼요.</li>
-      <li><strong>페이지를 닫으면 초기화</strong> — 페이지를 닫거나 새로고침하면 작업 내용이 사라져요. 보정한 사진은 꼭 <strong>저장</strong>해 두세요.</li>
+      <li><strong>사진은 서버로 전송되지 않고 내 브라우저 안에서만 처리돼요.</strong></li>
+      <li><strong>페이지를 닫으면 작업 내용도 사라져요</strong> — 꼭 저장해 두세요.</li>
     </ul>
     <div class="modal-actions">
       <label class="modal-check"><input type="checkbox" id="introDontShow"> <span>다시 보지 않기</span></label>
@@ -1307,6 +1393,9 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   const introModal = $('introModal');
   const introDontShow = $('introDontShow');
   const introOkBtn = $('introOkBtn');
+  const introCard = introModal.querySelector('.modal-card');
+  const noticeBtn = $('noticeBtn');
+  const noticeTip = $('noticeTip');
 
   const srcCanvas = document.createElement('canvas');
   const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
@@ -2281,21 +2370,103 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   else if (DESKTOP_MQ.addListener) DESKTOP_MQ.addListener(syncFineTuneDefault);
 
   let introSeen = false;
+  let introClosing = false;
+  let introCloseTimer = null;
+  let noticeTipTimer = null;
+  let noticeTipHideTimer = null;
   try {
     introSeen = localStorage.getItem('mute_studio_intro_hide') === '1' || sessionStorage.getItem('mute_studio_intro_seen') === '1';
   } catch (_) {}
-  function closeIntro() {
-    introModal.hidden = true;
-    try { sessionStorage.setItem('mute_studio_intro_seen', '1'); } catch (_) {}
-    if (introDontShow.checked) { try { localStorage.setItem('mute_studio_intro_hide', '1'); } catch (_) {} }
+
+  function hideNoticeTip(immediate) {
+    clearTimeout(noticeTipTimer);
+    clearTimeout(noticeTipHideTimer);
+    if (noticeTip.hidden) return;
+    noticeTip.classList.remove('show');
+    if (immediate) { noticeTip.hidden = true; return; }
+    noticeTipHideTimer = setTimeout(() => { noticeTip.hidden = true; }, 330);
   }
-  if (!introSeen) {
+
+  function keepNoticeBtnOnScreen() {
+    const r = noticeBtn.getBoundingClientRect();
+    if (r.top < 8 || r.bottom > window.innerHeight - 8) {
+      try { noticeBtn.scrollIntoView({ block: 'center', behavior: 'instant' }); } catch (_) { try { noticeBtn.scrollIntoView(); } catch (_) {} }
+    }
+  }
+
+  /* "이 안내를 여기서 다시 볼 수 있어요" bubble, anchored under the banner notice button */
+  function showNoticeTip() {
+    clearTimeout(noticeTipTimer);
+    clearTimeout(noticeTipHideTimer);
+    keepNoticeBtnOnScreen();
+    const r = noticeBtn.getBoundingClientRect();
+    noticeTip.hidden = false;
+    noticeTip.classList.remove('show');
+    const tw = noticeTip.offsetWidth;
+    const vw = document.documentElement.clientWidth;
+    const cx = r.left + r.width / 2;
+    let left = Math.round(cx - tw / 2);
+    left = Math.max(8, Math.min(vw - tw - 8, left));
+    noticeTip.style.left = left + 'px';
+    noticeTip.style.top = Math.round(r.bottom + 10) + 'px';
+    noticeTip.style.setProperty('--tip-caret', Math.round(Math.max(14, Math.min(tw - 14, cx - left))) + 'px');
+    void noticeTip.offsetWidth;
+    noticeTip.classList.add('show');
+    noticeTipTimer = setTimeout(() => hideNoticeTip(false), 3500);
+  }
+
+  function openIntro() {
+    hideNoticeTip(true);
+    clearTimeout(introCloseTimer);
+    introClosing = false;
+    introModal.classList.remove('closing');
+    introCard.style.removeProperty('--fly-x');
+    introCard.style.removeProperty('--fly-y');
+    introCard.style.removeProperty('--fly-s');
     introModal.hidden = false;
+    try { introDontShow.checked = localStorage.getItem('mute_studio_intro_hide') === '1'; } catch (_) {}
     setTimeout(() => { try { introOkBtn.focus({ preventScroll: true }); } catch (_) {} }, 30);
   }
-  introOkBtn.addEventListener('click', closeIntro);
+
+  function closeIntro(opts) {
+    if (introModal.hidden || introClosing) return;
+    const showTip = !(opts && opts.tip === false);
+    introClosing = true;
+    try { sessionStorage.setItem('mute_studio_intro_seen', '1'); } catch (_) {}
+    try {
+      if (introDontShow.checked) localStorage.setItem('mute_studio_intro_hide', '1');
+      else localStorage.removeItem('mute_studio_intro_hide');
+    } catch (_) {}
+
+    // Shrink the card into the top notice button: measure where that button sits now.
+    keepNoticeBtnOnScreen();
+    const b = noticeBtn.getBoundingClientRect();
+    const c = introCard.getBoundingClientRect();
+    const dx = (b.left + b.width / 2) - (c.left + c.width / 2);
+    const dy = (b.top + b.height / 2) - (c.top + c.height / 2);
+    const s = Math.max(0.06, Math.min(0.22, b.width / Math.max(c.width, 1)));
+    introCard.style.setProperty('--fly-x', Math.round(dx) + 'px');
+    introCard.style.setProperty('--fly-y', Math.round(dy) + 'px');
+    introCard.style.setProperty('--fly-s', s.toFixed(3));
+    introModal.classList.add('closing');
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    introCloseTimer = setTimeout(() => {
+      introModal.hidden = true;
+      introModal.classList.remove('closing');
+      introClosing = false;
+      try { noticeBtn.focus({ preventScroll: true }); } catch (_) {}
+      if (showTip) showNoticeTip();
+    }, reduce ? 20 : 440);
+  }
+
+  noticeBtn.addEventListener('click', openIntro);
+  noticeTip.addEventListener('click', () => hideNoticeTip(false));
+  window.addEventListener('scroll', () => hideNoticeTip(true), { passive: true });
+  window.addEventListener('resize', () => hideNoticeTip(true));
+  introOkBtn.addEventListener('click', () => closeIntro());
   introModal.addEventListener('click', e => { if (e.target === introModal) closeIntro(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !introModal.hidden) closeIntro(); });
+  if (!introSeen) openIntro();
 
   /* ---------------------------------------------------------------
      Init
