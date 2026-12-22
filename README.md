@@ -9,13 +9,59 @@
 ## 구조
 
 ```
-index.html     단일 페이지 앱 (스타일 + 캔버스 톤 파이프라인 + 룩북 + 안내 콘텐츠)
-sample.jpg     기본 예시 사진 (1200×800 — 따뜻한 조명의 매트 블랙 오브제, 노란기 제거 전후 비교용)
-og-image.png   1200×630 Open Graph / Twitter 카드 이미지
-robots.txt     검색 크롤러 허용 + sitemap 위치
-sitemap.xml    사이트맵
-ads.txt        AdSense 게시자 ID 템플릿 (승인 후 한 줄만 채우면 됨)
+index.html           단일 페이지 앱 (스타일 + 캔버스 톤 파이프라인 + 룩북 + 실시간 카메라 + 안내 콘텐츠)
+manifest.json        PWA 매니페스트 (standalone · #111111 · icon-192/512)
+sw.js                app-shell Service Worker (network-first → offline cache fallback)
+icon-192.png         PWA 아이콘 192×192 (무채색 미니멀 카메라)
+icon-512.png         PWA 아이콘 512×512
+apple-touch-icon.png iOS 홈 화면 아이콘 180×180
+sample.jpg           기본 예시 사진 (1200×800 — 따뜻한 조명의 매트 블랙 오브제, 노란기 제거 전후 비교용)
+og-image.png         1200×630 Open Graph / Twitter 카드 이미지
+robots.txt           검색 크롤러 허용 + sitemap 위치
+sitemap.xml          사이트맵
+ads.txt              AdSense 게시자 ID 템플릿 (승인 후 한 줄만 채우면 됨)
 ```
+
+## PWA (홈 화면에 앱처럼 설치)
+
+- `<head>`에 `manifest.json`, `apple-touch-icon`, `apple-mobile-web-app-capable`,
+  `apple-mobile-web-app-status-bar-style: black-translucent`, `apple-mobile-web-app-title: 뮤트스튜디오`, `theme-color`를 넣었습니다.
+- `sw.js`는 **앱 셸**(`/`, `/index.html`, `/manifest.json`, 아이콘 3종, `/sample.jpg`)만 캐시하는 가벼운
+  Service Worker입니다. 네트워크 우선(network-first)이라 새 배포가 바로 반영되고, 오프라인일 때만 캐시로 폴백합니다.
+  캐시는 `sw.js`의 `CACHE_VERSION`을 올리면 다음 배포에서 자동으로 비워집니다.
+- 등록 스크립트는 `<!-- [WEB ONLY START] -->` 블록 안에 있어(https·localhost에서만) 미니앱 판본에는 들어가지 않습니다.
+- 설치는 아이폰 Safari → 공유 → **홈 화면에 추가**, 안드로이드 Chrome → 메뉴 → **홈 화면에 추가**(또는 설치).
+
+## 실시간 흑백 카메라 모드 (`[편집]` / `[카메라]` 탭)
+
+- 헤더 가운데의 모노톤 세그먼트 탭으로 편집 화면과 카메라 화면을 오갑니다.
+- 카메라 화면에 들어가면 `getUserMedia({ video: { facingMode, width/height ideal 1920 }, audio: false })`로
+  카메라를 열어 **저해상도 캔버스(긴 변 480px, ~30fps)** 로 실시간 미리보기를 그립니다. 선택한 12종 톤의
+  실제 보정 파이프라인을 그대로 쓰되(샤프닝만 미리보기에서 생략), **셔터를 누르면 비디오 원본 프레임을
+  고해상도로 잘라(비율 중앙 크롭) 톤·그레인·비네트·타임스탬프를 합성한 JPEG(품질 0.94)** 을 만듭니다.
+- **비율**: `1:1` · `4:5` · `3:4` · `16:9` (인스타 피드용 중앙 크롭 미리보기).
+- **옵션**: 비네트 0~100%, 필름 그레인 OFF/약/강, 타임스탬프(아래), 전면↔후면 전환(전면은 뷰파인더 미러링,
+  저장본도 미리보기와 똑같이 좌우반전해 저장).
+- **셔터**: 짧은 플래시 효과 뒤 촬영 → 프리뷰 시트의 `다시 찍기` / `편집기로 열기`(촬영 원본+선택 톤을 편집
+  화면으로 이동) / `사진 저장`(`navigator.canShare({ files })` 지원 시 iOS 공유 시트 → '이미지 저장', 미지원 시
+  `<a download>` JPEG 다운로드).
+- **폴백**: 카메라 권한 거부·미지원 브라우저·인앱 WebView(피클 미니앱 포함)에서는 깔끔한 안내와 함께
+  `<input type="file" accept="image/*" capture="environment">` **기본 카메라로 촬영** 버튼을 보여 주고,
+  촬영한 사진을 선택한 톤으로 편집 화면에 바로 불러옵니다. `다시 시도` 버튼도 함께 제공됩니다.
+- `[편집]`으로 돌아가거나 `pagehide`/`beforeunload` 시 `stream.getTracks().forEach(t => t.stop())`로
+  카메라 트랙을 반드시 정지합니다.
+
+## 옛날 카메라 타임스탬프 (편집 · 카메라 공용)
+
+- **포맷**: `OFF` / `날짜만`(`'26 12 22`) / `날짜 + 시간`(`'26 12 22  19:44`, 24시간제 HH:mm).
+- **스타일**: `필름 오렌지`(따뜻한 앰버 쿼츠 LED 글로우, 기본) · `빈티지 옐로우`(은은한 호박색) · `모노 화이트`(무채색 미니멀).
+- **위치**: 우하단(기본) · 좌하단 · 우상단 · 좌상단 / **크기**: 작게 · 보통 · 크게 — 사진 크기(`min(w,h)`)에 비례해 자동 스케일.
+- **폰트**: `"Courier New", ui-monospace, …` 고정폭 볼드 + 자간 확대 + `shadowBlur` 글로우(다크·글로우 2회 + 밝은 코어).
+  외부 폰트를 불러오지 않아 오프라인·미니앱에서도 똑같이 그려집니다.
+- **날짜·시간**: `<input type="datetime-local">`로 직접 지정 가능, 비우면 현재 시각(카메라에서는 찍는 순간, 편집에서는 현재).
+- 카메라 뷰파인더 위에 실시간으로 같은 비율로 표시되고, 셔터 저장본·편집 화면· 저장· 전체 ZIP 내보내기에도
+  같은 옵션이 합성됩니다. 편집 스테이지에서 타임스탬프가 켜지면 하단 비교 버튼 줄을 살짝 올려 스탬프가 가리지 않게 합니다.
+
 
 ## 기능 (톤 룩북)
 

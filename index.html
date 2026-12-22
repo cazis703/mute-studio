@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>뮤트 스튜디오 — 무료 사진 노란기 제거 · 1클릭 그레이·블랙 톤 룩북</title>
 <!-- [WEB ONLY START] -->
-<meta name="description" content="뮤트 스튜디오는 사진을 올리고 12가지 이름 있는 그레이·블랙 톤(뮤트 스톤, 어반 쿨 그레이, 도쿄 콘크리트, 모노 필름, 벨벳 로우키 등) 카드를 한 번 누르면 바로 보정되는 무료 온라인 톤 룩북입니다. 여러 장을 한 번에 올려 일괄 보정하고 ZIP으로 내려받을 수 있으며, 비네트 강도도 0~100%로 조절할 수 있어요. 드래그 레버로 전후를 반반 비교하고 JPG로 저장하세요. 사진은 서버로 전송되지 않고 100% 내 브라우저에서만 처리됩니다.">
-<meta name="keywords" content="뮤트 스튜디오, 사진 노란기 제거, 무채색 보정, 스튜디오 그레이, 그레이 톤, 블랙 톤, 흑백 필터, 어반 쿨 그레이, 도쿄 콘크리트, 모노 필름, 제품 사진 보정, 사진 색온도 보정, 무료 사진 보정, 사진 일괄 보정, ZIP 다운로드, 비네트">
+<meta name="description" content="뮤트 스튜디오는 사진을 올리고 12가지 이름 있는 그레이·블랙 톤(뮤트 스톤, 어반 쿨 그레이, 도쿄 콘크리트, 모노 필름, 벨벳 로우키 등) 카드를 한 번 누르면 바로 보정되는 무료 온라인 톤 룩북입니다. 실시간 흑백 카메라로 찍으면서 옛날 필카처럼 오렌지 쿼츠 타임스탬프를 넣고, 여러 장을 한 번에 올려 일괄 보정·ZIP 다운로드, 비네트 0~100% 조절, 전후 반반 비교까지 할 수 있어요. 홈 화면에 앱처럼 설치(PWA)할 수 있고, 사진은 서버로 전송되지 않고 100% 내 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="뮤트 스튜디오, 사진 노란기 제거, 무채색 보정, 스튜디오 그레이, 그레이 톤, 블랙 톤, 흑백 필터, 흑백 카메라, 타임스탬프 카메라, 필름 타임스탬프, 데이트 스탬프, 옛날 카메라, 어반 쿨 그레이, 도쿄 콘크리트, 모노 필름, 제품 사진 보정, 사진 색온도 보정, 무료 사진 보정, 사진 일괄 보정, ZIP 다운로드, 비네트, PWA">
 <meta name="author" content="Mute Studio">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://mute-studio.vercel.app/">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="뮤트스튜디오">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="뮤트스튜디오">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%230b0b0c%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%23e9e9e6%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e9e9e6%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
 
 <!-- Open Graph -->
@@ -18,7 +27,7 @@
 <meta property="og:site_name" content="뮤트 스튜디오">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="뮤트 스튜디오 — 무료 사진 노란기 제거 · 1클릭 그레이·블랙 톤 룩북">
-<meta property="og:description" content="12가지 이름 있는 그레이·블랙 톤 카드를 한 번 누르면 사진이 그 톤으로 바로 바뀝니다. 여러 장을 한 번에 일괄 보정해 ZIP으로 내려받고, 비네트 강도도 조절하세요. 사진은 서버로 전송되지 않습니다.">
+<meta property="og:description" content="12가지 이름 있는 그레이·블랙 톤 카드를 한 번 누르면 사진이 그 톤으로 바로 바뀝니다. 실시간 흑백 카메라와 옛날 필카 타임스탬프, 여러 장 일괄 보정·ZIP 다운로드, 비네트 조절까지. 사진은 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://mute-studio.vercel.app/">
 <meta property="og:image" content="https://mute-studio.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -51,6 +60,9 @@
     "세부 수치 미세 조정 (탈색 강도·밝기·대비·선명도·수평)",
     "여러 장 일괄 보정 (썸네일 컷 전환 · 전체 ZIP 다운로드)",
     "비네트(Vignette) 강도 조절 (0~100%)",
+    "실시간 흑백 카메라 (12 톤 뷰파인더 · 1:1/4:5/3:4/16:9 · 전후면 전환)",
+    "옛날 필카 타임스탬프 (날짜만·날짜+시간 · 필름 오렌지/빈티지 옐로우/모노 화이트 · 위치·크기 선택)",
+    "홈 화면에 앱처럼 설치 (PWA)",
     "100% 브라우저 내 처리 (서버 업로드 없음)"
   ]
 }
@@ -115,6 +127,21 @@
       "@type": "Question",
       "name": "비네트는 어떻게 조절하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "선택한 톤 설명 아래 비네트 슬라이더를 0~100%로 움직이면 네 모서리가 어두워지는 정도가 실시간 미리보기와 저장 파일, ZIP 다운로드 모두에 똑같이 반영돼요. 톤 카드를 누르면 그 톤의 기본 비네트 값으로 맞춰져요." }
+    },
+    {
+      "@type": "Question",
+      "name": "실시간 카메라 모드는 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상단의 [카메라] 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, 1:1·4:5·3:4·16:9 비율, 비네트, 필름 그레인(OFF·약·강), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 전면·후면 전환과 셔터, 찍은 뒤 다시 찍기·사진 저장·편집기로 열기를 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 [기본 카메라로 촬영] 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요." }
+    },
+    {
+      "@type": "Question",
+      "name": "옛날 카메라 타임스탬프는 어떻게 넣나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "[편집]과 [카메라] 화면 모두의 타임스탬프 패널에서 OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)을 고를 수 있어요. 필름 오렌지·빈티지 옐로우·모노 화이트 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요." }
+    },
+    {
+      "@type": "Question",
+      "name": "홈 화면에 앱처럼 설치할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 뮤트 스튜디오는 PWA로 설치할 수 있어요. 아이폰 Safari에서는 공유 버튼의 [홈 화면에 추가], 안드로이드 Chrome에서는 메뉴의 [홈 화면에 추가]를 누르면 앱 아이콘으로 열려요." }
     }
   ]
 }
@@ -918,6 +945,221 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   .content-card { padding: 20px 16px; }
   /* [WEB ONLY CSS END] */
 }
+
+/* ================================================================
+   View tabs (편집 / 카메라) · camera mode · vintage timestamp
+   ================================================================ */
+.view-tabs {
+  display: inline-flex; align-self: center; flex-shrink: 0;
+  border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden;
+}
+.view-tab {
+  min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: transparent; color: var(--muted);
+  border: 0; border-right: 1px solid var(--line);
+  font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .01em;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.view-tab:last-child { border-right: 0; }
+.view-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+.view-tab:hover { color: var(--text); }
+.view-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); }
+body[data-view="camera"] .edit-only { display: none !important; }
+/* 편집 스테이지에 타임스탬프가 켜지면 하단 비교 버튼을 살짝 올려 스탬프 자리를 비워 준다 */
+.stage-wrap.ts-on .stage-bottom { bottom: calc(10px + 8.5%); }
+@media (max-width: 760px) {
+  .topbar { row-gap: 10px; }
+  .view-tabs { order: 3; flex: 1 0 100%; display: flex; }
+  .view-tab { flex: 1 1 50%; }
+}
+
+/* Monochrome segment control (camera ratio · grain · timestamp options) */
+.seg {
+  display: inline-flex; width: fit-content; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
+}
+.seg-full { display: flex; width: 100%; }
+.seg-btn {
+  flex: 1 1 auto; min-height: 44px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: transparent; color: var(--muted);
+  border: 0; border-right: 1px solid var(--line);
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, color .15s ease;
+}
+.seg-btn:last-child { border-right: 0; }
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active { background: var(--paper); color: var(--ink); }
+.seg-btn:disabled { opacity: .4; pointer-events: none; }
+.seg-full .seg-btn { flex: 1 1 0; padding: 0 6px; }
+@media (max-width: 380px) {
+  .seg-full .seg-btn { font-size: 11px; letter-spacing: -0.01em; }
+}
+
+/* Shared option block look (camera grain + timestamp panels) */
+.opt-block, .ts-ctl {
+  border-top: 1px solid var(--line); padding: 10px 0 6px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; }
+.opt-head .lbl { font-size: 12px; font-weight: 600; color: var(--text); }
+.opt-head .lbl em {
+  font-style: normal; font-family: var(--font-mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .14em; color: var(--muted); margin-left: 6px;
+}
+.opt-head .val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); white-space: nowrap; }
+.ts-more { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.ts-more[hidden] { display: none; }
+.ts-field { display: flex; flex-direction: column; gap: 5px; }
+.ts-lbl {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.ts-dt { display: flex; flex-direction: column; gap: 5px; }
+.ts-dt input {
+  width: 100%; min-height: 44px; padding: 0 10px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 2px;
+  color: var(--text); font: inherit; font-size: 12.5px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] .ts-dt input { color-scheme: light; }
+.ts-hint { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+.ts-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+  background: #ff8a2b;
+}
+.ts-dot.orange { background: #ff8a2b; box-shadow: 0 0 6px rgba(255,138,43,.85); }
+.ts-dot.yellow { background: #f2b544; box-shadow: 0 0 6px rgba(242,181,68,.75); }
+.ts-dot.white { background: #ffffff; box-shadow: 0 0 0 1px rgba(128,128,128,.55) inset; }
+
+/* Camera mode */
+.studio[hidden] { display: none !important; }
+.cam-stage {
+  position: relative;
+  background: #070708;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  min-height: 280px;
+  max-height: var(--stage-h);
+  display: grid; place-items: center;
+}
+canvas#camCanvas {
+  max-width: 100%; max-height: var(--stage-h);
+  width: auto; height: auto;
+  display: block; background: #070708;
+}
+@media (min-width: 900px) {
+  .cam-stage { height: var(--stage-h); min-height: 0; max-height: none; }
+  .cam-stage canvas#camCanvas { max-height: calc(var(--stage-h) - 2px); }
+}
+.cam-flash {
+  position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 6;
+}
+.cam-flash.on { animation: camFlash .34s ease-out; }
+@keyframes camFlash { 0% { opacity: 0; } 16% { opacity: .94; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cam-flash.on { animation-duration: .12s; } }
+
+.cam-msg {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+  text-align: center; padding: 22px 18px;
+  background: radial-gradient(120% 95% at 50% 38%, rgba(24,24,27,.95), rgba(7,7,8,.98));
+  color: #f2f2f0;
+}
+.cam-msg[hidden] { display: none; }
+.cam-msg-badge {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .18em;
+  color: #b9b9bf; border: 1px solid rgba(255,255,255,.24); padding: 3px 9px; border-radius: 999px;
+}
+.cam-msg-title { margin: 3px 0 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.cam-msg-desc { margin: 0; max-width: 330px; font-size: 12px; color: #b4b4ba; line-height: 1.65; word-break: keep-all; }
+.cam-msg-actions { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.cam-fallback-btn { cursor: pointer; }
+.cam-retry-btn { background: rgba(10,10,12,.6); color: #fff; border-color: rgba(255,255,255,.28); }
+.cam-retry-btn[hidden] { display: none; }
+.cam-retry-btn:hover { background: rgba(255,255,255,.14); }
+.cam-msg-actions .btn.primary:hover { background: #fff; }
+
+.cam-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+  padding: 8px 10px;
+}
+.cam-ratios { flex: 1 1 auto; min-width: 0; }
+.cam-ratios .seg-btn { padding: 0 6px; font-family: var(--font-mono); font-size: 12px; }
+.cam-shutter {
+  flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--paper); background: transparent;
+  display: grid; place-items: center; cursor: pointer;
+  transition: transform .1s ease, opacity .15s ease;
+}
+.cam-shutter-core {
+  width: 50px; height: 50px; border-radius: 50%; background: var(--paper); display: block;
+  transition: transform .12s ease;
+}
+.cam-shutter:hover .cam-shutter-core { transform: scale(.94); }
+.cam-shutter:active .cam-shutter-core { transform: scale(.82); }
+.cam-shutter:disabled { opacity: .3; pointer-events: none; }
+.cam-flip { flex: 0 0 auto; padding: 0 12px; }
+.cam-flip svg { width: 16px; height: 16px; }
+@media (max-width: 480px) {
+  .cam-flip { width: 44px; padding: 0; }
+  .cam-flip-label { display: none; }
+}
+.cam-hint { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+.cam-tone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 560px) { .cam-tone-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cam-tone {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 46px; padding: 6px 7px; text-align: left;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 2px;
+  color: var(--text); font: inherit; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, transform .1s ease;
+}
+.cam-tone:hover { border-color: var(--line-strong); }
+.cam-tone:active { transform: scale(.985); }
+.cam-tone .ct-ko { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all; }
+.cam-tone .ct-en {
+  font-style: normal; font-family: var(--font-mono); font-size: 8.5px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3;
+}
+.cam-tone.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.cam-tone.active .ct-en { color: inherit; opacity: .62; }
+
+/* Capture preview sheet */
+.cam-modal {
+  position: fixed; inset: 0; z-index: 110;
+  background: rgba(0,0,0,0.7);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: grid; place-items: center; padding: 16px;
+}
+:root[data-theme="light"] .cam-modal { background: rgba(17,18,20,0.55); }
+.cam-modal[hidden] { display: none; }
+.cam-sheet {
+  width: 100%; max-width: 420px; max-height: calc(100dvh - 32px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6); color: var(--text);
+}
+.cam-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cam-sheet-head .modal-kicker { margin: 0; }
+.cam-sheet-meta {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; color: var(--muted);
+}
+.cam-preview-wrap {
+  background: #070708; border: 1px solid var(--line); border-radius: 2px;
+  display: grid; place-items: center; overflow: hidden; min-height: 180px;
+}
+.cam-preview-wrap img { max-width: 100%; max-height: 52dvh; width: auto; height: auto; display: block; }
+.cam-sheet-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cam-sheet-actions .btn { padding: 0 8px; font-size: 12.5px; }
+.cam-save-hint { margin: 0; font-size: 11.5px; color: var(--text); line-height: 1.55; }
+.cam-save-hint[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -930,18 +1172,28 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
         <p class="kicker">Mute Studio — Tone Lookbook</p>
       </div>
     </div>
+    <div class="view-tabs" role="tablist" aria-label="화면 전환">
+      <button id="tabEdit" class="view-tab" type="button" role="tab" aria-selected="true" aria-controls="editStudio" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h7M15 17h5"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="17" r="2"/></svg>
+        <span>편집</span>
+      </button>
+      <button id="tabCamera" class="view-tab" type="button" role="tab" aria-selected="false" aria-controls="cameraStudio" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h2.6l1.3-2h8.2l1.3 2H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+        <span>카메라</span>
+      </button>
+    </div>
     <div class="top-actions">
       <button id="themeToggle" class="btn theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드 사용 중 — 라이트 모드로 바꾸기">
         <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
         <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <span id="themeToggleLabel">다크</span>
       </button>
-      <label class="btn" for="fileInput">
+      <label class="btn edit-only" for="fileInput">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="m7.5 9.5 4.5-4.5 4.5 4.5"/><path d="M5 19h14"/></svg>
         <span>사진 올리기</span>
       </label>
       <input id="fileInput" type="file" accept="image/*" multiple hidden>
-      <button id="saveBtn" class="btn primary" type="button">
+      <button id="saveBtn" class="btn primary edit-only" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
         <span id="saveBtnLabel">저장</span>
       </button>
@@ -998,7 +1250,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   </div>
   <!-- [WEB ONLY END] -->
 
-  <main class="studio" aria-label="뮤트 스튜디오 사진 도구">
+  <main class="studio" id="editStudio" aria-label="뮤트 스튜디오 사진 도구">
     <div class="stage-col">
       <section id="stageWrap" class="stage-wrap comparing" aria-label="보정 결과 화면">
         <canvas id="viewCanvas"></canvas>
@@ -1086,6 +1338,51 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
             <p class="vignette-hint">네 모서리를 어둡게 눌러 중심으로 시선을 모아요. 톤을 바꾸면 그 톤의 기본값으로 맞춰져요.</p>
           </div>
 
+          <!-- 타임스탬프 (편집 모드 · 카메라 모드와 같은 설정을 공유) -->
+          <div class="ts-ctl" aria-label="타임스탬프">
+            <div class="opt-head">
+              <span class="lbl">타임스탬프 <em>Timestamp</em></span>
+              <span class="val" id="etsVal">OFF</span>
+            </div>
+            <div class="seg seg-full" id="etsFmt" role="group" aria-label="타임스탬프 형식">
+              <button class="seg-btn active" type="button" data-tsfmt="off" aria-pressed="true">OFF</button>
+              <button class="seg-btn" type="button" data-tsfmt="date" aria-pressed="false">날짜만</button>
+              <button class="seg-btn" type="button" data-tsfmt="datetime" aria-pressed="false">날짜 + 시간</button>
+            </div>
+            <div class="ts-more" id="etsMore" hidden>
+              <div class="ts-field">
+                <span class="ts-lbl">스타일</span>
+                <div class="seg seg-full" id="etsStyle" role="group" aria-label="타임스탬프 스타일">
+                  <button class="seg-btn active" type="button" data-tstyle="orange" aria-pressed="true"><i class="ts-dot orange" aria-hidden="true"></i>필름 오렌지</button>
+                  <button class="seg-btn" type="button" data-tstyle="yellow" aria-pressed="false"><i class="ts-dot yellow" aria-hidden="true"></i>빈티지 옐로우</button>
+                  <button class="seg-btn" type="button" data-tstyle="white" aria-pressed="false"><i class="ts-dot white" aria-hidden="true"></i>모노 화이트</button>
+                </div>
+              </div>
+              <div class="ts-field">
+                <span class="ts-lbl">위치</span>
+                <div class="seg seg-full" id="etsPos" role="group" aria-label="타임스탬프 위치">
+                  <button class="seg-btn active" type="button" data-tpos="br" aria-pressed="true">우하단</button>
+                  <button class="seg-btn" type="button" data-tpos="bl" aria-pressed="false">좌하단</button>
+                  <button class="seg-btn" type="button" data-tpos="tr" aria-pressed="false">우상단</button>
+                  <button class="seg-btn" type="button" data-tpos="tl" aria-pressed="false">좌상단</button>
+                </div>
+              </div>
+              <div class="ts-field">
+                <span class="ts-lbl">크기</span>
+                <div class="seg seg-full" id="etsSize" role="group" aria-label="타임스탬프 크기">
+                  <button class="seg-btn" type="button" data-tsize="sm" aria-pressed="false">작게</button>
+                  <button class="seg-btn active" type="button" data-tsize="md" aria-pressed="true">보통</button>
+                  <button class="seg-btn" type="button" data-tsize="lg" aria-pressed="false">크게</button>
+                </div>
+              </div>
+              <label class="ts-dt">
+                <span class="ts-lbl">날짜 · 시간</span>
+                <input type="datetime-local" id="etsDt" aria-label="타임스탬프 날짜와 시간">
+              </label>
+              <p class="ts-hint">비워 두면 지금 시각이 찍혀요. 날짜·시간을 바꾸면 그 시각으로 고정되고, 저장과 ZIP에도 똑같이 들어가요.</p>
+            </div>
+          </div>
+
           <details class="fine-tune" id="fineTune" open>
             <summary>세부 수치 미세 조정</summary>
             <div class="sliders">
@@ -1115,6 +1412,132 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
               <button id="resetToneBtn" class="btn" type="button">선택한 톤 기본값으로</button>
             </div>
           </details>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       [실시간 흑백 카메라 모드] — 뷰파인더 캔버스 + 12 톤 + 비율/그레인/타임스탬프
+       ============================================================ -->
+  <main class="studio camera-studio" id="cameraStudio" hidden aria-label="뮤트 스튜디오 실시간 카메라">
+    <div class="stage-col">
+      <section class="cam-stage" id="camStage" aria-label="실시간 카메라 뷰파인더">
+        <canvas id="camCanvas" width="480" height="480"></canvas>
+        <div class="stage-top">
+          <span class="stage-chip" id="camToneChip">뮤트 스톤</span>
+          <span class="stage-chip" id="camModeChip">1:1 · 후면</span>
+        </div>
+        <div class="cam-flash" id="camFlash" aria-hidden="true"></div>
+        <div class="cam-msg" id="camMsg" hidden>
+          <span class="cam-msg-badge">CAMERA OFF</span>
+          <p class="cam-msg-title" id="camMsgTitle">실시간 카메라를 열 수 없어요</p>
+          <p class="cam-msg-desc" id="camMsgDesc">카메라 권한이 꺼져 있거나 이 환경에서 지원되지 않아요. 아래 버튼으로 기기의 기본 카메라를 열어 촬영한 사진을 그대로 불러와 선택한 톤으로 보정할 수 있어요.</p>
+          <div class="cam-msg-actions">
+            <label class="btn primary cam-fallback-btn" for="camFallbackInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h2.6l1.3-2h8.2l1.3 2H20v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
+              <span>기본 카메라로 촬영</span>
+            </label>
+            <input id="camFallbackInput" type="file" accept="image/*" capture="environment" hidden>
+            <button id="camRetryBtn" class="btn cam-retry-btn" type="button">다시 시도</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="cam-bar" aria-label="촬영 조작">
+        <div class="seg cam-ratios" id="camRatios" role="group" aria-label="촬영 비율">
+          <button class="seg-btn active" type="button" data-ratio="1:1" aria-pressed="true">1:1</button>
+          <button class="seg-btn" type="button" data-ratio="4:5" aria-pressed="false">4:5</button>
+          <button class="seg-btn" type="button" data-ratio="3:4" aria-pressed="false">3:4</button>
+          <button class="seg-btn" type="button" data-ratio="16:9" aria-pressed="false">16:9</button>
+        </div>
+        <button id="camShutterBtn" class="cam-shutter" type="button" aria-label="셔터 — 사진 찍기" disabled>
+          <span class="cam-shutter-core" aria-hidden="true"></span>
+        </button>
+        <button id="camFlipBtn" class="btn cam-flip" type="button" aria-label="전면 카메라로 전환">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 13.5-4.5L20 7"/><path d="M20 4v3.5h-3.5"/><path d="M20 15a8 8 0 0 1-13.5 4.5L4 17"/><path d="M4 20v-3.5h3.5"/></svg>
+          <span class="cam-flip-label" id="camFlipLabel">전면</span>
+        </button>
+      </div>
+      <p class="cam-hint">카메라 영상은 이 기기 안에서만 처리되고 어디로도 전송되지 않아요.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="workspace-grid">
+        <section class="lookbook" aria-label="카메라 톤 선택">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">톤 <span class="count">12 TONES</span></h2>
+              <p class="panel-sub">톤을 누르면 뷰파인더와 저장 사진에 그 톤이 바로 입혀져요.</p>
+            </div>
+          </div>
+          <div id="camToneGrid" class="cam-tone-grid" role="group" aria-label="톤 선택"></div>
+        </section>
+
+        <aside class="side-panel cam-panel" aria-label="카메라 옵션">
+          <div class="vignette-ctl" aria-label="카메라 비네트 조절">
+            <div class="vignette-head">
+              <span class="lbl">비네트 <em>Vignette</em></span>
+              <span class="val" id="camVignetteVal">0%</span>
+            </div>
+            <input id="camVignette" type="range" min="0" max="100" step="1" value="0" aria-label="카메라 비네트 강도">
+          </div>
+
+          <div class="opt-block" aria-label="필름 그레인">
+            <div class="opt-head">
+              <span class="lbl">필름 그레인 <em>Grain</em></span>
+              <span class="val" id="camGrainVal">OFF</span>
+            </div>
+            <div class="seg seg-full" id="camGrain" role="group" aria-label="필름 그레인 강도">
+              <button class="seg-btn active" type="button" data-grain="0" aria-pressed="true">OFF</button>
+              <button class="seg-btn" type="button" data-grain="1" aria-pressed="false">약</button>
+              <button class="seg-btn" type="button" data-grain="2" aria-pressed="false">강</button>
+            </div>
+          </div>
+
+          <div class="ts-ctl" aria-label="카메라 타임스탬프">
+            <div class="opt-head">
+              <span class="lbl">타임스탬프 <em>Timestamp</em></span>
+              <span class="val" id="ctsVal">OFF</span>
+            </div>
+            <div class="seg seg-full" id="ctsFmt" role="group" aria-label="카메라 타임스탬프 형식">
+              <button class="seg-btn active" type="button" data-tsfmt="off" aria-pressed="true">OFF</button>
+              <button class="seg-btn" type="button" data-tsfmt="date" aria-pressed="false">날짜만</button>
+              <button class="seg-btn" type="button" data-tsfmt="datetime" aria-pressed="false">날짜 + 시간</button>
+            </div>
+            <div class="ts-more" id="ctsMore" hidden>
+              <div class="ts-field">
+                <span class="ts-lbl">스타일</span>
+                <div class="seg seg-full" id="ctsStyle" role="group" aria-label="카메라 타임스탬프 스타일">
+                  <button class="seg-btn active" type="button" data-tstyle="orange" aria-pressed="true"><i class="ts-dot orange" aria-hidden="true"></i>필름 오렌지</button>
+                  <button class="seg-btn" type="button" data-tstyle="yellow" aria-pressed="false"><i class="ts-dot yellow" aria-hidden="true"></i>빈티지 옐로우</button>
+                  <button class="seg-btn" type="button" data-tstyle="white" aria-pressed="false"><i class="ts-dot white" aria-hidden="true"></i>모노 화이트</button>
+                </div>
+              </div>
+              <div class="ts-field">
+                <span class="ts-lbl">위치</span>
+                <div class="seg seg-full" id="ctsPos" role="group" aria-label="카메라 타임스탬프 위치">
+                  <button class="seg-btn active" type="button" data-tpos="br" aria-pressed="true">우하단</button>
+                  <button class="seg-btn" type="button" data-tpos="bl" aria-pressed="false">좌하단</button>
+                  <button class="seg-btn" type="button" data-tpos="tr" aria-pressed="false">우상단</button>
+                  <button class="seg-btn" type="button" data-tpos="tl" aria-pressed="false">좌상단</button>
+                </div>
+              </div>
+              <div class="ts-field">
+                <span class="ts-lbl">크기</span>
+                <div class="seg seg-full" id="ctsSize" role="group" aria-label="카메라 타임스탬프 크기">
+                  <button class="seg-btn" type="button" data-tsize="sm" aria-pressed="false">작게</button>
+                  <button class="seg-btn active" type="button" data-tsize="md" aria-pressed="true">보통</button>
+                  <button class="seg-btn" type="button" data-tsize="lg" aria-pressed="false">크게</button>
+                </div>
+              </div>
+              <label class="ts-dt">
+                <span class="ts-lbl">날짜 · 시간</span>
+                <input type="datetime-local" id="ctsDt" aria-label="카메라 타임스탬프 날짜와 시간">
+              </label>
+              <p class="ts-hint">비워 두면 찍는 순간의 시각이 찍혀요. 다른 시각으로 고정하고 싶으면 날짜·시간을 바꿔 보세요.</p>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
@@ -1256,6 +1679,18 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
         <h3>비네트는 어떻게 조절하나요?</h3>
         <p>선택한 톤 설명 아래 <strong>비네트</strong> 슬라이더를 0~100%로 움직이면 네 모서리가 어두워지는 정도가 실시간 미리보기와 저장 파일, ZIP 다운로드 모두에 똑같이 반영돼요. 다른 톤 카드를 누르면 그 톤의 기본 비네트 값으로 맞춰져요.</p>
       </li>
+      <li class="faq-item">
+        <h3>실시간 카메라 모드는 어떻게 쓰나요?</h3>
+        <p>상단의 <strong>카메라</strong> 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, <strong>1:1 · 4:5 · 3:4 · 16:9</strong> 비율, 비네트, 필름 그레인(OFF · 약 · 강), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 전면·후면 전환과 미니멀 셔터 버튼, 찍은 뒤 <strong>다시 찍기 · 편집기로 열기 · 사진 저장</strong>을 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 <strong>기본 카메라로 촬영</strong> 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>옛날 카메라 타임스탬프는 어떻게 넣나요?</h3>
+        <p><strong>편집</strong>과 <strong>카메라</strong> 화면 모두의 타임스탬프 패널에서 <strong>OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)</strong>을 고를 수 있어요. <strong>필름 오렌지 · 빈티지 옐로우 · 모노 화이트</strong> 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요.</p>
+      </li>
+      <li class="faq-item">
+        <h3>홈 화면에 앱처럼 설치할 수 있나요?</h3>
+        <p>네. 뮤트 스튜디오는 <strong>PWA</strong>로 설치할 수 있어요. 아이폰 Safari에서는 공유 버튼의 <strong>홈 화면에 추가</strong>, 안드로이드 Chrome에서는 메뉴의 <strong>홈 화면에 추가</strong>를 누르면 앱 아이콘으로 열려요.</p>
+      </li>
     </ul>
   </section>
 
@@ -1303,6 +1738,23 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
       <label class="modal-check"><input type="checkbox" id="introDontShow"> <span>다시 보지 않기</span></label>
       <button id="introOkBtn" class="btn primary" type="button">확인</button>
     </div>
+  </div>
+</div>
+
+<!-- 촬영 결과 프리뷰 시트 (웹·미니앱 공통) -->
+<div class="cam-modal" id="camPreviewModal" role="dialog" aria-modal="true" aria-labelledby="camPreviewTitle" hidden>
+  <div class="cam-sheet">
+    <div class="cam-sheet-head">
+      <span class="modal-kicker" id="camPreviewTitle">Captured · 촬영 결과</span>
+      <span class="cam-sheet-meta" id="camPreviewMeta">1:1 · 뮤트 스톤</span>
+    </div>
+    <div class="cam-preview-wrap"><img id="camPreviewImg" alt="촬영한 사진 미리보기"></div>
+    <div class="cam-sheet-actions">
+      <button id="camRetakeBtn" class="btn" type="button">다시 찍기</button>
+      <button id="camOpenEditBtn" class="btn" type="button">편집기로 열기</button>
+      <button id="camSaveBtn" class="btn primary" type="button">사진 저장</button>
+    </div>
+    <p class="cam-save-hint" id="camSaveHint" role="status" hidden></p>
   </div>
 </div>
 
@@ -1564,7 +2016,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
     state.contrast = t.p.contrast; state.sharp = t.p.sharp;
     state.vignette = t.p.vignette;
     state.customized = false;
-    syncActiveCard(); syncSliders(); updateChips();
+    syncActiveCard(); syncSliders(); updateChips(); syncCamToneChips();
     renderAll();
   }
 
@@ -1579,6 +2031,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   function updateChips() {
     const t = TONES.find(x => x.id === state.toneId) || TONES[0];
     toneChip.textContent = t.ko + (state.customized ? ' · 조정됨' : '');
+    camToneChip.textContent = t.ko;
     updateToneInfo();
   }
 
@@ -1741,7 +2194,12 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
     const w = canvas.width, h = canvas.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (holdOriginal) { ctx.drawImage(srcCanvas, 0, 0); return; }
+    stageWrap.classList.toggle('ts-on', ts.fmt !== 'off');
+    if (holdOriginal) {
+      ctx.drawImage(srcCanvas, 0, 0);
+      if (ts.fmt !== 'off') drawTimestamp(ctx, w, h, tsDateFor('edit'), ts);
+      return;
+    }
     const rad = (state.rot / 10) * Math.PI / 180;
     const zoom = 1 + Math.abs(Math.sin(rad)) * 1.4;
     ctx.save();
@@ -1757,6 +2215,8 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
       ctx.restore();
       updateCompareUI();
     }
+    /* 타임스탬프는 톤 위에 얹는 오버레이 — 반반 비교·원본 비교 중에도 같은 자리에 그대로 보인다 */
+    if (ts.fmt !== 'off') drawTimestamp(ctx, w, h, tsDateFor('edit'), ts);
   }
 
   function renderAll() { if (!hasImage) return; computeProcessed(); paint(); }
@@ -2176,6 +2636,8 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
     octx.translate(w / 2, h / 2); octx.scale(zoom, zoom); octx.rotate(rad);
     octx.drawImage(sCv, -w / 2, -h / 2);
     octx.restore();
+    /* 일괄 보정(ZIP)에도 편집 화면과 같은 타임스탬프 설정을 그대로 합성 */
+    if (ts.fmt !== 'off') drawTimestamp(octx, w, h, tsDateFor('edit'), ts);
     return true;
   }
 
@@ -2352,7 +2814,7 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
     themeToggle.setAttribute('aria-pressed', light ? 'true' : 'false');
     themeToggle.setAttribute('aria-label', light ? '라이트 모드 사용 중 — 다크 모드로 바꾸기' : '다크 모드 사용 중 — 라이트 모드로 바꾸기');
     themeToggleLabel.textContent = light ? '라이트' : '다크';
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', light ? '#f6f6f7' : '#0b0b0c'));
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', light ? '#f6f6f7' : '#111111'));
   }
   themeToggle.addEventListener('click', () => {
     const next = currentTheme() === 'light' ? 'dark' : 'light';
@@ -2468,6 +2930,639 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !introModal.hidden) closeIntro(); });
   if (!introSeen) openIntro();
 
+  /* ===============================================================
+     옛날 카메라 타임스탬프 (편집 화면 · 저장 · ZIP · 실시간 카메라 공용)
+     "'26 12 22"  /  "'26 12 22  19:44" — 쿼츠 필카 발광 스타일
+  =============================================================== */
+  const TS_FONT = '"Courier New", Courier, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
+  const TS_STYLES = {
+    orange: { label: '필름 오렌지', glowFill: '#ff8a22', glow: 'rgba(255,116,12,0.95)', core: '#ffd9a0' },
+    yellow: { label: '빈티지 옐로우', glowFill: '#e3a63a', glow: 'rgba(226,152,40,0.9)', core: '#ffeabd' },
+    white:  { label: '모노 화이트', glowFill: '#e8e8e6', glow: 'rgba(255,255,255,0.55)', core: '#ffffff' }
+  };
+  const TS_SIZE_MUL = { sm: 0.030, md: 0.040, lg: 0.052 };
+  const TS_FMT_LABEL = { off: 'OFF', date: '날짜만', datetime: '날짜 + 시간' };
+  // 편집·카메라가 함께 쓰는 타임스탬프 설정 (customCam/customEdit: datetime-local 값, 비면 '지금')
+  const ts = { fmt: 'off', style: 'orange', pos: 'br', size: 'md', customCam: '', customEdit: '' };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function toDatetimeInput(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function tsDateFor(view) {
+    const raw = view === 'camera' ? ts.customCam : ts.customEdit;
+    if (raw) {
+      const d = new Date(raw);
+      if (!isNaN(d.getTime())) return d;
+    }
+    return new Date();
+  }
+  function tsText(d, fmt) {
+    const datePart = "'" + pad2(d.getFullYear() % 100) + ' ' + pad2(d.getMonth() + 1) + ' ' + pad2(d.getDate());
+    if (fmt === 'date') return datePart;
+    return datePart + '  ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  // 어떤 2D 컨텍스트든(뷰파인더·편집 스테이지·고해상도 촬영본·ZIP 내보내기) 같은 비율로 스탬프를 그린다.
+  function drawTimestamp(c, w, h, d, tstate) {
+    const st = tstate || ts;
+    if (st.fmt === 'off' || !d) return;
+    const text = tsText(d, st.fmt);
+    const style = TS_STYLES[st.style] || TS_STYLES.orange;
+    const unit = Math.min(w, h);
+    const sizePx = Math.max(9, Math.round(unit * (TS_SIZE_MUL[st.size] || TS_SIZE_MUL.md)));
+    const margin = Math.round(unit * 0.05);
+    const right = st.pos[1] === 'r';
+    const top = st.pos[0] === 't';
+    const x = right ? w - margin : margin;
+    const y = top ? margin + Math.round(sizePx * 0.66) : h - margin;
+
+    c.save();
+    c.setTransform && c.setTransform(1, 0, 0, 1, 0, 0);
+    c.font = '700 ' + sizePx + 'px ' + TS_FONT;
+    c.textBaseline = 'alphabetic';
+    c.textAlign = 'left';
+    const tracking = sizePx * 0.085;
+    const chars = Array.from(text);
+    const adv = chars.map(ch => c.measureText(ch).width + tracking);
+    let total = 0;
+    for (let i = 0; i < adv.length; i++) total += adv[i];
+    total -= tracking;
+    const startX = right ? x - total : x;
+
+    const stamp = (fill, shadowColor, blur, offsetY) => {
+      c.shadowColor = shadowColor;
+      c.shadowBlur = blur;
+      c.shadowOffsetY = offsetY || 0;
+      c.fillStyle = fill;
+      let cx = startX;
+      for (let i = 0; i < chars.length; i++) {
+        c.fillText(chars[i], cx, y);
+        cx += adv[i];
+      }
+    };
+    // 1) 밝은 배경에서도 읽히게 아주 옅은 어두운 테두리
+    stamp('rgba(0,0,0,0.55)', 'rgba(0,0,0,0.75)', sizePx * 0.26, sizePx * 0.05);
+    // 2) 쿼츠 LED 발광 번짐 (두 번 겹쳐 그려 은은하게 퍼지도록)
+    stamp(style.glowFill, style.glow, sizePx * 0.55, 0);
+    stamp(style.glowFill, style.glow, sizePx * 0.55, 0);
+    // 3) 밝은 중심 숫자
+    stamp(style.core, style.glow, sizePx * 0.14, 0);
+    c.restore();
+  }
+
+  function tsSummaryText() {
+    if (ts.fmt === 'off') return 'OFF';
+    const style = TS_STYLES[ts.style] || TS_STYLES.orange;
+    return TS_FMT_LABEL[ts.fmt] + ' · ' + style.label;
+  }
+
+  function bindTsPanel(prefix, view) {
+    const attach = (wrap, attr, key) => {
+      if (!wrap) return;
+      wrap.addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn || !wrap.contains(btn)) return;
+        ts[key] = btn.dataset[attr];
+        onTsChanged(view);
+      });
+    };
+    attach($(prefix + 'Fmt'), 'tsfmt', 'fmt');
+    attach($(prefix + 'Style'), 'tstyle', 'style');
+    attach($(prefix + 'Pos'), 'tpos', 'pos');
+    attach($(prefix + 'Size'), 'tsize', 'size');
+    const dtInput = $(prefix + 'Dt');
+    if (dtInput) dtInput.addEventListener('input', () => {
+      ts[view === 'camera' ? 'customCam' : 'customEdit'] = dtInput.value || '';
+      onTsChanged(view);
+    });
+  }
+
+  function syncTsUI() {
+    [['ets', 'edit'], ['cts', 'camera']].forEach(entry => {
+      const prefix = entry[0], view = entry[1];
+      const fmtWrap = $(prefix + 'Fmt');
+      if (!fmtWrap) return;
+      const mark = (wrap, attr, val) => {
+        if (!wrap) return;
+        wrap.querySelectorAll('.seg-btn').forEach(b => {
+          const on = b.dataset[attr] === val;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      };
+      mark(fmtWrap, 'tsfmt', ts.fmt);
+      mark($(prefix + 'Style'), 'tstyle', ts.style);
+      mark($(prefix + 'Pos'), 'tpos', ts.pos);
+      mark($(prefix + 'Size'), 'tsize', ts.size);
+      const more = $(prefix + 'More');
+      if (more) more.hidden = ts.fmt === 'off';
+      const val = $(prefix + 'Val');
+      if (val) val.textContent = tsSummaryText();
+      const dt = $(prefix + 'Dt');
+      const custom = view === 'camera' ? ts.customCam : ts.customEdit;
+      if (dt && document.activeElement !== dt && dt.value !== custom) dt.value = custom;
+    });
+  }
+
+  function onTsChanged(view) {
+    syncTsUI();
+    if (view === 'edit') scheduleRender();
+  }
+
+  /* ===============================================================
+     실시간 흑백 카메라 모드 (카메라 뷰)
+  =============================================================== */
+  const editStudio = $('editStudio');
+  const cameraStudio = $('cameraStudio');
+  const tabEdit = $('tabEdit');
+  const tabCamera = $('tabCamera');
+  const camCanvas = $('camCanvas');
+  const camCtx = camCanvas.getContext('2d', { willReadFrequently: true });
+  const camFlash = $('camFlash');
+  const camMsg = $('camMsg');
+  const camMsgTitle = $('camMsgTitle');
+  const camMsgDesc = $('camMsgDesc');
+  const camRetryBtn = $('camRetryBtn');
+  const camFallbackInput = $('camFallbackInput');
+  const camShutterBtn = $('camShutterBtn');
+  const camFlipBtn = $('camFlipBtn');
+  const camFlipLabel = $('camFlipLabel');
+  const camToneGrid = $('camToneGrid');
+  const camToneChip = $('camToneChip');
+  const camModeChip = $('camModeChip');
+  const camRatios = $('camRatios');
+  const camVignette = $('camVignette');
+  const camVignetteVal = $('camVignetteVal');
+  const camGrain = $('camGrain');
+  const camGrainVal = $('camGrainVal');
+  const camPreviewModal = $('camPreviewModal');
+  const camPreviewImg = $('camPreviewImg');
+  const camPreviewMeta = $('camPreviewMeta');
+  const camSaveHint = $('camSaveHint');
+  const camRetakeBtn = $('camRetakeBtn');
+  const camOpenEditBtn = $('camOpenEditBtn');
+  const camSaveBtn = $('camSaveBtn');
+
+  // 백그라운드에서 디코딩만 하는 비디오 요소 (iOS Safari에서도 재생되도록 DOM에 붙여 둠)
+  const camVideo = document.createElement('video');
+  camVideo.id = 'camVideo';
+  camVideo.setAttribute('playsinline', '');
+  camVideo.setAttribute('webkit-playsinline', '');
+  camVideo.muted = true;
+  camVideo.autoplay = true;
+  camVideo.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;';
+  document.body.appendChild(camVideo);
+
+  const CAM_RATIO = { '1:1': 1, '4:5': 4 / 5, '3:4': 3 / 4, '16:9': 16 / 9 };
+  const CAM_GRAIN = [0, 9, 20];
+  const CAM_GRAIN_LABEL = ['OFF', '약', '강'];
+  const CAM_PREVIEW_LONG = 480; // 실시간 미리보기 저해상도 캔버스 (긴 변)
+  let currentView = 'edit';
+  const cam = { active: false, ready: false, paused: false, facing: 'environment', ratio: '1:1', grain: 0, vignette: TONES[0].p.vignette, stream: null, raf: 0, lastFrame: 0 };
+  let lastCapture = null;
+
+  function camAspect() { return CAM_RATIO[cam.ratio] || 1; }
+  function camCrop(vw, vh, ar) {
+    let sx, sy, sw, sh;
+    if (vw / vh > ar) { sh = vh; sw = vh * ar; sx = (vw - sw) / 2; sy = 0; }
+    else { sw = vw; sh = vw / ar; sx = 0; sy = (vh - sh) / 2; }
+    return { sx, sy, sw, sh };
+  }
+  function camViewDims() {
+    const ar = camAspect();
+    return ar >= 1
+      ? { w: CAM_PREVIEW_LONG, h: Math.round(CAM_PREVIEW_LONG / ar) }
+      : { w: Math.round(CAM_PREVIEW_LONG * ar), h: CAM_PREVIEW_LONG };
+  }
+  // 선택한 톤의 실제 보정 파이프라인을 그대로 쓰고, 비네트·그레인은 카메라 옵션으로 바꿔 끼운다.
+  function camParams(live) {
+    const t = TONES.find(x => x.id === state.toneId) || TONES[0];
+    return {
+      desat: t.p.desat, exposure: t.p.exposure, contrast: t.p.contrast,
+      sharp: live ? 0 : t.p.sharp,
+      gamma: t.p.gamma, lift: t.p.lift, crush: t.p.crush,
+      tintS: t.p.tintS, tintH: t.p.tintH,
+      grain: CAM_GRAIN[cam.grain], vignette: cam.vignette
+    };
+  }
+
+  function buildCamToneGrid() {
+    const frag = document.createDocumentFragment();
+    TONES.forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cam-tone';
+      btn.dataset.tone = t.id;
+      btn.setAttribute('aria-pressed', 'false');
+      const ko = document.createElement('span'); ko.className = 'ct-ko'; ko.textContent = t.ko;
+      const en = document.createElement('em'); en.className = 'ct-en'; en.textContent = t.en;
+      btn.appendChild(ko); btn.appendChild(en);
+      btn.addEventListener('click', () => {
+        selectTone(t.id);
+        cam.vignette = t.p.vignette;
+        syncCamControls();
+      });
+      frag.appendChild(btn);
+    });
+    camToneGrid.appendChild(frag);
+  }
+
+  function syncCamToneChips() {
+    document.querySelectorAll('.cam-tone').forEach(c => {
+      const on = c.dataset.tone === state.toneId;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function syncCamControls() {
+    camVignette.value = cam.vignette;
+    camVignetteVal.textContent = cam.vignette + '%';
+    camGrain.querySelectorAll('.seg-btn').forEach(b => {
+      const on = Number(b.dataset.grain) === cam.grain;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    camGrainVal.textContent = CAM_GRAIN_LABEL[cam.grain];
+    camModeChip.textContent = cam.ratio + ' · ' + (cam.facing === 'user' ? '전면' : '후면');
+    camFlipLabel.textContent = cam.facing === 'user' ? '후면' : '전면';
+    camFlipBtn.setAttribute('aria-label', cam.facing === 'user' ? '후면 카메라로 전환' : '전면 카메라로 전환');
+    const t = TONES.find(x => x.id === state.toneId) || TONES[0];
+    camToneChip.textContent = t.ko;
+  }
+
+  function syncRatioSeg() {
+    camRatios.querySelectorAll('.seg-btn').forEach(b => {
+      const on = b.dataset.ratio === cam.ratio;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function showCamUnavailable(title, desc) {
+    camMsgTitle.textContent = title;
+    camMsgDesc.textContent = desc;
+    camMsg.hidden = false;
+    camShutterBtn.disabled = true;
+    try { camVideo.pause(); } catch (_) {}
+  }
+  function hideCamUnavailable() {
+    camMsg.hidden = true;
+  }
+
+  function stopCamStream() {
+    if (cam.stream) {
+      try { cam.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+    }
+    cam.stream = null;
+    cam.ready = false;
+    camShutterBtn.disabled = true;
+    try { camVideo.pause(); } catch (_) {}
+    try { camVideo.srcObject = null; } catch (_) {}
+  }
+
+  async function startCamera() {
+    cam.active = true;
+    cam.paused = false;
+    cam.ready = false;
+    stopCamStream();
+    if (IS_MINI_APP) {
+      showCamUnavailable('피클 앱 안에서는 실시간 카메라를 열 수 없어요', '아래 버튼을 누르면 기기의 기본 카메라가 열리고, 찍은 사진이 선택한 톤으로 편집 화면에 바로 들어와요.');
+      camRetryBtn.hidden = true;
+      return;
+    }
+    camRetryBtn.hidden = false;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showCamUnavailable('이 환경에서는 실시간 카메라를 열 수 없어요', '카메라를 지원하지 않는 브라우저이거나 앱 안의 화면이에요. 아래 버튼으로 기기의 기본 카메라를 열어 촬영한 사진을 그대로 불러와 보정할 수 있어요.');
+      return;
+    }
+    hideCamUnavailable();
+    camModeChip.textContent = '카메라 여는 중…';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: cam.facing, width: { ideal: 1920 }, height: { ideal: 1920 } },
+        audio: false
+      });
+      if (!cam.active || currentView !== 'camera') {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
+      cam.stream = stream;
+      camVideo.srcObject = stream;
+      await new Promise(resolve => {
+        if (camVideo.readyState >= 2 && camVideo.videoWidth) { resolve(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; resolve(); };
+        camVideo.addEventListener('loadedmetadata', finish, { once: true });
+        camVideo.addEventListener('loadeddata', finish, { once: true });
+        setTimeout(finish, 2500);
+      });
+      try { await camVideo.play(); } catch (_) {}
+      if (!cam.active || currentView !== 'camera' || cam.stream !== stream) return;
+      cam.ready = true;
+      camShutterBtn.disabled = false;
+      hideCamUnavailable();
+      const dims = camViewDims();
+      camCanvas.width = dims.w; camCanvas.height = dims.h;
+      syncCamControls();
+      startCamLoop();
+      renderCamFrame();
+    } catch (err) {
+      if (!cam.active || currentView !== 'camera') return;
+      stopCamStream();
+      syncCamControls();
+      const name = (err && err.name) || '';
+      if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError') {
+        showCamUnavailable('카메라 권한이 꺼져 있어요', '주소창의 카메라 권한을 허용으로 바꾸고 다시 시도하거나, 아래 버튼으로 기기의 기본 카메라를 열어 촬영한 사진을 그대로 불러오세요.');
+      } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') {
+        showCamUnavailable('사용할 수 있는 카메라를 찾지 못했어요', '아래 버튼으로 기기의 기본 카메라를 열어 촬영한 사진을 그대로 불러와 보정할 수 있어요.');
+      } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+        showCamUnavailable('카메라를 열지 못했어요', '다른 앱이 카메라를 쓰고 있다면 닫고 다시 시도해 주세요. 아래 버튼으로 기본 카메라 촬영도 가능해요.');
+      } else {
+        showCamUnavailable('실시간 카메라를 열 수 없어요', '이 환경에서 카메라는 지원되지 않거나 권한이 막혀 있어요. 아래 버튼으로 기기의 기본 카메라를 열어 촬영한 사진을 불러와 보정할 수 있어요.');
+      }
+    }
+  }
+
+  function renderCamFrame() {
+    if (!cam.ready || !camVideo.videoWidth) return;
+    const dims = camViewDims();
+    const w = dims.w, h = dims.h;
+    if (camCanvas.width !== w || camCanvas.height !== h) { camCanvas.width = w; camCanvas.height = h; }
+    const r = camCrop(camVideo.videoWidth, camVideo.videoHeight, camAspect());
+    camCtx.save();
+    camCtx.setTransform(1, 0, 0, 1, 0, 0);
+    camCtx.clearRect(0, 0, w, h);
+    if (cam.facing === 'user') { camCtx.translate(w, 0); camCtx.scale(-1, 1); }
+    camCtx.drawImage(camVideo, r.sx, r.sy, r.sw, r.sh, 0, 0, w, h);
+    camCtx.restore();
+    const id = camCtx.getImageData(0, 0, w, h);
+    applyTone(id.data, w, h, camParams(true));
+    camCtx.putImageData(id, 0, 0);
+    // 뷰파인더 위에도 저장본과 똑같은 비율로 타임스탬프를 겹쳐 그린다
+    drawTimestamp(camCtx, w, h, tsDateFor('camera'), ts);
+  }
+
+  function startCamLoop() {
+    if (cam.raf) return;
+    const tick = t => {
+      if (!cam.active) { cam.raf = 0; return; }
+      cam.raf = requestAnimationFrame(tick);
+      if (!cam.ready || cam.paused) return;
+      if (t - cam.lastFrame < 32) return; // ~30fps 상한 — 부드러움과 발열의 균형
+      cam.lastFrame = t;
+      renderCamFrame();
+    };
+    cam.raf = requestAnimationFrame(tick);
+  }
+
+  function stopCamera() {
+    cam.active = false;
+    cam.paused = false;
+    if (cam.raf) { cancelAnimationFrame(cam.raf); cam.raf = 0; }
+    stopCamStream();
+    closeCamPreview(true);
+  }
+
+  function setView(view) {
+    const toCam = view === 'camera';
+    if (toCam === (currentView === 'camera')) return;
+    currentView = toCam ? 'camera' : 'edit';
+    document.body.setAttribute('data-view', currentView);
+    editStudio.hidden = toCam;
+    cameraStudio.hidden = !toCam;
+    tabEdit.setAttribute('aria-selected', toCam ? 'false' : 'true');
+    tabCamera.setAttribute('aria-selected', toCam ? 'true' : 'false');
+    tabEdit.tabIndex = toCam ? -1 : 0;
+    tabCamera.tabIndex = toCam ? 0 : -1;
+    hideNoticeTip(true);
+    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
+    if (toCam) {
+      syncRatioSeg();
+      syncCamControls();
+      syncTsUI();
+      const dims = camViewDims();
+      camCanvas.width = dims.w; camCanvas.height = dims.h;
+      startCamera();
+    } else {
+      stopCamera(); // 편집으로 돌아가면 카메라 트랙을 반드시 정지
+      scheduleRender();
+    }
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const comma = dataUrl.indexOf(',');
+    const bin = atob(dataUrl.slice(comma + 1));
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: 'image/jpeg' });
+  }
+  function stampForName(d) {
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+
+  // 셔터: 비디오의 원본 프레임을 고해상도로 잘라(비율 중앙 크롭) 톤·그레인·비네트·타임스탬프를 합성
+  function captureCamFrame() {
+    if (!cam.ready || !camVideo.videoWidth) return null;
+    const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+    const r = camCrop(vw, vh, camAspect());
+    const outW = Math.max(1, Math.round(r.sw)), outH = Math.max(1, Math.round(r.sh));
+
+    // 원본(톤 전) 캔버스 — 전면 카메라는 미리보기와 똑같이 좌우반전해서 저장
+    const raw = document.createElement('canvas');
+    raw.width = outW; raw.height = outH;
+    const rctx = raw.getContext('2d');
+    if (cam.facing === 'user') { rctx.translate(outW, 0); rctx.scale(-1, 1); }
+    rctx.drawImage(camVideo, r.sx, r.sy, r.sw, r.sh, 0, 0, outW, outH);
+    rctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    const out = document.createElement('canvas');
+    out.width = outW; out.height = outH;
+    const octx = out.getContext('2d', { willReadFrequently: true });
+    octx.drawImage(raw, 0, 0);
+    const id = octx.getImageData(0, 0, outW, outH);
+    applyTone(id.data, outW, outH, camParams(false));
+    octx.putImageData(id, 0, 0);
+    const dt = tsDateFor('camera');
+    drawTimestamp(octx, outW, outH, dt, ts);
+
+    return {
+      dataUrl: out.toDataURL('image/jpeg', 0.94),
+      rawCanvas: raw, w: outW, h: outH, dt,
+      toneId: state.toneId, vignette: cam.vignette, ratio: cam.ratio, facing: cam.facing
+    };
+  }
+
+  function showCamPreview(cap) {
+    lastCapture = cap;
+    cam.paused = true;
+    try { camVideo.pause(); } catch (_) {}
+    camPreviewImg.src = cap.dataUrl;
+    const t = TONES.find(x => x.id === cap.toneId) || TONES[0];
+    camPreviewMeta.textContent = cap.ratio + ' · ' + t.ko + (ts.fmt !== 'off' ? ' · ' + tsSummaryText() : '');
+    camSaveHint.hidden = true;
+    camSaveHint.textContent = '';
+    camPreviewModal.classList.remove('show');
+    camPreviewModal.hidden = false;
+    setTimeout(() => { try { camRetakeBtn.focus({ preventScroll: true }); } catch (_) {} }, 30);
+  }
+
+  function closeCamPreview(silent) {
+    if (camPreviewModal.hidden) return;
+    camPreviewModal.hidden = true;
+    camPreviewImg.removeAttribute('src');
+    if (!silent && cam.active) {
+      cam.paused = false;
+      try { camVideo.play().catch(() => {}); } catch (_) {}
+    }
+  }
+
+  // 기본 카메라 촬영본·실시간 카메라 촬영본을 편집 화면의 한 컷으로 불러온다 (선택한 톤 적용)
+  function loadExternalPhoto(shot, toneId, vignette) {
+    if (shots.length >= MAX_SHOTS) {
+      showNotice(`한 번에 최대 ${MAX_SHOTS}장까지예요. 편집 화면에서 일부를 빼고 다시 시도해 주세요.`);
+      return false;
+    }
+    shots.push(shot);
+    activeIdx = shots.length - 1;
+    sourceIsSample = false;
+    rebuildStrip();
+    selectTone(toneId);
+    const t = TONES.find(x => x.id === state.toneId) || TONES[0];
+    state.vignette = vignette;
+    state.customized = vignette !== t.p.vignette;
+    syncSliders(); updateChips();
+    activateShot(activeIdx);
+    return true;
+  }
+
+  async function openCaptureInEdit() {
+    if (!lastCapture) return;
+    const cap = lastCapture;
+    closeCamPreview(true);
+    let img = null;
+    try {
+      const rawUrl = cap.rawCanvas.toDataURL('image/jpeg', 0.95);
+      img = await new Promise(resolve => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = rawUrl;
+      });
+    } catch (_) { img = null; }
+    if (!img) return;
+    // 찍은 시각으로 타임스탬프를 고정해 두어 편집 화면 미리보기가 촬영본과 똑같게 보이도록
+    ts.customEdit = toDatetimeInput(cap.dt);
+    syncTsUI();
+    const ok = loadExternalPhoto({ name: 'camera-' + stampForName(cap.dt) + '.jpg', img, thumbUrl: makeThumbUrl(img) }, cap.toneId, cap.vignette);
+    if (!ok) return;
+    setView('edit');
+    showNotice('촬영한 사진을 편집 화면으로 옮겼어요. 세부 수치를 조정하거나 다른 컷과 함께 ZIP으로 저장할 수 있어요.');
+  }
+
+  tabEdit.addEventListener('click', () => setView('edit'));
+  tabCamera.addEventListener('click', () => setView('camera'));
+  [tabEdit, tabCamera].forEach(tb => tb.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = currentView === 'camera' ? 'edit' : 'camera';
+    setView(next);
+    (next === 'camera' ? tabCamera : tabEdit).focus();
+  }));
+
+  camShutterBtn.addEventListener('click', () => {
+    if (!cam.ready || !cam.active) return;
+    camFlash.classList.remove('on');
+    void camFlash.offsetWidth;
+    camFlash.classList.add('on');
+    const cap = captureCamFrame();
+    if (!cap) return;
+    showCamPreview(cap);
+  });
+
+  camFlipBtn.addEventListener('click', () => {
+    cam.facing = cam.facing === 'user' ? 'environment' : 'user';
+    syncCamControls();
+    startCamera();
+  });
+
+  camRatios.addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn || !camRatios.contains(btn)) return;
+    cam.ratio = btn.dataset.ratio;
+    syncRatioSeg(); syncCamControls();
+    const dims = camViewDims();
+    camCanvas.width = dims.w; camCanvas.height = dims.h;
+    if (cam.ready) renderCamFrame();
+  });
+
+  camVignette.addEventListener('input', () => {
+    cam.vignette = Number(camVignette.value);
+    camVignetteVal.textContent = cam.vignette + '%';
+  });
+
+  camGrain.addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn || !camGrain.contains(btn)) return;
+    cam.grain = Number(btn.dataset.grain);
+    syncCamControls();
+  });
+
+  camRetryBtn.addEventListener('click', () => { startCamera(); });
+
+  // 기본 카메라 촬영(input capture) → 촬영 즉시 선택한 톤으로 편집 화면에 로드
+  camFallbackInput.addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const img = await readFileAsImage(f);
+    if (!img) { camMsgDesc.textContent = '사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.'; return; }
+    const ok = loadExternalPhoto({ name: f.name || 'camera-shot.jpg', img, thumbUrl: makeThumbUrl(img) }, state.toneId, cam.vignette);
+    if (!ok) return;
+    setView('edit');
+    showNotice('기본 카메라로 찍은 사진을 선택한 톤으로 편집 화면에 불러왔어요.');
+  });
+
+  camRetakeBtn.addEventListener('click', () => closeCamPreview(false));
+  camOpenEditBtn.addEventListener('click', openCaptureInEdit);
+  camPreviewModal.addEventListener('click', e => { if (e.target === camPreviewModal) closeCamPreview(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !camPreviewModal.hidden) closeCamPreview(false); });
+
+  camSaveBtn.addEventListener('click', async () => {
+    if (!lastCapture) return;
+    const cap = lastCapture;
+    const fname = 'mute-studio-cam-' + stampForName(cap.dt) + '.jpg';
+    const blob = dataUrlToBlob(cap.dataUrl);
+    const file = new File([blob], fname, { type: 'image/jpeg' });
+    if (navigator.canShare && typeof navigator.share === 'function' && navigator.canShare({ files: [file] })) {
+      camSaveHint.hidden = false;
+      camSaveHint.textContent = "공유 시트에서 '이미지 저장'을 누르면 사진 앱에 저장돼요.";
+      try { await navigator.share({ files: [file], title: '뮤트 스튜디오' }); return; }
+      catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, fname);
+    setTimeout(() => URL.revokeObjectURL(url), 6000);
+    camSaveHint.hidden = false;
+    camSaveHint.textContent = 'JPG 파일로 저장했어요. 브라우저 다운로드 폴더에서 확인할 수 있어요.';
+  });
+
+  // 페이지를 닫거나 다른 곳으로 이동할 때 카메라 트랙을 반드시 정지한다
+  function releaseCameraOnUnload() {
+    cam.active = false;
+    if (cam.raf) { cancelAnimationFrame(cam.raf); cam.raf = 0; }
+    stopCamStream();
+  }
+  window.addEventListener('pagehide', releaseCameraOnUnload);
+  window.addEventListener('beforeunload', releaseCameraOnUnload);
+  window.addEventListener('pageshow', e => { if (e.persisted && currentView === 'camera') startCamera(); });
+
+  // 편집 화면에서 타임스탬프가 '지금 시각'일 때 분이 바뀌면 다시 그려 준다
+  setInterval(() => {
+    if (currentView === 'edit' && ts.fmt !== 'off' && !ts.customEdit && !document.hidden) scheduleRender();
+  }, 15000);
+
   /* ---------------------------------------------------------------
      Init
   --------------------------------------------------------------- */
@@ -2475,8 +3570,27 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   applyTheme(currentTheme());
   syncSplitUI();
   syncActiveCard(); syncSliders(); updateChips(); updateSourceUI();
+  bindTsPanel('ets', 'edit');
+  bindTsPanel('cts', 'camera');
+  syncTsUI();
+  buildCamToneGrid();
+  syncCamToneChips();
+  syncRatioSeg();
+  syncCamControls();
+  document.body.setAttribute('data-view', 'edit');
   loadSample();
 })();
 </script>
+
+<!-- [WEB ONLY START] -->
+<script>
+  /* PWA: 앱 셸 서비스워커 등록 — https(또는 localhost)에서만, 실패해도 조용히 넘어감 */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+<!-- [WEB ONLY END] -->
 </body>
 </html>
