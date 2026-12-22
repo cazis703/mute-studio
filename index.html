@@ -121,7 +121,7 @@
     {
       "@type": "Question",
       "name": "여러 장을 한 번에 보정할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 사진 올리기에서 여러 장을 한 번에 고르면(최대 50장 권장) PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 컷 썸네일 스트립이 생기고, 고른 톤과 비네트가 모든 컷에 함께 적용돼요. 현재 컷은 JPG로 하나씩, 전체는 ZIP 파일 하나로 내려받을 수 있어요." }
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 사진 올리기에서 여러 장을 한 번에 고르면(최대 50장 권장) PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 컷 썸네일 스트립이 생기고, 고른 톤과 비네트가 모든 컷에 함께 적용돼요. 현재 컷은 JPG로 하나씩, 전체는 PC에서 ZIP 파일 하나로 내려받을 수 있고, 휴대폰에서는 공유 버튼으로 OS 공유 시트를 열어 여러 장을 한 번에 카카오톡·사진 앱으로 보내거나 한 장씩 공유할 수 있어요." }
     },
     {
       "@type": "Question",
@@ -136,7 +136,7 @@
     {
       "@type": "Question",
       "name": "옛날 카메라 타임스탬프는 어떻게 넣나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "[편집]과 [카메라] 화면 모두의 타임스탬프 패널에서 OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)을 고를 수 있어요. 정통 7세그먼트 쿼츠 LED로 그리는 필름 오렌지·빈티지 옐로우·모노 화이트 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요." }
+      "acceptedAnswer": { "@type": "Answer", "text": "[편집]과 [카메라] 화면 모두의 타임스탬프 패널에서 OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)을 고를 수 있어요. 정통 7세그먼트 쿼츠 LED로 그리는 필름 오렌지·빈티지 옐로우·모노 화이트 세 가지 발광 스타일, 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 타임스탬프는 항상 우하단에 여유 있는 여백으로 찍힙니다. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요." }
     },
     {
       "@type": "Question",
@@ -1196,6 +1196,176 @@ canvas#camCanvas {
 .cam-sheet-actions .btn { padding: 0 8px; font-size: 12.5px; }
 .cam-save-hint { margin: 0; font-size: 11.5px; color: var(--text); line-height: 1.55; }
 .cam-save-hint[hidden] { display: none; }
+
+/* ================================================================
+   모바일 공유 (Web Share API) — OS 공유 시트에서 카카오톡 · 사진 저장
+   ================================================================ */
+.share-btn { display: none; }
+body.share-primary .share-btn { display: inline-flex; }
+#saveBtn .ic-share { display: none; }
+body.share-primary #saveBtn .ic-dl { display: none; }
+body.share-primary #saveBtn .ic-share { display: block; }
+body.share-primary .cam-sheet-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.share-primary .cam-sheet-actions #camSaveBtn { grid-column: 1 / -1; }
+body.share-primary .batch-actions .share-btn { flex: 1 1 100%; }
+body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
+.share-fallback {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  border-top: 1px solid var(--line); padding-top: 8px;
+}
+.share-fallback[hidden] { display: none; }
+.share-fallback-msg { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text); word-break: keep-all; }
+.share-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 172px; overflow-y: auto; }
+.share-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 3px 0; border-top: 1px solid var(--line); }
+.share-row:first-child { border-top: 0; }
+.share-row-idx { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .06em; }
+.share-row-name { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.share-row-btn { flex: 0 0 auto; min-height: 40px; padding: 0 14px; font-size: 12px; }
+.share-fallback-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.share-fallback-actions .btn { min-height: 40px; font-size: 12px; }
+
+.app-toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(6px); z-index: 130; max-width: calc(100vw - 32px);
+  background: var(--paper); color: var(--ink); border-radius: 3px;
+  padding: 10px 14px; font-size: 12px; font-weight: 600; line-height: 1.45; text-align: center;
+  box-shadow: 0 12px 32px rgba(0,0,0,.45); opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.app-toast[hidden] { display: none; }
+
+/* ================================================================
+   모바일 카메라 탭 — 한 화면(100dvh)에 뷰파인더 + 핵심 조작부 수납
+   ================================================================ */
+@media (max-width: 899px) {
+  body[data-view="camera"] { overflow: hidden; height: 100vh; height: 100dvh; }
+  body[data-view="camera"] .app {
+    height: 100vh; height: 100dvh; gap: 8px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 0;
+  }
+  body[data-view="camera"] .site-nav,
+  body[data-view="camera"] .privacy-banner,
+  body[data-view="camera"] .notice-tip,
+  body[data-view="camera"] .content,
+  body[data-view="camera"] .site-footer { display: none !important; }
+  body[data-view="camera"] .topbar {
+    flex: 0 0 auto; flex-wrap: nowrap; row-gap: 0; gap: 8px; padding-bottom: 8px;
+  }
+  body[data-view="camera"] .brand > div:not(.brand-badge) { display: none; }
+  body[data-view="camera"] .brand-badge { width: 32px; height: 32px; font-size: 15px; }
+  body[data-view="camera"] .view-tabs { order: 0; flex: 1 1 auto; display: flex; min-width: 0; }
+  body[data-view="camera"] .view-tab { flex: 1 1 50%; min-height: 40px; padding: 0 8px; }
+  body[data-view="camera"] .top-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px; }
+  body[data-view="camera"] .top-actions .btn { min-height: 40px; padding: 0 10px; font-size: 12px; }
+
+  body[data-view="camera"] #cameraStudio {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; flex-direction: column; gap: 8px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  body[data-view="camera"] #cameraStudio .stage-col,
+  body[data-view="camera"] #cameraStudio .workspace,
+  body[data-view="camera"] #cameraStudio .workspace-grid { display: contents; }
+
+  /* 1) 뷰파인더 — 남은 높이를 전부 채우고 비율을 지키며 맞춤 */
+  body[data-view="camera"] #cameraStudio .cam-stage {
+    order: 1; flex: 1 1 auto; min-height: 0; max-height: none; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body[data-view="camera"] #cameraStudio .cam-stage canvas#camCanvas { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+
+  /* 2) 톤 스와치 — 가로 한 줄 스크롤 컴팩트 스트립 */
+  body[data-view="camera"] #cameraStudio .lookbook {
+    order: 2; display: block; padding: 0; border: 0; border-radius: 0;
+    background: transparent; min-width: 0; overflow: visible;
+  }
+  body[data-view="camera"] #cameraStudio .lookbook .panel-head { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-tone-grid {
+    display: flex; flex-wrap: nowrap; gap: 10px;
+    overflow-x: auto; overflow-y: hidden; padding: 2px 2px 4px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  body[data-view="camera"] #cameraStudio .cam-tone-grid::-webkit-scrollbar { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-tone {
+    flex: 0 0 auto; flex-direction: column; align-items: center; gap: 4px;
+    width: 56px; min-height: 0; padding: 0;
+    background: transparent; border: 0; border-radius: 0; text-align: center;
+  }
+  body[data-view="camera"] #cameraStudio .cam-tone:hover { border-color: transparent; }
+  body[data-view="camera"] #cameraStudio .cam-tone:active { transform: scale(.94); }
+  body[data-view="camera"] #cameraStudio .ct-swatch { width: 44px; height: 44px; transition: box-shadow .15s ease; }
+  body[data-view="camera"] #cameraStudio .ct-meta { flex: 0 0 auto; width: 100%; align-items: center; }
+  body[data-view="camera"] #cameraStudio .ct-line { justify-content: center; width: 100%; }
+  body[data-view="camera"] #cameraStudio .ct-ko { width: 100%; font-size: 10px; font-weight: 600; text-align: center; }
+  body[data-view="camera"] #cameraStudio .ct-en,
+  body[data-view="camera"] #cameraStudio .ct-desc { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-tone.active { background: transparent; color: var(--text); border-color: transparent; }
+  body[data-view="camera"] #cameraStudio .cam-tone.active .ct-swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--paper); }
+  body[data-view="camera"] #cameraStudio .cam-tone.active .ct-ko { font-weight: 800; }
+
+  /* 3) 타임스탬프 · 그레인 · 비네트 — 한두 줄로 압축 */
+  body[data-view="camera"] #cameraStudio .side-panel.cam-panel {
+    order: 3; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center;
+    gap: 6px 10px; padding: 0; border: 0; border-radius: 0; background: transparent;
+  }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-ctl {
+    order: 1; flex: 1 1 100%; min-width: 0; max-width: 100%; border: 0; padding: 0; gap: 6px;
+  }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-ctl .opt-head { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-ctl > .seg .seg-btn { min-height: 38px; font-size: 11.5px; padding: 0 6px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more {
+    flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px;
+    width: 100%; max-width: 100%; min-width: 0;
+    overflow-x: auto; padding: 0 0 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more::-webkit-scrollbar { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .ts-field { flex: 0 0 auto; flex-direction: row; align-items: center; gap: 0; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .ts-lbl { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .seg { width: auto; flex: 0 0 auto; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .seg-btn { flex: 0 0 auto; min-height: 36px; padding: 0 8px; font-size: 11px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .ts-dt { flex-direction: row; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-more .ts-dt input { width: auto; min-height: 36px; height: 36px; padding: 0 8px; font-size: 11.5px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .ts-hint { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block {
+    order: 2; flex: 0 0 auto; flex-direction: row; align-items: center; gap: 6px;
+    border: 0; padding: 0;
+  }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .opt-head { display: flex; gap: 0; }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .opt-head .lbl { font-size: 11px; white-space: nowrap; }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .opt-head .lbl em,
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .opt-head .val { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .seg { width: auto; }
+  body[data-view="camera"] #cameraStudio .cam-panel .opt-block .seg-btn { flex: 0 0 auto; min-height: 36px; padding: 0 9px; font-size: 11px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .vignette-ctl {
+    order: 3; flex: 1 1 120px; min-width: 110px; flex-direction: row; align-items: center; gap: 6px;
+    border: 0; padding: 0;
+  }
+  body[data-view="camera"] #cameraStudio .cam-panel .vignette-head { flex: 0 0 auto; gap: 4px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .vignette-head .lbl em { display: none; }
+  body[data-view="camera"] #cameraStudio .cam-panel .vignette-head .lbl { font-size: 11px; }
+  body[data-view="camera"] #cameraStudio .cam-panel .vignette-ctl input[type="range"] { flex: 1 1 auto; min-width: 0; height: 32px; }
+
+  /* 4) 셔터 바 — 비율 · 셔터 · 전환 (엄지 닿는 맨 아래) */
+  body[data-view="camera"] #cameraStudio .cam-bar {
+    order: 4; flex: 0 0 auto; padding: 6px 8px; gap: 8px;
+  }
+  body[data-view="camera"] #cameraStudio .cam-ratios .seg-btn { min-height: 40px; }
+  body[data-view="camera"] #cameraStudio .cam-shutter { width: 56px; height: 56px; }
+  body[data-view="camera"] #cameraStudio .cam-shutter-core { width: 44px; height: 44px; }
+  body[data-view="camera"] #cameraStudio .cam-flip { min-height: 40px; }
+
+  /* 5) 개인정보 한 줄 — 맨 아래 */
+  body[data-view="camera"] #cameraStudio .cam-hint { order: 5; font-size: 9.5px; line-height: 1.3; }
+}
+/* 가로로 돌렸을 때처럼 높이가 아주 낮은 화면은 한 화면 고정 대신 스크롤 허용 */
+@media (max-width: 899px) and (max-height: 560px) {
+  body[data-view="camera"] { overflow-y: auto; }
+  body[data-view="camera"] .app { height: auto; min-height: 100dvh; }
+  body[data-view="camera"] #cameraStudio { flex: 0 0 auto; }
+  body[data-view="camera"] #cameraStudio .cam-stage { flex: 0 0 auto; height: 56dvh; }
+}
 </style>
 </head>
 <body>
@@ -1230,7 +1400,8 @@ canvas#camCanvas {
       </label>
       <input id="fileInput" type="file" accept="image/*" multiple hidden>
       <button id="saveBtn" class="btn primary edit-only" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
+        <svg class="ic-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
+        <svg class="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1"/><path d="m8.2 13.2 7.6 4.1"/></svg>
         <span id="saveBtnLabel">저장</span>
       </button>
     </div>
@@ -1322,6 +1493,10 @@ canvas#camCanvas {
       <div id="batchBar" class="batch-bar" hidden>
         <div class="thumb-strip" id="thumbStrip" role="group" aria-label="올린 사진 컷"></div>
         <div class="batch-actions">
+          <button id="shareBtn" class="btn primary share-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1"/><path d="m8.2 13.2 7.6 4.1"/></svg>
+            <span id="shareBtnLabel">공유 · 카톡 보내기</span>
+          </button>
           <button id="zipBtn" class="btn primary" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m8.5 10.5 3.5 3.5 3.5-3.5"/><rect x="5" y="17" width="14" height="3.5" rx="1"/></svg>
             <span id="zipBtnLabel">전체 ZIP 다운로드</span>
@@ -1329,7 +1504,15 @@ canvas#camCanvas {
           <span class="zip-status" id="zipStatus" role="status" aria-live="polite" hidden></span>
           <button id="clearAllBtn" class="text-btn" type="button">전체 비우기</button>
         </div>
-        <p class="batch-hint">톤과 비네트는 올린 모든 컷에 함께 적용돼요 · 한 번에 최대 50장</p>
+        <p class="batch-hint" id="batchHint">톤과 비네트는 올린 모든 컷에 함께 적용돼요 · 한 번에 최대 50장</p>
+        <div class="share-fallback" id="shareFallback" hidden>
+          <p class="share-fallback-msg" id="shareFallbackMsg" role="status"></p>
+          <ol class="share-list" id="shareList"></ol>
+          <div class="share-fallback-actions">
+            <button id="shareFallbackZip" class="btn" type="button">ZIP으로 저장</button>
+            <button id="shareFallbackClose" class="text-btn" type="button">닫기</button>
+          </div>
+        </div>
       </div>
       <p class="batch-notice" id="batchNotice" role="status" hidden></p>
 
@@ -1392,15 +1575,6 @@ canvas#camCanvas {
                   <button class="seg-btn active" type="button" data-tstyle="orange" aria-pressed="true"><i class="ts-dot orange" aria-hidden="true"></i>필름 오렌지</button>
                   <button class="seg-btn" type="button" data-tstyle="yellow" aria-pressed="false"><i class="ts-dot yellow" aria-hidden="true"></i>빈티지 옐로우</button>
                   <button class="seg-btn" type="button" data-tstyle="white" aria-pressed="false"><i class="ts-dot white" aria-hidden="true"></i>모노 화이트</button>
-                </div>
-              </div>
-              <div class="ts-field">
-                <span class="ts-lbl">위치</span>
-                <div class="seg seg-full" id="etsPos" role="group" aria-label="타임스탬프 위치">
-                  <button class="seg-btn active" type="button" data-tpos="br" aria-pressed="true">우하단</button>
-                  <button class="seg-btn" type="button" data-tpos="bl" aria-pressed="false">좌하단</button>
-                  <button class="seg-btn" type="button" data-tpos="tr" aria-pressed="false">우상단</button>
-                  <button class="seg-btn" type="button" data-tpos="tl" aria-pressed="false">좌상단</button>
                 </div>
               </div>
               <div class="ts-field">
@@ -1556,15 +1730,6 @@ canvas#camCanvas {
                 </div>
               </div>
               <div class="ts-field">
-                <span class="ts-lbl">위치</span>
-                <div class="seg seg-full" id="ctsPos" role="group" aria-label="카메라 타임스탬프 위치">
-                  <button class="seg-btn active" type="button" data-tpos="br" aria-pressed="true">우하단</button>
-                  <button class="seg-btn" type="button" data-tpos="bl" aria-pressed="false">좌하단</button>
-                  <button class="seg-btn" type="button" data-tpos="tr" aria-pressed="false">우상단</button>
-                  <button class="seg-btn" type="button" data-tpos="tl" aria-pressed="false">좌상단</button>
-                </div>
-              </div>
-              <div class="ts-field">
                 <span class="ts-lbl">크기</span>
                 <div class="seg seg-full" id="ctsSize" role="group" aria-label="카메라 타임스탬프 크기">
                   <button class="seg-btn" type="button" data-tsize="sm" aria-pressed="false">작게</button>
@@ -1631,7 +1796,7 @@ canvas#camCanvas {
       <li>
         <span class="step-no">STEP 03</span>
         <strong>저장하기</strong>
-        <p>상단의 <strong>저장</strong> 버튼을 누르면 보정된 사진이 JPG 파일로 저장돼요. 사진을 2장 이상 올리면 PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 컷 썸네일 스트립이 생기고, <strong>현재 컷 저장</strong>으로 지금 보고 있는 컷을, <strong>전체 ZIP 다운로드</strong>로 모든 컷을 JPG 묶음 하나로 내려받을 수 있어요. 워터마크가 없고 파일은 내 기기에만 저장돼요.</p>
+        <p>상단의 <strong>저장</strong> 버튼을 누르면 보정된 사진이 JPG 파일로 저장돼요. 사진을 2장 이상 올리면 PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 컷 썸네일 스트립이 생기고, <strong>현재 컷 저장</strong>으로 지금 보고 있는 컷을, <strong>전체 ZIP 다운로드</strong>로 모든 컷을 JPG 묶음 하나로 내려받을 수 있어요. 휴대폰에서는 <strong>공유 · 카톡 보내기</strong>가 메인 버튼이 되고, 누르면 OS 공유 창이 열려 카카오톡으로 보내거나 사진 앱에 저장할 수 있어요. 여러 장 공유가 안 되면 한 장씩 공유하거나 <strong>ZIP으로 받기</strong>를 쓰면 돼요. 워터마크가 없고 파일은 내 기기에만 저장돼요.</p>
       </li>
     </ol>
   </section>
@@ -1714,7 +1879,7 @@ canvas#camCanvas {
       </li>
       <li class="faq-item">
         <h3>여러 장을 한 번에 보정할 수 있나요?</h3>
-        <p>네. <strong>사진 올리기</strong>에서 여러 장을 한 번에 고르면(최대 50장 권장) PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 <strong>컷 썸네일 스트립</strong>이 생기고, 고른 톤과 비네트가 모든 컷에 함께 적용돼요. 썸네일을 누르면 언제든 그 컷으로 바꿔 반반 비교를 해 볼 수 있고, 현재 컷은 JPG로 하나씩, 전체는 ZIP 파일 하나로 내려받을 수 있어요.</p>
+        <p>네. <strong>사진 올리기</strong>에서 여러 장을 한 번에 고르면(최대 50장 권장) PC에서는 오른쪽 워크스페이스 맨 위, 모바일에서는 미리보기 아래에 <strong>컷 썸네일 스트립</strong>이 생기고, 고른 톤과 비네트가 모든 컷에 함께 적용돼요. 썸네일을 누르면 언제든 그 컷으로 바꿔 반반 비교를 해 볼 수 있고, 현재 컷은 JPG로 하나씩, 전체는 PC에서 ZIP 파일 하나로 내려받을 수 있어요. 휴대폰에서는 <strong>공유 · 카톡 보내기</strong> 버튼이 OS 공유 시트를 열어 카카오톡·메시지·사진 앱으로 바로 보낼 수 있고, 여러 장이 한 번에 안 되면 한 장씩 공유하거나 ZIP으로 받으면 돼요.</p>
       </li>
       <li class="faq-item">
         <h3>비네트는 어떻게 조절하나요?</h3>
@@ -1726,7 +1891,7 @@ canvas#camCanvas {
       </li>
       <li class="faq-item">
         <h3>옛날 카메라 타임스탬프는 어떻게 넣나요?</h3>
-        <p><strong>편집</strong>과 <strong>카메라</strong> 화면 모두의 타임스탬프 패널에서 <strong>OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)</strong>을 고를 수 있어요. 타임스탬프는 외부 폰트 없이 <strong>정통 7세그먼트 쿼츠 LED</strong>로 그려지고, <strong>필름 오렌지 · 빈티지 옐로우 · 모노 화이트</strong> 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요.</p>
+        <p><strong>편집</strong>과 <strong>카메라</strong> 화면 모두의 타임스탬프 패널에서 <strong>OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)</strong>을 고를 수 있어요. 타임스탬프는 외부 폰트 없이 <strong>정통 7세그먼트 쿼츠 LED</strong>로 그려지고, <strong>필름 오렌지 · 빈티지 옐로우 · 모노 화이트</strong> 세 가지 발광 스타일, 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 타임스탬프는 항상 우하단에 여유 있는 여백으로 찍힙니다. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요.</p>
       </li>
       <li class="faq-item">
         <h3>홈 화면에 앱처럼 설치할 수 있나요?</h3>
@@ -1781,6 +1946,9 @@ canvas#camCanvas {
     </div>
   </div>
 </div>
+
+<!-- 공유·저장 안내 토스트 (웹·미니앱 공통) -->
+<div class="app-toast" id="appToast" role="status" aria-live="polite" hidden></div>
 
 <!-- 촬영 결과 프리뷰 시트 (웹·미니앱 공통) -->
 <div class="cam-modal" id="camPreviewModal" role="dialog" aria-modal="true" aria-labelledby="camPreviewTitle" hidden>
@@ -1866,6 +2034,7 @@ canvas#camCanvas {
   const holdBtn = $('holdOrigBtn');
   const customNote = $('customNote');
   const saveLabel = $('saveBtnLabel');
+  const saveBtn = $('saveBtn');
   const addBtn = $('addBtn');
   const batchBar = $('batchBar');
   const thumbStrip = $('thumbStrip');
@@ -1874,6 +2043,15 @@ canvas#camCanvas {
   const zipStatus = $('zipStatus');
   const clearAllBtn = $('clearAllBtn');
   const batchNotice = $('batchNotice');
+  const shareBtn = $('shareBtn');
+  const shareBtnLabel = $('shareBtnLabel');
+  const batchHint = $('batchHint');
+  const shareFallback = $('shareFallback');
+  const shareFallbackMsg = $('shareFallbackMsg');
+  const shareList = $('shareList');
+  const shareFallbackZip = $('shareFallbackZip');
+  const shareFallbackClose = $('shareFallbackClose');
+  const appToast = $('appToast');
   const toneNowIdx = $('toneNowIdx');
   const toneNowGroup = $('toneNowGroup');
   const toneNowKo = $('toneNowKo');
@@ -1913,6 +2091,48 @@ canvas#camCanvas {
   let uploadMode = 'replace'; // 'replace' | 'add'
   let loadingFiles = false;
   let zipping = false;
+
+  /* ---------------------------------------------------------------
+     모바일 공유 (Web Share API)
+     · 모바일에서 navigator.canShare({ files })가 되면 OS 공유 시트로
+       카카오톡 · 메시지 · 사진 저장을 한 번에 보낸다.
+     · PC에서는 기존대로 ZIP 다운로드가 메인이고, 모바일에서는 작은 보조 버튼으로 남는다.
+  --------------------------------------------------------------- */
+  const SHARE_MAX_FILES = 10;
+  let sharing = false;
+  let sharePrimary = false;
+  const canShareFiles = (() => {
+    try {
+      if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+      const probe = new File([new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9])], 'mute-studio-probe.jpg', { type: 'image/jpeg' });
+      return !!navigator.canShare({ files: [probe] });
+    } catch (_) { return false; }
+  })();
+  function prefersShareSheet() {
+    if (!canShareFiles) return false;
+    let coarse = false;
+    try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch (_) {}
+    return coarse || window.innerWidth <= 899;
+  }
+
+  let toastTimer = 0;
+  let toastHideTimer = 0;
+  function showToast(msg) {
+    if (!appToast) return;
+    appToast.textContent = msg;
+    appToast.hidden = false;
+    void appToast.offsetWidth;
+    appToast.classList.add('show');
+    clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+    toastTimer = setTimeout(() => {
+      appToast.classList.remove('show');
+      toastHideTimer = setTimeout(() => { if (!appToast.classList.contains('show')) appToast.hidden = true; }, 240);
+    }, 2800);
+  }
+
+  function zipBtnText(n) {
+    return sharePrimary ? `ZIP으로 받기 (${n}장)` : `전체 ZIP 다운로드 (${n}장)`;
+  }
 
   const state = { toneId: TONES[0].id, desat: 95, exposure: 0, contrast: 10, sharp: 20, rot: 0, vignette: TONES[0].p.vignette, customized: false };
 
@@ -2101,12 +2321,42 @@ canvas#camCanvas {
     } else {
       panelSub.textContent = '내 사진에 12가지 톤을 입힌 미리보기예요. 카드를 누르면 메인 화면이 바로 바뀌어요.';
     }
-    saveLabel.textContent = (n > 1 && !sourceIsSample) ? '현재 컷 저장' : '저장';
+    const multi = n > 1 && !sourceIsSample;
+    saveLabel.textContent = sharePrimary
+      ? (multi ? '현재 컷 공유' : '공유 · 카톡 보내기')
+      : (multi ? '현재 컷 저장' : '저장');
+    saveBtn.setAttribute('aria-label', saveLabel.textContent + (sharePrimary ? ' — 공유 창에서 카카오톡·사진 저장 선택' : ' — JPG로 저장'));
     const showBar = n >= 2;
     batchBar.hidden = !showBar;
-    if (showBar) zipBtnLabel.textContent = `전체 ZIP 다운로드 (${n}장)`;
+    if (showBar) {
+      shareBtnLabel.textContent = `공유 · 카톡 보내기 (${n}장)`;
+      zipBtnLabel.textContent = zipBtnText(n);
+    }
+    if (batchHint) {
+      batchHint.textContent = sharePrimary
+        ? '공유 창에서 카카오톡 선택 · 사진 저장도 할 수 있어요 · 한 번에 최대 50장'
+        : '톤과 비네트는 올린 모든 컷에 함께 적용돼요 · 한 번에 최대 50장';
+    }
+    if (shareFallback && !shareFallback.hidden) hideShareFallback();
     syncStripActive();
   }
+
+  function applyShareMode() {
+    sharePrimary = prefersShareSheet();
+    document.body.classList.toggle('share-primary', sharePrimary);
+    zipBtn.classList.toggle('primary', !sharePrimary);
+    const camSaveBtnEl = $('camSaveBtn');
+    if (camSaveBtnEl) camSaveBtnEl.textContent = sharePrimary ? '공유 · 카톡 보내기' : '사진 저장';
+    updateSourceUI();
+  }
+  let shareModeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (shareModeRaf) return;
+    shareModeRaf = requestAnimationFrame(() => {
+      shareModeRaf = 0;
+      if (prefersShareSheet() !== sharePrimary) applyShareMode();
+    });
+  });
 
   /* ---------------------------------------------------------------
      Source image handling
@@ -2641,6 +2891,34 @@ canvas#camCanvas {
       syncSplitUI();
       paint();
     };
+    // 모바일(Web Share): 클릭과 같은 호출 안에서 동기적으로 JPEG File을 만들어 OS 공유 시트를 연다
+    if (!IS_MINI_APP && sharePrimary) {
+      let blob = null, file = null;
+      try {
+        blob = dataUrlToBlob(canvas.toDataURL('image/jpeg', 0.94));
+        file = new File([blob], fname, { type: 'image/jpeg' });
+      } catch (_) { file = null; }
+      restore();
+      if (file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+        let res = null;
+        try { res = navigator.share({ files: [file], title: '뮤트 스튜디오 · 보정 사진' }); }
+        catch (_) { res = null; }
+        if (res && typeof res.then === 'function') {
+          res.then(() => showToast('공유 창에서 카카오톡 · 이미지 저장을 고를 수 있어요.'))
+            .catch(err => {
+              if (err && err.name === 'AbortError') return;
+              if (blob) triggerBlobDownload(blob, fname);
+              showToast('공유 창을 열지 못해 JPG로 저장했어요.');
+            });
+          return;
+        }
+      }
+      if (blob) {
+        triggerBlobDownload(blob, fname);
+        showToast('공유 창을 열지 못해 JPG로 저장했어요.');
+      }
+      return;
+    }
     if (IS_MINI_APP) {
       const url = canvas.toDataURL('image/jpeg', 0.94);
       const a = document.createElement('a');
@@ -2811,12 +3089,148 @@ canvas#camCanvas {
     document.body.appendChild(a); a.click(); a.remove();
   }
 
+  function triggerBlobDownload(blob, fname) {
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, fname);
+    setTimeout(() => URL.revokeObjectURL(url), 6000);
+  }
+
+  function shotExportName(i) {
+    return `mute-studio-${state.toneId}-${String(i + 1).padStart(2, '0')}.jpg`;
+  }
+
+  /* 여러 컷을 보정해 JPEG File 배열로 준비 (공유·ZIP 공용 렌더러) */
+  async function renderShotsForExport(onProgress) {
+    const n = shots.length;
+    const out = [];
+    const expCv = document.createElement('canvas');
+    for (let i = 0; i < n; i++) {
+      if (onProgress) onProgress(i, n);
+      await nextPaint();
+      if (!renderShotToCanvas(shots[i], expCv)) continue;
+      const bytes = await canvasToJpegBytes(expCv);
+      if (!bytes || !bytes.length) continue;
+      const name = shotExportName(i);
+      let file = null;
+      try { file = new File([bytes], name, { type: 'image/jpeg' }); } catch (_) { file = null; }
+      out.push({ name, bytes, file });
+    }
+    return out;
+  }
+
+  function setBatchBusy(busy) {
+    zipBtn.disabled = busy; saveBtn.disabled = busy; clearAllBtn.disabled = busy;
+    shareBtn.disabled = busy;
+  }
+
+  function hideShareFallback() {
+    shareFallback.hidden = true;
+    shareFallbackMsg.textContent = '';
+    shareList.innerHTML = '';
+  }
+
+  function shareOnePrepared(prep) {
+    const file = prep.file;
+    if (!file || typeof navigator.share !== 'function' || (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] }))) {
+      const blob = new Blob([prep.bytes], { type: 'image/jpeg' });
+      triggerBlobDownload(blob, prep.name);
+      showToast('공유 창을 열지 못해 JPG로 저장했어요.');
+      return;
+    }
+    let res = null;
+    try { res = navigator.share({ files: [file], title: '뮤트 스튜디오 · 보정 사진' }); }
+    catch (_) { res = null; }
+    if (res && typeof res.then === 'function') {
+      res.then(() => showToast('공유 창에서 카카오톡 · 이미지 저장을 고를 수 있어요.'))
+        .catch(err => {
+          if (err && err.name === 'AbortError') return;
+          const blob = new Blob([prep.bytes], { type: 'image/jpeg' });
+          triggerBlobDownload(blob, prep.name);
+          showToast('공유 창을 열지 못해 JPG로 저장했어요.');
+        });
+    }
+  }
+
+  /* iOS Safari 등에서 여러 장 한 번에 공유가 거부될 때 — 한 장씩 공유 리스트 + ZIP 보조 */
+  function showShareFallback(prepared, msg) {
+    shareFallbackMsg.textContent = msg;
+    shareList.innerHTML = '';
+    prepared.forEach((prep, i) => {
+      const li = document.createElement('li'); li.className = 'share-row';
+      const idx = document.createElement('span'); idx.className = 'share-row-idx'; idx.textContent = String(i + 1).padStart(2, '0');
+      const nm = document.createElement('span'); nm.className = 'share-row-name'; nm.textContent = prep.name;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn share-row-btn'; btn.textContent = '공유';
+      btn.setAttribute('aria-label', `${i + 1}번째 사진 공유 · ${prep.name}`);
+      btn.addEventListener('click', () => shareOnePrepared(prep));
+      li.appendChild(idx); li.appendChild(nm); li.appendChild(btn);
+      shareList.appendChild(li);
+    });
+    shareFallback.hidden = false;
+    try { shareFallback.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+    showToast(msg);
+  }
+
+  shareFallbackClose.addEventListener('click', hideShareFallback);
+  shareFallbackZip.addEventListener('click', () => { if (!zipping && !sharing) zipBtn.click(); });
+
+  shareBtn.addEventListener('click', async () => {
+    if (sharing || zipping || loadingFiles || shots.length < 2) return;
+    sharing = true;
+    setBatchBusy(true);
+    hideShareFallback();
+    shareBtnLabel.textContent = '공유 준비 중...';
+    zipStatus.hidden = false;
+    let prepared = [];
+    try {
+      prepared = await renderShotsForExport((i, n) => {
+        zipStatus.textContent = `${i + 1}/${n} 처리 중...`;
+        shareBtnLabel.textContent = `${i + 1}/${n} 처리 중...`;
+      });
+      const n = prepared.length;
+      if (!n) throw new Error('no entries');
+      shareBtnLabel.textContent = `공유 · 카톡 보내기 (${n}장)`;
+      if (n > SHARE_MAX_FILES) {
+        zipStatus.textContent = `한 번에 ${SHARE_MAX_FILES}장까지 공유할 수 있어요`;
+        showShareFallback(prepared, `한 번에 ${SHARE_MAX_FILES}장까지 공유할 수 있어요. 아래에서 한 장씩 공유하거나 ZIP으로 받아 보세요.`);
+        return;
+      }
+      const files = prepared.map(p => p.file).filter(Boolean);
+      if (files.length !== n || typeof navigator.canShare !== 'function' || !navigator.canShare({ files })) {
+        zipStatus.textContent = '여러 장을 한 번에 공유할 수 없어요';
+        showShareFallback(prepared, '이 기기에서는 여러 장을 한 번에 공유할 수 없어요. 아래에서 한 장씩 공유하거나 ZIP으로 받아 보세요.');
+        return;
+      }
+      zipStatus.textContent = '공유 창을 여는 중...';
+      await nextPaint();
+      try {
+        await navigator.share({ files, title: '뮤트 스튜디오 · 보정 사진' });
+        zipStatus.textContent = `공유 완료 · ${n}장`;
+        showToast('공유 창에서 카카오톡 · 사진 저장을 고를 수 있어요.');
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          zipStatus.textContent = '공유를 취소했어요.';
+        } else {
+          zipStatus.textContent = '여러 장 공유를 열지 못했어요';
+          showShareFallback(prepared, '여러 장 공유를 열지 못했어요. 아래에서 한 장씩 공유하거나 ZIP으로 받아 보세요.');
+        }
+      }
+    } catch (_) {
+      zipStatus.textContent = '공유할 사진을 준비하지 못했어요. 다시 시도해 주세요.';
+    } finally {
+      sharing = false;
+      setBatchBusy(false);
+      shareBtnLabel.textContent = `공유 · 카톡 보내기 (${shots.length}장)`;
+      setTimeout(() => { if (!zipping && !sharing) zipStatus.hidden = true; }, 5000);
+    }
+  });
+
   zipBtn.addEventListener('click', async () => {
-    if (zipping || loadingFiles || shots.length < 2) return;
+    if (zipping || sharing || loadingFiles || shots.length < 2) return;
     zipping = true;
     const n = shots.length;
-    const label = `전체 ZIP 다운로드 (${n}장)`;
-    zipBtn.disabled = true; saveBtn.disabled = true; clearAllBtn.disabled = true;
+    const label = zipBtnText(n);
+    setBatchBusy(true);
+    hideShareFallback();
     zipStatus.hidden = false;
     const entries = [];
     const expCv = document.createElement('canvas');
@@ -2829,7 +3243,7 @@ canvas#camCanvas {
         if (!renderShotToCanvas(shots[i], expCv)) continue;
         const bytes = await canvasToJpegBytes(expCv);
         if (!bytes || !bytes.length) continue;
-        entries.push({ name: `mute-studio-${state.toneId}-${String(i + 1).padStart(2, '0')}.jpg`, data: bytes });
+        entries.push({ name: shotExportName(i), data: bytes });
       }
       if (!entries.length) throw new Error('no entries');
       zipStatus.textContent = 'ZIP으로 묶는 중...';
@@ -2851,9 +3265,9 @@ canvas#camCanvas {
       zipStatus.textContent = 'ZIP을 만들지 못했어요. 다시 시도해 주세요.';
       zipBtnLabel.textContent = label;
     }
-    zipBtn.disabled = false; saveBtn.disabled = false; clearAllBtn.disabled = false;
+    setBatchBusy(false);
     zipping = false;
-    if (!failed) setTimeout(() => { if (!zipping) zipStatus.hidden = true; }, 4000);
+    if (!failed) setTimeout(() => { if (!zipping && !sharing) zipStatus.hidden = true; }, 4000);
   });
 
   /* ---------------------------------------------------------------
@@ -3124,9 +3538,11 @@ canvas#camCanvas {
   };
   // 크기: 사진 짧은 변 대비 글자 높이 비율 (보통 = IMG_5135 비율 ~2.6%)
   const TS_SIZE_MUL = { sm: 0.0195, md: 0.026, lg: 0.036 };
+  // 타임스탬프 위치는 항상 우하단 고정. 아래·오른쪽 여백은 짧은 변의 6.5% — 필름 카메라 쿼츠 날짜처럼 여유 있게
+  const TS_EDGE_RATIO = 0.065;
   const TS_FMT_LABEL = { off: 'OFF', date: '날짜만', datetime: '날짜 + 시간' };
   // 편집·카메라가 함께 쓰는 타임스탬프 설정 (customCam/customEdit: datetime-local 값, 비면 '지금')
-  const ts = { fmt: 'off', style: 'orange', pos: 'br', size: 'md', customCam: '', customEdit: '' };
+  const ts = { fmt: 'off', style: 'orange', size: 'md', customCam: '', customEdit: '' };
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   function toDatetimeInput(d) {
@@ -3146,19 +3562,19 @@ canvas#camCanvas {
     return datePart + '  ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
-  /* 편집 스테이지에서 타임스탬프가 아래쪽에 켜지면 비교 버튼을 스탬프 높이만큼 올려 자리를 비워 준다 */
+  /* 편집 스테이지에서 타임스탬프가 아래쪽(우하단 고정)에 켜지면 비교 버튼을 스탬프 높이만큼 올려 자리를 비워 준다 */
   function syncTsLift() {
-    const bottomStamp = ts.fmt !== 'off' && ts.pos[0] === 'b';
+    const bottomStamp = ts.fmt !== 'off';
     stageWrap.classList.toggle('ts-on', bottomStamp);
     if (!bottomStamp) return;
     const rect = canvas.getBoundingClientRect();
     if (!rect.height || !canvas.height) return;
     const unit = Math.min(canvas.width, canvas.height);
     const Hpx = Math.max(8, unit * (TS_SIZE_MUL[ts.size] || TS_SIZE_MUL.md));
-    // 사진 아래 여백 + 스탬프가 차지하는 높이(아래 여백 1.06H + 글자 높이 H)를 화면 배율로 환산한
+    // 사진 아래 여백 + 스탬프가 차지하는 높이(하단 여백 + 글자 높이)를 화면 배율로 환산한
     // 스탬프 꼭대기보다 버튼(bottom 기준)이 위에 오도록 올린다.
     const belowPhoto = Math.max(0, stageWrap.getBoundingClientRect().bottom - rect.bottom);
-    const stampTop = belowPhoto + Hpx * 2.06 * (rect.height / canvas.height);
+    const stampTop = belowPhoto + (unit * TS_EDGE_RATIO + Hpx) * (rect.height / canvas.height);
     const lift = Math.max(0, Math.ceil(stampTop + 8 - 10));
     stageWrap.style.setProperty('--ts-lift', lift + 'px');
   }
@@ -3173,12 +3589,10 @@ canvas#camCanvas {
     const Hpx = Math.max(8, unit * (TS_SIZE_MUL[st.size] || TS_SIZE_MUL.md)); // 글자 높이(px)
     const skew = TS_SEG.SKEW;
     const total = tsMeasure(text) * Hpx;
-    const gapX = Hpx * 2.05;   // 좌우 모서리 여백 — 글자 높이에 비례해 작고 단정하게
-    const gapY = Hpx * 1.06;   // 위아래 모서리 여백
-    const right = st.pos[1] === 'r';
-    const top = st.pos[0] === 't';
-    const x0 = right ? w - gapX - total : gapX + skew * Hpx;
-    const yTop = top ? gapY : h - gapY - Hpx;
+    const gapX = Math.max(0, unit * TS_EDGE_RATIO - TS_SEG.TRACK * Hpx);   // 마지막 글자 뒤 자간을 빼서 보이는 오른쪽 여백을 6.5%로
+    const gapY = unit * TS_EDGE_RATIO;   // 아래쪽 모서리 여백 — 짧은 변 비례 6.5%
+    const x0 = w - gapX - total;
+    const yTop = h - gapY - Hpx;
     const paths = tsPaths(text);
 
     c.save();
@@ -3217,7 +3631,6 @@ canvas#camCanvas {
     };
     attach($(prefix + 'Fmt'), 'tsfmt', 'fmt');
     attach($(prefix + 'Style'), 'tstyle', 'style');
-    attach($(prefix + 'Pos'), 'tpos', 'pos');
     attach($(prefix + 'Size'), 'tsize', 'size');
     const dtInput = $(prefix + 'Dt');
     if (dtInput) dtInput.addEventListener('input', () => {
@@ -3241,7 +3654,6 @@ canvas#camCanvas {
       };
       mark(fmtWrap, 'tsfmt', ts.fmt);
       mark($(prefix + 'Style'), 'tstyle', ts.style);
-      mark($(prefix + 'Pos'), 'tpos', ts.pos);
       mark($(prefix + 'Size'), 'tsize', ts.size);
       const more = $(prefix + 'More');
       if (more) more.hidden = ts.fmt === 'off';
@@ -3741,8 +4153,8 @@ canvas#camCanvas {
     const file = new File([blob], fname, { type: 'image/jpeg' });
     if (navigator.canShare && typeof navigator.share === 'function' && navigator.canShare({ files: [file] })) {
       camSaveHint.hidden = false;
-      camSaveHint.textContent = "공유 시트에서 '이미지 저장'을 누르면 사진 앱에 저장돼요.";
-      try { await navigator.share({ files: [file], title: '뮤트 스튜디오' }); return; }
+      camSaveHint.textContent = "공유 창에서 카카오톡을 고르거나 '이미지 저장'을 누르면 사진 앱에 저장돼요.";
+      try { await navigator.share({ files: [file], title: '뮤트 스튜디오 · 보정 사진' }); return; }
       catch (err) { if (err && err.name === 'AbortError') return; }
     }
     const url = URL.createObjectURL(blob);
@@ -3772,6 +4184,7 @@ canvas#camCanvas {
   --------------------------------------------------------------- */
   buildToneGrid();
   applyTheme(currentTheme());
+  applyShareMode();
   syncSplitUI();
   syncActiveCard(); syncSliders(); updateChips(); updateSourceUI();
   bindTsPanel('ets', 'edit');

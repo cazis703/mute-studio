@@ -2,7 +2,7 @@
    전략: 네트워크 우선(network-first) → 실패하면 캐시 폴백(offline cache fallback).
    앱 셸(HTML · 매니페스트 · 아이콘 · 예시 사진)만 캐시하고, 그 밖의 요청(광고 등)은 건드리지 않습니다.
    새 배포를 즉시 반영하려면 아래 CACHE_VERSION을 올려 주세요. */
-const CACHE_VERSION = 'mute-studio-shell-v2';
+const CACHE_VERSION = 'mute-studio-shell-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
