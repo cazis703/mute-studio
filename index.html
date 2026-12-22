@@ -136,7 +136,7 @@
     {
       "@type": "Question",
       "name": "옛날 카메라 타임스탬프는 어떻게 넣나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "[편집]과 [카메라] 화면 모두의 타임스탬프 패널에서 OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)을 고를 수 있어요. 필름 오렌지·빈티지 옐로우·모노 화이트 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요." }
+      "acceptedAnswer": { "@type": "Answer", "text": "[편집]과 [카메라] 화면 모두의 타임스탬프 패널에서 OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)을 고를 수 있어요. 정통 7세그먼트 쿼츠 LED로 그리는 필름 오렌지·빈티지 옐로우·모노 화이트 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요." }
     },
     {
       "@type": "Question",
@@ -967,8 +967,8 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 .view-tab:hover { color: var(--text); }
 .view-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); }
 body[data-view="camera"] .edit-only { display: none !important; }
-/* 편집 스테이지에 타임스탬프가 켜지면 하단 비교 버튼을 살짝 올려 스탬프 자리를 비워 준다 */
-.stage-wrap.ts-on .stage-bottom { bottom: calc(10px + 8.5%); }
+/* 편집 스테이지에 타임스탬프가 켜지면 하단 비교 버튼을 스탬프 높이만큼 정확히 올려 자리를 비워 준다 (--ts-lift는 paint()가 계산) */
+.stage-wrap.ts-on .stage-bottom { bottom: calc(10px + var(--ts-lift, 0px)); }
 @media (max-width: 760px) {
   .topbar { row-gap: 10px; }
   .view-tabs { order: 3; flex: 1 0 100%; display: flex; }
@@ -1112,24 +1112,60 @@ canvas#camCanvas {
 }
 .cam-hint { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; text-align: center; }
 
-.cam-tone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-@media (min-width: 560px) { .cam-tone-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 카메라 뷰파인더 HUD — 스튜디오 무채색 모드 표기와 작은 상태 점만 은은하게 */
+.cam-hud .cam-hud-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(242,242,240,.86); background: rgba(8,8,9,.36);
+  border: 1px solid rgba(255,255,255,.10); border-radius: 2px;
+  padding: 4px 9px;
+}
+.cam-hud-lens { letter-spacing: .2em; opacity: .62; }
+.cam-hud-chip.cam-hud-mode { letter-spacing: .14em; }
+.cam-hud-dot {
+  width: 5px; height: 5px; border-radius: 50%; flex: 0 0 auto;
+  background: #e9e9e6; opacity: .28;
+  box-shadow: 0 0 0 2px rgba(233,233,230,.10);
+  transition: opacity .25s ease;
+}
+.cam-stage.cam-live .cam-hud-dot { opacity: .92; box-shadow: 0 0 0 2px rgba(233,233,230,.16); animation: camHudBreath 2.8s ease-in-out infinite; }
+@keyframes camHudBreath { 0%, 100% { opacity: .92; } 50% { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .cam-stage.cam-live .cam-hud-dot { animation: none; } }
+.cam-hud-sep { width: 1px; height: 9px; background: rgba(255,255,255,.20); }
+.cam-hud-tone {
+  font-family: var(--font-sans); font-size: 10.5px; font-weight: 600;
+  letter-spacing: .01em; text-transform: none; color: #f2f2f0;
+}
+
+/* 카메라 톤 목록 — 작은 원형 프리뷰 스와치 + 이름 + 한 줄 설명의 한 줄짜리 필터 리스트, 선택한 톤만 반전 바 */
+.cam-tone-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
 .cam-tone {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
-  min-height: 46px; padding: 6px 7px; text-align: left;
+  display: flex; align-items: center; gap: 9px; min-width: 0;
+  min-height: 50px; padding: 7px 10px 7px 8px; text-align: left;
   background: var(--surface-2); border: 1px solid var(--line); border-radius: 2px;
   color: var(--text); font: inherit; cursor: pointer;
   transition: border-color .15s ease, background .15s ease, color .15s ease, transform .1s ease;
 }
 .cam-tone:hover { border-color: var(--line-strong); }
 .cam-tone:active { transform: scale(.985); }
-.cam-tone .ct-ko { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; word-break: keep-all; }
-.cam-tone .ct-en {
-  font-style: normal; font-family: var(--font-mono); font-size: 8.5px; font-weight: 500;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3;
+.ct-swatch {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+  background: var(--surface-3); box-shadow: 0 0 0 1px var(--line-strong) inset;
 }
+.ct-swatch canvas { width: 100%; height: 100%; display: block; }
+.ct-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.ct-line { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ct-ko { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-en {
+  font-style: normal; font-family: var(--font-mono); font-size: 8px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3;
+  margin-left: auto; flex: 0 0 auto; white-space: nowrap;
+}
+.ct-desc { font-size: 10px; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cam-tone.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.cam-tone.active .ct-en { color: inherit; opacity: .62; }
+.cam-tone.active .ct-en, .cam-tone.active .ct-desc { color: inherit; opacity: .64; }
+.cam-tone.active .ct-swatch { box-shadow: 0 0 0 1px rgba(0,0,0,.30) inset, 0 0 0 1px rgba(0,0,0,.20); }
 
 /* Capture preview sheet */
 .cam-modal {
@@ -1424,9 +1460,14 @@ canvas#camCanvas {
     <div class="stage-col">
       <section class="cam-stage" id="camStage" aria-label="실시간 카메라 뷰파인더">
         <canvas id="camCanvas" width="480" height="480"></canvas>
-        <div class="stage-top">
-          <span class="stage-chip" id="camToneChip">뮤트 스톤</span>
-          <span class="stage-chip" id="camModeChip">1:1 · 후면</span>
+        <div class="stage-top cam-hud">
+          <span class="stage-chip cam-hud-chip">
+            <i class="cam-hud-dot" aria-hidden="true"></i>
+            <span class="cam-hud-lens">MONO</span>
+            <span class="cam-hud-sep" aria-hidden="true"></span>
+            <span class="cam-hud-tone" id="camToneChip">뮤트 스톤</span>
+          </span>
+          <span class="stage-chip cam-hud-chip cam-hud-mode"><span id="camModeChip">1:1 · 후면</span></span>
         </div>
         <div class="cam-flash" id="camFlash" aria-hidden="true"></div>
         <div class="cam-msg" id="camMsg" hidden>
@@ -1685,7 +1726,7 @@ canvas#camCanvas {
       </li>
       <li class="faq-item">
         <h3>옛날 카메라 타임스탬프는 어떻게 넣나요?</h3>
-        <p><strong>편집</strong>과 <strong>카메라</strong> 화면 모두의 타임스탬프 패널에서 <strong>OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)</strong>을 고를 수 있어요. <strong>필름 오렌지 · 빈티지 옐로우 · 모노 화이트</strong> 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요.</p>
+        <p><strong>편집</strong>과 <strong>카메라</strong> 화면 모두의 타임스탬프 패널에서 <strong>OFF / 날짜만('26 12 22) / 날짜 + 시간('26 12 22 19:44)</strong>을 고를 수 있어요. 타임스탬프는 외부 폰트 없이 <strong>정통 7세그먼트 쿼츠 LED</strong>로 그려지고, <strong>필름 오렌지 · 빈티지 옐로우 · 모노 화이트</strong> 세 가지 발광 스타일, 위치(우하단·좌하단·우상단·좌상단), 크기(작게·보통·크게)를 고르고 날짜·시간을 직접 바꿀 수도 있어요. 편집 화면에서 켜면 저장과 전체 ZIP 다운로드에도 똑같이 합성돼요.</p>
       </li>
       <li class="faq-item">
         <h3>홈 화면에 앱처럼 설치할 수 있나요?</h3>
@@ -2110,6 +2151,20 @@ canvas#camCanvas {
       applyTone(img.data, TW, TH, tp);
       c.putImageData(img, 0, 0);
     }
+    syncCamToneSwatches();
+  }
+
+  /* 카메라 톤 칩의 작은 원형 스와치 — 톤 카드 미리보기(240×180)의 가운데 정사각 크롭을 그대로 복사 */
+  function syncCamToneSwatches() {
+    if (!camToneGrid) return;
+    camToneGrid.querySelectorAll('.ct-swatch canvas').forEach(cv => {
+      const src = cardCtxs[cv.dataset.tone];
+      if (!src) return;
+      const c = cv.getContext('2d');
+      const side = Math.min(src.canvas.width, src.canvas.height);
+      c.clearRect(0, 0, cv.width, cv.height);
+      c.drawImage(src.canvas, (src.canvas.width - side) / 2, (src.canvas.height - side) / 2, side, side, 0, 0, cv.width, cv.height);
+    });
   }
 
   function drawSource(img) {
@@ -2194,7 +2249,7 @@ canvas#camCanvas {
     const w = canvas.width, h = canvas.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    stageWrap.classList.toggle('ts-on', ts.fmt !== 'off');
+    syncTsLift();
     if (holdOriginal) {
       ctx.drawImage(srcCanvas, 0, 0);
       if (ts.fmt !== 'off') drawTimestamp(ctx, w, h, tsDateFor('edit'), ts);
@@ -2315,7 +2370,7 @@ canvas#camCanvas {
     }
   });
 
-  window.addEventListener('resize', () => { if (comparing) updateCompareUI(); });
+  window.addEventListener('resize', () => { if (comparing) updateCompareUI(); if (hasImage) scheduleRender(); });
 
   /* ---------------------------------------------------------------
      Upload (multi-cut), thumbnail strip, sample, drag & drop
@@ -2934,13 +2989,141 @@ canvas#camCanvas {
      옛날 카메라 타임스탬프 (편집 화면 · 저장 · ZIP · 실시간 카메라 공용)
      "'26 12 22"  /  "'26 12 22  19:44" — 쿼츠 필카 발광 스타일
   =============================================================== */
-  const TS_FONT = '"Courier New", Courier, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';
-  const TS_STYLES = {
-    orange: { label: '필름 오렌지', glowFill: '#ff8a22', glow: 'rgba(255,116,12,0.95)', core: '#ffd9a0' },
-    yellow: { label: '빈티지 옐로우', glowFill: '#e3a63a', glow: 'rgba(226,152,40,0.9)', core: '#ffeabd' },
-    white:  { label: '모노 화이트', glowFill: '#e8e8e6', glow: 'rgba(255,255,255,0.55)', core: '#ffffff' }
+  /* 정통 벡터 7세그먼트 쿼츠 렌더러 — 외부 폰트 없이 마디(6각형)를 캔버스에 직접 그린다.
+     모든 수치는 글자 높이(1) 기준 비율이라 뷰파인더·편집 스테이지·저장본·ZIP 어디서나 똑같이 보인다. */
+  const TS_SEG = {
+    T: 0.108,    // 마디 두께 (문자 높이 대비)
+    G: 0.027,    // 마디 사이 미세한 틈
+    W: 0.53,     // 숫자 한 자 폭
+    TRACK: 0.32, // 숫자 사이 자간
+    SPACE: 0.72, // 공백 한 칸
+    TIP: 0.34,   // 양끝 뾰족한 부분 길이 (두께 대비)
+    SKEW: 0.06,  // 위쪽이 오른쪽으로 아주 살짝 기우는 기울기(tan, 약 3.4°)
+    CORE: 0.66   // 밝은 코어 패스의 두께 비율
   };
-  const TS_SIZE_MUL = { sm: 0.030, md: 0.040, lg: 0.052 };
+  // 7세그먼트 매핑: a 위 / b 우상 / c 우하 / d 아래 / e 좌하 / f 좌상 / g 가운데
+  const TS_MAP = {
+    '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+    '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abfgcd'
+  };
+  // 양끝이 뾰족한 6각형 마디 (중심선 x1,y1 → x2,y2, 두께 thick) — 로컬 단위(글자 높이 = 1)
+  function tsBar(x1, y1, x2, y2, thick) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const nx = -uy, ny = ux;
+    const ht = thick / 2;
+    const tip = Math.min(thick * TS_SEG.TIP, len * 0.44);
+    return [
+      [x1, y1],
+      [x1 + ux * tip + nx * ht, y1 + uy * tip + ny * ht],
+      [x2 - ux * tip + nx * ht, y2 - uy * tip + ny * ht],
+      [x2, y2],
+      [x2 - ux * tip - nx * ht, y2 - uy * tip - ny * ht],
+      [x1 + ux * tip - nx * ht, y1 + uy * tip - ny * ht]
+    ];
+  }
+  function tsPoly(path, pts, ox) {
+    path.moveTo(pts[0][0] + ox, pts[0][1]);
+    for (let i = 1; i < pts.length; i++) path.lineTo(pts[i][0] + ox, pts[i][1]);
+    path.closePath();
+  }
+  // 한 글자의 마디를 path에 넣고 다음 글자로 넘어갈 advance(1 = 글자 높이)를 돌려준다.
+  // 지원 문자: 숫자 0~9, 작은따옴표 ', 콜론 :, 공백.
+  function tsGlyph(path, ch, ox, thin) {
+    const { T, G, W, TRACK, SPACE } = TS_SEG;
+    const t = T * thin;
+    if (ch === ' ') return SPACE;
+    if (TS_MAP[ch]) {
+      const hx = (T + G) + (T - t) / 2;   // 가로 마디의 시작/끝 x (코어는 그만큼 안쪽으로)
+      const vTop = T + G;
+      const vBot = 0.5 - T / 2 - G;
+      const segs = {
+        a: [hx, T / 2, W - hx, T / 2],
+        g: [hx, 0.5, W - hx, 0.5],
+        d: [hx, 1 - T / 2, W - hx, 1 - T / 2],
+        f: [T / 2, vTop, T / 2, vBot],
+        b: [W - T / 2, vTop, W - T / 2, vBot],
+        e: [T / 2, 1 - vBot, T / 2, 1 - vTop],
+        c: [W - T / 2, 1 - vBot, W - T / 2, 1 - vTop]
+      };
+      for (const s of TS_MAP[ch]) {
+        const [x1, y1, x2, y2] = segs[s];
+        tsPoly(path, tsBar(x1, y1, x2, y2, t), ox);
+      }
+      return W + TRACK;
+    }
+    if (ch === "'") {
+      // 작은따옴표: 위쪽에 살짝 기운 짧은 마디
+      tsPoly(path, tsBar(0.12, 0.405, 0.205, 0.115, T * thin * 0.72), ox);
+      return 0.62;
+    }
+    if (ch === ':') {
+      const r = T * thin * 0.58;
+      path.moveTo(ox + 0.22 + r, 0.315);
+      path.arc(ox + 0.22, 0.315, r, 0, Math.PI * 2);
+      path.moveTo(ox + 0.22 + r, 0.685);
+      path.arc(ox + 0.22, 0.685, r, 0, Math.PI * 2);
+      return 0.44;
+    }
+    return 0.6;
+  }
+  function tsMeasure(text) {
+    let w = 0;
+    for (const ch of text) w += tsGlyph(new Path2D(), ch, 0, 1);
+    return w;
+  }
+  function tsBuildPath(text, thin) {
+    const path = new Path2D();
+    let x = 0;
+    for (const ch of text) x += tsGlyph(path, ch, x, thin);
+    return path;
+  }
+  // 같은 문자열은 매 프레임 다시 만들지 않도록 경로를 재사용 (실시간 뷰파인더 30fps 대비)
+  const tsPathCache = new Map();
+  function tsPaths(text) {
+    let e = tsPathCache.get(text);
+    if (!e) {
+      e = { full: tsBuildPath(text, 1), core: tsBuildPath(text, TS_SEG.CORE) };
+      if (tsPathCache.size > 8) tsPathCache.clear();
+      tsPathCache.set(text, e);
+    }
+    return e;
+  }
+
+  /* 발광(halation) 레이어링 — 어두운/밝은 사진 위 모두 선명하게.
+     넓은 번짐 → 중간 앰버 → 밝은 코어 3패스 (+ 밝은 배경 대비용 옅은 어두운 그림자 1패스). */
+  const TS_STYLES = {
+    orange: {
+      label: '필름 오렌지',
+      passes: [
+        { fill: 'rgba(26,7,0,0.42)', shadow: 'rgba(0,0,0,0.60)', blur: 0.20, oy: 0.035 },
+        { fill: '#e83a08', shadow: 'rgba(232,58,8,0.62)', blur: 1.05 },
+        { fill: '#ff4d0a', shadow: 'rgba(255,77,10,0.90)', blur: 0.46 },
+        { fill: '#ff7a1a', shadow: 'rgba(255,122,26,0.94)', blur: 0.17 },
+        { fill: '#ffc15a', shadow: 'rgba(255,170,70,0.85)', blur: 0.07, core: true }
+      ]
+    },
+    yellow: {
+      label: '빈티지 옐로우',
+      passes: [
+        { fill: 'rgba(26,9,0,0.40)', shadow: 'rgba(0,0,0,0.56)', blur: 0.18, oy: 0.03 },
+        { fill: '#d96b14', shadow: 'rgba(217,107,20,0.64)', blur: 0.78 },
+        { fill: '#f2a63a', shadow: 'rgba(242,166,58,0.86)', blur: 0.30 },
+        { fill: '#ffe28a', shadow: 'rgba(255,216,122,0.88)', blur: 0.09, core: true }
+      ]
+    },
+    white: {
+      label: '모노 화이트',
+      passes: [
+        { fill: 'rgba(0,0,0,0.52)', shadow: 'rgba(0,0,0,0.62)', blur: 0.15, oy: 0.035 },
+        { fill: 'rgba(242,242,242,0.62)', shadow: 'rgba(255,255,255,0.36)', blur: 0.12 },
+        { fill: '#f2f2f2', shadow: 'rgba(255,255,255,0.30)', blur: 0.04, core: true }
+      ]
+    }
+  };
+  // 크기: 사진 짧은 변 대비 글자 높이 비율 (보통 = IMG_5135 비율 ~2.6%)
+  const TS_SIZE_MUL = { sm: 0.0195, md: 0.026, lg: 0.036 };
   const TS_FMT_LABEL = { off: 'OFF', date: '날짜만', datetime: '날짜 + 시간' };
   // 편집·카메라가 함께 쓰는 타임스탬프 설정 (customCam/customEdit: datetime-local 값, 비면 '지금')
   const ts = { fmt: 'off', style: 'orange', pos: 'br', size: 'md', customCam: '', customEdit: '' };
@@ -2963,6 +3146,23 @@ canvas#camCanvas {
     return datePart + '  ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
+  /* 편집 스테이지에서 타임스탬프가 아래쪽에 켜지면 비교 버튼을 스탬프 높이만큼 올려 자리를 비워 준다 */
+  function syncTsLift() {
+    const bottomStamp = ts.fmt !== 'off' && ts.pos[0] === 'b';
+    stageWrap.classList.toggle('ts-on', bottomStamp);
+    if (!bottomStamp) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.height || !canvas.height) return;
+    const unit = Math.min(canvas.width, canvas.height);
+    const Hpx = Math.max(8, unit * (TS_SIZE_MUL[ts.size] || TS_SIZE_MUL.md));
+    // 사진 아래 여백 + 스탬프가 차지하는 높이(아래 여백 1.06H + 글자 높이 H)를 화면 배율로 환산한
+    // 스탬프 꼭대기보다 버튼(bottom 기준)이 위에 오도록 올린다.
+    const belowPhoto = Math.max(0, stageWrap.getBoundingClientRect().bottom - rect.bottom);
+    const stampTop = belowPhoto + Hpx * 2.06 * (rect.height / canvas.height);
+    const lift = Math.max(0, Math.ceil(stampTop + 8 - 10));
+    stageWrap.style.setProperty('--ts-lift', lift + 'px');
+  }
+
   // 어떤 2D 컨텍스트든(뷰파인더·편집 스테이지·고해상도 촬영본·ZIP 내보내기) 같은 비율로 스탬프를 그린다.
   function drawTimestamp(c, w, h, d, tstate) {
     const st = tstate || ts;
@@ -2970,44 +3170,32 @@ canvas#camCanvas {
     const text = tsText(d, st.fmt);
     const style = TS_STYLES[st.style] || TS_STYLES.orange;
     const unit = Math.min(w, h);
-    const sizePx = Math.max(9, Math.round(unit * (TS_SIZE_MUL[st.size] || TS_SIZE_MUL.md)));
-    const margin = Math.round(unit * 0.05);
+    const Hpx = Math.max(8, unit * (TS_SIZE_MUL[st.size] || TS_SIZE_MUL.md)); // 글자 높이(px)
+    const skew = TS_SEG.SKEW;
+    const total = tsMeasure(text) * Hpx;
+    const gapX = Hpx * 2.05;   // 좌우 모서리 여백 — 글자 높이에 비례해 작고 단정하게
+    const gapY = Hpx * 1.06;   // 위아래 모서리 여백
     const right = st.pos[1] === 'r';
     const top = st.pos[0] === 't';
-    const x = right ? w - margin : margin;
-    const y = top ? margin + Math.round(sizePx * 0.66) : h - margin;
+    const x0 = right ? w - gapX - total : gapX + skew * Hpx;
+    const yTop = top ? gapY : h - gapY - Hpx;
+    const paths = tsPaths(text);
 
     c.save();
     c.setTransform && c.setTransform(1, 0, 0, 1, 0, 0);
-    c.font = '700 ' + sizePx + 'px ' + TS_FONT;
-    c.textBaseline = 'alphabetic';
-    c.textAlign = 'left';
-    const tracking = sizePx * 0.085;
-    const chars = Array.from(text);
-    const adv = chars.map(ch => c.measureText(ch).width + tracking);
-    let total = 0;
-    for (let i = 0; i < adv.length; i++) total += adv[i];
-    total -= tracking;
-    const startX = right ? x - total : x;
-
-    const stamp = (fill, shadowColor, blur, offsetY) => {
-      c.shadowColor = shadowColor;
-      c.shadowBlur = blur;
-      c.shadowOffsetY = offsetY || 0;
-      c.fillStyle = fill;
-      let cx = startX;
-      for (let i = 0; i < chars.length; i++) {
-        c.fillText(chars[i], cx, y);
-        cx += adv[i];
-      }
-    };
-    // 1) 밝은 배경에서도 읽히게 아주 옅은 어두운 테두리
-    stamp('rgba(0,0,0,0.55)', 'rgba(0,0,0,0.75)', sizePx * 0.26, sizePx * 0.05);
-    // 2) 쿼츠 LED 발광 번짐 (두 번 겹쳐 그려 은은하게 퍼지도록)
-    stamp(style.glowFill, style.glow, sizePx * 0.55, 0);
-    stamp(style.glowFill, style.glow, sizePx * 0.55, 0);
-    // 3) 밝은 중심 숫자
-    stamp(style.core, style.glow, sizePx * 0.14, 0);
+    c.translate(x0, yTop);
+    c.transform(1, 0, -skew, 1, 0, 0);   // 위쪽이 오른쪽으로 살짝 기움
+    c.scale(Hpx, Hpx);
+    for (const p of style.passes) {
+      c.save();
+      c.shadowColor = p.shadow;
+      c.shadowBlur = p.blur * Hpx;
+      c.shadowOffsetX = 0;
+      c.shadowOffsetY = (p.oy || 0) * Hpx;
+      c.fillStyle = p.fill;
+      c.fill(p.core ? paths.core : paths.full);
+      c.restore();
+    }
     c.restore();
   }
 
@@ -3080,6 +3268,7 @@ canvas#camCanvas {
   const camCanvas = $('camCanvas');
   const camCtx = camCanvas.getContext('2d', { willReadFrequently: true });
   const camFlash = $('camFlash');
+  const camStage = $('camStage');
   const camMsg = $('camMsg');
   const camMsgTitle = $('camMsgTitle');
   const camMsgDesc = $('camMsgDesc');
@@ -3155,9 +3344,20 @@ canvas#camCanvas {
       btn.className = 'cam-tone';
       btn.dataset.tone = t.id;
       btn.setAttribute('aria-pressed', 'false');
+      // 작은 원형 톤 프리뷰 스와치 (renderThumbs()가 톤 카드 미리보기에서 복사해 채운다)
+      const sw = document.createElement('span');
+      sw.className = 'ct-swatch'; sw.setAttribute('aria-hidden', 'true');
+      const cv = document.createElement('canvas');
+      cv.width = 64; cv.height = 64; cv.dataset.tone = t.id;
+      sw.appendChild(cv);
+      const meta = document.createElement('span'); meta.className = 'ct-meta';
+      const line = document.createElement('span'); line.className = 'ct-line';
       const ko = document.createElement('span'); ko.className = 'ct-ko'; ko.textContent = t.ko;
       const en = document.createElement('em'); en.className = 'ct-en'; en.textContent = t.en;
-      btn.appendChild(ko); btn.appendChild(en);
+      line.appendChild(ko); line.appendChild(en);
+      const desc = document.createElement('span'); desc.className = 'ct-desc'; desc.textContent = t.desc;
+      meta.appendChild(line); meta.appendChild(desc);
+      btn.appendChild(sw); btn.appendChild(meta);
       btn.addEventListener('click', () => {
         selectTone(t.id);
         cam.vignette = t.p.vignette;
@@ -3166,6 +3366,7 @@ canvas#camCanvas {
       frag.appendChild(btn);
     });
     camToneGrid.appendChild(frag);
+    syncCamToneSwatches();
   }
 
   function syncCamToneChips() {
@@ -3203,6 +3404,7 @@ canvas#camCanvas {
   function showCamUnavailable(title, desc) {
     camMsgTitle.textContent = title;
     camMsgDesc.textContent = desc;
+    camStage.classList.remove('cam-live');
     camMsg.hidden = false;
     camShutterBtn.disabled = true;
     try { camVideo.pause(); } catch (_) {}
@@ -3217,6 +3419,7 @@ canvas#camCanvas {
     }
     cam.stream = null;
     cam.ready = false;
+    camStage.classList.remove('cam-live');
     camShutterBtn.disabled = true;
     try { camVideo.pause(); } catch (_) {}
     try { camVideo.srcObject = null; } catch (_) {}
@@ -3261,6 +3464,7 @@ canvas#camCanvas {
       try { await camVideo.play(); } catch (_) {}
       if (!cam.active || currentView !== 'camera' || cam.stream !== stream) return;
       cam.ready = true;
+      camStage.classList.add('cam-live');
       camShutterBtn.disabled = false;
       hideCamUnavailable();
       const dims = camViewDims();
