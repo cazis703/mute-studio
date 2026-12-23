@@ -378,6 +378,7 @@ canvas#viewCanvas {
   .stage-wrap canvas#viewCanvas { max-height: calc(var(--stage-h) - 2px); }
 }
 
+/* Camera viewfinder HUD (still overlaid on the live viewfinder) */
 .stage-top {
   position: absolute; top: 10px; left: 10px; right: 10px;
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -392,41 +393,85 @@ canvas#viewCanvas {
   border: 1px solid rgba(255,255,255,0.14);
   padding: 5px 10px; border-radius: 999px; white-space: nowrap;
 }
-#toneChip { text-transform: none; letter-spacing: .03em; }
-.compare-tag {
-  display: none;
-  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-  letter-spacing: .18em; text-transform: uppercase;
-  color: #fff; background: rgba(10,10,12,0.66);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.16);
-  padding: 5px 10px 5px 12px; border-radius: 999px;
-}
-.stage-wrap.comparing .compare-tag { display: inline-flex; }
-.stage-wrap.comparing #toneChip, .stage-wrap.comparing #sourceChip { display: none; }
 
-.stage-bottom {
-  position: absolute; left: 10px; right: 10px; bottom: 10px;
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+/* Stage shell — a thin BEFORE/AFTER header bar above the photo and a dedicated control bar below.
+   The photo (canvas) itself stays 100% clean: no label, chip or button sits on it. */
+.stage-shell { display: flex; flex-direction: column; min-width: 0; }
+.stage-labelbar {
+  position: relative;
+  height: 30px;
+  flex: 0 0 auto;
+  margin-bottom: 6px;
+}
+.lb-layer {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 2px;
   pointer-events: none;
-  z-index: 4;
+  transition: opacity .18s ease;
+}
+.lb-chips { opacity: 1; }
+.lb-tags { opacity: 0; }
+.stage-shell.comparing .lb-chips,
+.stage-shell.holding .lb-chips { opacity: 0; }
+.stage-shell.comparing .lb-tags,
+.stage-shell.holding .lb-tags { opacity: 1; }
+/* Header-bar chips (tone + source) — quiet text on the page surface, not over the photo */
+.stage-labelbar .stage-chip {
+  background: transparent; border: 0; border-radius: 0; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--muted);
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.stage-labelbar #toneChip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-sans); font-size: 11.5px; font-weight: 700;
+  letter-spacing: -0.005em; text-transform: none; color: var(--text);
+}
+.stage-labelbar #toneChip::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; opacity: .55; flex: 0 0 auto;
+}
+.stage-labelbar .compare-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text);
+  transition: opacity .18s ease;
+}
+.stage-labelbar .compare-tag::before {
+  content: ""; width: 14px; height: 1px; background: currentColor; opacity: .5;
+}
+.stage-labelbar .compare-tag.after::before { order: 2; }
+.stage-shell.holding .compare-tag.after { opacity: .32; }
+
+/* Dedicated control bar right below the photo (left: 반반 비교, right: 원본 꾹 비교) */
+.stage-controlbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex: 0 0 auto;
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
 }
 .pill {
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.16);
-  background: rgba(10,10,12,0.62);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  color: #fff; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em;
   cursor: pointer; user-select: none; -webkit-user-select: none;
   touch-action: manipulation;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .pill svg { width: 15px; height: 15px; }
-.pill:hover { border-color: rgba(255,255,255,0.4); }
-.pill.active { background: #fff; color: var(--ink); border-color: #fff; }
+.pill:hover { border-color: var(--text); }
+.pill.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 /* ON/OFF toggle pill (반반 비교) — one-piece switch: the ON/OFF label sits inside the track and the knob slides across it */
 .pill-toggle { gap: 9px; padding-left: 14px; padding-right: 10px; }
 .toggle-track {
@@ -449,13 +494,10 @@ canvas#viewCanvas {
   transition: left .2s cubic-bezier(.3,.8,.3,1);
 }
 .pill-toggle.active .toggle-track::after { left: 34.5px; }
-:root[data-theme="light"] .pill { border-color: rgba(17,18,20,0.16); background: rgba(255,255,255,0.86); color: #111214; }
-:root[data-theme="light"] .pill:hover { border-color: rgba(17,18,20,0.42); }
-:root[data-theme="light"] .pill.active { background: #111214; color: #ffffff; border-color: #111214; }
 
 /* Draggable before / after compare handle */
 .compare-ui { position: absolute; inset: 0; display: none; pointer-events: none; z-index: 3; }
-.stage-wrap.comparing .compare-ui { display: block; }
+.stage-shell.comparing .compare-ui { display: block; }
 .compare-line {
   position: absolute; top: 0; left: 50%;
   width: 2px; height: 100%; margin-left: -1px;
@@ -691,8 +733,8 @@ canvas#viewCanvas {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 3px;
-  padding: 16px 14px 10px;
-  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 14px 14px;
+  display: flex; flex-direction: column; gap: 14px;
   min-width: 0;
 }
 .tone-now { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -721,7 +763,25 @@ canvas#viewCanvas {
   font-size: 13px; color: var(--text); line-height: 1.55;
 }
 
-/* Fine tune (collapsed by default) */
+/* Tone adjust group — vignette + fine-tune sit right under the selected tone, above the timestamp card */
+.tone-adjust {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex; flex-direction: column; gap: 0;
+  min-width: 0;
+}
+.tone-adjust-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.side-kicker {
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.side-kicker em {
+  font-style: normal; font-family: var(--font-mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .1em; color: var(--dim); margin-left: 6px;
+}
+.tone-adjust .vignette-ctl { border-top: 0; padding-top: 6px; padding-bottom: 2px; }
+
+/* Fine tune (collapsible) */
 .fine-tune { border-top: 1px solid var(--line); padding-top: 2px; }
 .fine-tune summary {
   list-style: none; cursor: pointer;
@@ -753,6 +813,38 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 .vignette-head .lbl em { font-style: normal; font-family: var(--font-mono); font-size: 9px; font-weight: 500; letter-spacing: .14em; color: var(--muted); margin-left: 6px; }
 .vignette-head .val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
 .vignette-hint { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+
+/* Timestamp — its own independent card, clearly separated from the tone-adjust group */
+.ts-card {
+  margin-top: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 12px 12px 10px;
+  display: flex; flex-direction: column; gap: 10px;
+  min-width: 0;
+}
+.ts-card-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 6px 10px; flex-wrap: wrap;
+}
+.ts-card-headtext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ts-card-title {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .01em; color: var(--text);
+}
+.ts-card-title em {
+  font-style: normal; font-family: var(--font-mono); font-size: 9px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.ts-card-sub { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.ts-card-val {
+  flex: 0 0 auto;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .02em; color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+  background: var(--surface); white-space: nowrap;
+}
+.ts-card .ts-ctl { border-top: 0; padding: 0; gap: 8px; }
 
 /* Multi-cut batch strip */
 .panel-tools { display: flex; align-items: flex-start; gap: 12px; flex-shrink: 0; }
@@ -935,7 +1027,8 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
   .top-actions .btn { padding: 0 11px; font-size: 12.5px; }
   .brand .kicker { font-size: 9px; letter-spacing: .14em; }
   .lookbook { padding: 12px; }
-  .side-panel { padding: 14px 12px 8px; }
+  .side-panel { padding: 14px 12px 12px; }
+  .ts-card { padding: 11px 10px 9px; margin-top: 4px; }
   .tone-now-name { font-size: 19px; }
   .tone-meta { padding: 8px 8px 9px; }
   .tone-name { font-size: 12px; }
@@ -967,8 +1060,6 @@ input[type="range"] { width: 100%; height: 28px; accent-color: #fff; cursor: poi
 .view-tab:hover { color: var(--text); }
 .view-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); }
 body[data-view="camera"] .edit-only { display: none !important; }
-/* 편집 스테이지에 타임스탬프가 켜지면 하단 비교 버튼을 스탬프 높이만큼 정확히 올려 자리를 비워 준다 (--ts-lift는 paint()가 계산) */
-.stage-wrap.ts-on .stage-bottom { bottom: calc(10px + var(--ts-lift, 0px)); }
 @media (max-width: 760px) {
   .topbar { row-gap: 10px; }
   .view-tabs { order: 3; flex: 1 0 100%; display: flex; }
@@ -1459,24 +1550,32 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
 
   <main class="studio" id="editStudio" aria-label="뮤트 스튜디오 사진 도구">
     <div class="stage-col">
-      <section id="stageWrap" class="stage-wrap comparing" aria-label="보정 결과 화면">
-        <canvas id="viewCanvas"></canvas>
-
-        <div class="stage-top">
-          <span class="stage-chip" id="toneChip">뮤트 스톤</span>
-          <span class="stage-chip" id="sourceChip">예시 사진</span>
-          <span class="compare-tag before" id="tagBefore" aria-hidden="true">BEFORE</span>
-          <span class="compare-tag after" id="tagAfter" aria-hidden="true">AFTER</span>
+      <div class="stage-shell comparing" id="stageShell">
+        <!-- 사진 바깥 상단 헤더 바: 평소엔 톤·원본 칩, 반반 비교/원본 꾹 비교 중엔 BEFORE·AFTER -->
+        <div class="stage-labelbar" id="stageLabelBar">
+          <div class="lb-layer lb-chips">
+            <span class="stage-chip" id="toneChip">뮤트 스톤</span>
+            <span class="stage-chip" id="sourceChip">예시 사진</span>
+          </div>
+          <div class="lb-layer lb-tags" aria-hidden="true">
+            <span class="compare-tag before" id="tagBefore">BEFORE</span>
+            <span class="compare-tag after" id="tagAfter">AFTER</span>
+          </div>
         </div>
 
-        <div class="compare-ui" id="compareUI">
-          <div class="compare-line" id="compareLine"></div>
-          <button class="compare-knob" id="compareKnob" type="button" role="slider" aria-label="전후 비교 레버 — 좌우로 끌어서 이동" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7.5 5 12l4.5 4.5"/><path d="M14.5 7.5 19 12l-4.5 4.5"/></svg>
-          </button>
-        </div>
+        <section id="stageWrap" class="stage-wrap" aria-label="보정 결과 화면">
+          <canvas id="viewCanvas"></canvas>
 
-        <div class="stage-bottom">
+          <div class="compare-ui" id="compareUI">
+            <div class="compare-line" id="compareLine"></div>
+            <button class="compare-knob" id="compareKnob" type="button" role="slider" aria-label="전후 비교 레버 — 좌우로 끌어서 이동" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7.5 5 12l4.5 4.5"/><path d="M14.5 7.5 19 12l-4.5 4.5"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 사진 바깥 하단 전용 컨트롤 바: 좌측 반반 비교, 우측 원본 꾹 비교 -->
+        <div class="stage-controlbar" role="group" aria-label="비교 조작">
           <button id="splitBtn" class="pill pill-toggle active" type="button" aria-pressed="true" aria-label="반반 비교 켜짐 — 누르면 끄기">
             <span class="pill-label">반반 비교</span>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-label" id="splitState">ON</span></span>
@@ -1486,7 +1585,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
             <span>원본 꾹 비교</span>
           </button>
         </div>
-      </section>
+      </div>
     </div>
 
     <div class="workspace">
@@ -1538,7 +1637,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
           <div id="toneGrid" class="tone-grid"></div>
         </section>
 
-        <aside class="side-panel" aria-label="선택한 톤 설명과 세부 수치 미세 조정">
+        <aside class="side-panel" aria-label="선택한 톤 설명과 보정 조절">
           <div class="tone-now" id="toneNow" aria-live="polite">
             <div class="tone-now-top">
               <span class="tone-now-kicker">선택한 톤 <span id="toneNowIdx">01 / 12</span></span>
@@ -1548,80 +1647,92 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
             <p class="tone-now-desc" id="toneNowDesc">노란기 95% 제거한 정석 무채색 스튜디오</p>
           </div>
 
-          <div class="vignette-ctl" aria-label="비네트 조절">
-            <div class="vignette-head">
-              <span class="lbl">비네트 <em>Vignette</em></span>
-              <span class="val" id="valVignette">0%</span>
+          <!-- 톤 보정 묶음: 비네트 · 세부 수치 미세 조정 (타임스탬프보다 위) -->
+          <div class="tone-adjust" aria-label="톤 보정">
+            <div class="tone-adjust-head">
+              <span class="side-kicker">톤 보정 <em>Adjust</em></span>
             </div>
-            <input id="sVignette" type="range" min="0" max="100" step="1" value="0" aria-label="비네트 강도">
-            <p class="vignette-hint">네 모서리를 어둡게 눌러 중심으로 시선을 모아요. 톤을 바꾸면 그 톤의 기본값으로 맞춰져요.</p>
-          </div>
 
-          <!-- 타임스탬프 (편집 모드 · 카메라 모드와 같은 설정을 공유) -->
-          <div class="ts-ctl" aria-label="타임스탬프">
-            <div class="opt-head">
-              <span class="lbl">타임스탬프 <em>Timestamp</em></span>
-              <span class="val" id="etsVal">OFF</span>
+            <div class="vignette-ctl" aria-label="비네트 조절">
+              <div class="vignette-head">
+                <span class="lbl">비네트 <em>Vignette</em></span>
+                <span class="val" id="valVignette">0%</span>
+              </div>
+              <input id="sVignette" type="range" min="0" max="100" step="1" value="0" aria-label="비네트 강도">
+              <p class="vignette-hint">네 모서리를 어둡게 눌러 중심으로 시선을 모아요. 톤을 바꾸면 그 톤의 기본값으로 맞춰져요.</p>
             </div>
-            <div class="seg seg-full" id="etsFmt" role="group" aria-label="타임스탬프 형식">
-              <button class="seg-btn active" type="button" data-tsfmt="off" aria-pressed="true">OFF</button>
-              <button class="seg-btn" type="button" data-tsfmt="date" aria-pressed="false">날짜만</button>
-              <button class="seg-btn" type="button" data-tsfmt="datetime" aria-pressed="false">날짜 + 시간</button>
-            </div>
-            <div class="ts-more" id="etsMore" hidden>
-              <div class="ts-field">
-                <span class="ts-lbl">스타일</span>
-                <div class="seg seg-full" id="etsStyle" role="group" aria-label="타임스탬프 스타일">
-                  <button class="seg-btn active" type="button" data-tstyle="orange" aria-pressed="true"><i class="ts-dot orange" aria-hidden="true"></i>필름 오렌지</button>
-                  <button class="seg-btn" type="button" data-tstyle="yellow" aria-pressed="false"><i class="ts-dot yellow" aria-hidden="true"></i>빈티지 옐로우</button>
-                  <button class="seg-btn" type="button" data-tstyle="white" aria-pressed="false"><i class="ts-dot white" aria-hidden="true"></i>모노 화이트</button>
+
+            <details class="fine-tune" id="fineTune" open>
+              <summary>세부 수치 미세 조정</summary>
+              <div class="sliders">
+                <div class="slider-row">
+                  <div class="slider-head"><span>노란기 빼기 (탈색 강도)</span><span id="valDesat">95%</span></div>
+                  <input id="sDesat" type="range" min="0" max="100" value="95" aria-label="노란기 빼기 탈색 강도">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>밝기</span><span id="valExposure">0</span></div>
+                  <input id="sExposure" type="range" min="-30" max="30" value="0" aria-label="밝기">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>대비</span><span id="valContrast">+10</span></div>
+                  <input id="sContrast" type="range" min="-20" max="40" value="10" aria-label="대비">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>선명도</span><span id="valSharp">20%</span></div>
+                  <input id="sSharp" type="range" min="0" max="80" value="20" aria-label="선명도">
+                </div>
+                <div class="slider-row">
+                  <div class="slider-head"><span>수평 미세 조정</span><span id="valRot">0.0°</span></div>
+                  <input id="sRot" type="range" min="-50" max="50" value="0" aria-label="수평 미세 조정">
                 </div>
               </div>
-              <div class="ts-field">
-                <span class="ts-lbl">크기</span>
-                <div class="seg seg-full" id="etsSize" role="group" aria-label="타임스탬프 크기">
-                  <button class="seg-btn" type="button" data-tsize="sm" aria-pressed="false">작게</button>
-                  <button class="seg-btn active" type="button" data-tsize="md" aria-pressed="true">보통</button>
-                  <button class="seg-btn" type="button" data-tsize="lg" aria-pressed="false">크게</button>
-                </div>
+              <div class="fine-actions">
+                <span class="custom-note" id="customNote" hidden>미세 조정 적용 중</span>
+                <button id="resetToneBtn" class="btn" type="button">선택한 톤 기본값으로</button>
               </div>
-              <label class="ts-dt">
-                <span class="ts-lbl">날짜 · 시간</span>
-                <input type="datetime-local" id="etsDt" aria-label="타임스탬프 날짜와 시간">
-              </label>
-              <p class="ts-hint">비워 두면 지금 시각이 찍혀요. 날짜·시간을 바꾸면 그 시각으로 고정되고, 저장과 ZIP에도 똑같이 들어가요.</p>
-            </div>
+            </details>
           </div>
 
-          <details class="fine-tune" id="fineTune" open>
-            <summary>세부 수치 미세 조정</summary>
-            <div class="sliders">
-              <div class="slider-row">
-                <div class="slider-head"><span>노란기 빼기 (탈색 강도)</span><span id="valDesat">95%</span></div>
-                <input id="sDesat" type="range" min="0" max="100" value="95" aria-label="노란기 빼기 탈색 강도">
+          <!-- 타임스탬프 (편집 모드 · 카메라 모드와 같은 설정을 공유) — 톤 보정과 분리된 독립 카드 -->
+          <section class="ts-card" aria-label="타임스탬프">
+            <div class="ts-card-head">
+              <div class="ts-card-headtext">
+                <span class="ts-card-title">타임스탬프 <em>Timestamp</em></span>
+                <p class="ts-card-sub">옛날 필카 쿼츠 LED로 사진 우하단에 날짜 · 시간을 찍어요</p>
               </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>밝기</span><span id="valExposure">0</span></div>
-                <input id="sExposure" type="range" min="-30" max="30" value="0" aria-label="밝기">
+              <span class="ts-card-val" id="etsVal">OFF</span>
+            </div>
+            <div class="ts-ctl" aria-label="타임스탬프 옵션">
+              <div class="seg seg-full" id="etsFmt" role="group" aria-label="타임스탬프 형식">
+                <button class="seg-btn active" type="button" data-tsfmt="off" aria-pressed="true">OFF</button>
+                <button class="seg-btn" type="button" data-tsfmt="date" aria-pressed="false">날짜만</button>
+                <button class="seg-btn" type="button" data-tsfmt="datetime" aria-pressed="false">날짜 + 시간</button>
               </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>대비</span><span id="valContrast">+10</span></div>
-                <input id="sContrast" type="range" min="-20" max="40" value="10" aria-label="대비">
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>선명도</span><span id="valSharp">20%</span></div>
-                <input id="sSharp" type="range" min="0" max="80" value="20" aria-label="선명도">
-              </div>
-              <div class="slider-row">
-                <div class="slider-head"><span>수평 미세 조정</span><span id="valRot">0.0°</span></div>
-                <input id="sRot" type="range" min="-50" max="50" value="0" aria-label="수평 미세 조정">
+              <div class="ts-more" id="etsMore" hidden>
+                <div class="ts-field">
+                  <span class="ts-lbl">스타일</span>
+                  <div class="seg seg-full" id="etsStyle" role="group" aria-label="타임스탬프 스타일">
+                    <button class="seg-btn active" type="button" data-tstyle="orange" aria-pressed="true"><i class="ts-dot orange" aria-hidden="true"></i>필름 오렌지</button>
+                    <button class="seg-btn" type="button" data-tstyle="yellow" aria-pressed="false"><i class="ts-dot yellow" aria-hidden="true"></i>빈티지 옐로우</button>
+                    <button class="seg-btn" type="button" data-tstyle="white" aria-pressed="false"><i class="ts-dot white" aria-hidden="true"></i>모노 화이트</button>
+                  </div>
+                </div>
+                <div class="ts-field">
+                  <span class="ts-lbl">크기</span>
+                  <div class="seg seg-full" id="etsSize" role="group" aria-label="타임스탬프 크기">
+                    <button class="seg-btn" type="button" data-tsize="sm" aria-pressed="false">작게</button>
+                    <button class="seg-btn active" type="button" data-tsize="md" aria-pressed="true">보통</button>
+                    <button class="seg-btn" type="button" data-tsize="lg" aria-pressed="false">크게</button>
+                  </div>
+                </div>
+                <label class="ts-dt">
+                  <span class="ts-lbl">날짜 · 시간</span>
+                  <input type="datetime-local" id="etsDt" aria-label="타임스탬프 날짜와 시간">
+                </label>
+                <p class="ts-hint">비워 두면 지금 시각이 찍혀요. 날짜·시간을 바꾸면 그 시각으로 고정되고, 저장과 ZIP에도 똑같이 들어가요.</p>
               </div>
             </div>
-            <div class="fine-actions">
-              <span class="custom-note" id="customNote" hidden>미세 조정 적용 중</span>
-              <button id="resetToneBtn" class="btn" type="button">선택한 톤 기본값으로</button>
-            </div>
-          </details>
+          </section>
         </aside>
       </div>
     </div>
@@ -2020,6 +2131,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
      DOM handles
   --------------------------------------------------------------- */
   const stageWrap = $('stageWrap');
+  const stageShell = $('stageShell');
   const canvas = $('viewCanvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const toneGrid = $('toneGrid');
@@ -2499,7 +2611,6 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     const w = canvas.width, h = canvas.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    syncTsLift();
     if (holdOriginal) {
       ctx.drawImage(srcCanvas, 0, 0);
       if (ts.fmt !== 'off') drawTimestamp(ctx, w, h, tsDateFor('edit'), ts);
@@ -2580,6 +2691,11 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     else if (e.key === 'End') { e.preventDefault(); splitRatio = 1; paint(); }
   });
 
+  function syncStageState() {
+    stageShell.classList.toggle('comparing', comparing);
+    stageShell.classList.toggle('holding', holdOriginal);
+  }
+
   function syncSplitUI() {
     splitBtn.classList.toggle('active', comparing);
     splitBtn.setAttribute('aria-pressed', comparing ? 'true' : 'false');
@@ -2591,7 +2707,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     if (!hasImage) return;
     comparing = !comparing;
     if (comparing) splitRatio = 0.5;
-    stageWrap.classList.toggle('comparing', comparing);
+    syncStageState();
     syncSplitUI();
     paint();
   });
@@ -2600,23 +2716,25 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     e.preventDefault();
     if (!hasImage) return;
     holdOriginal = true; holdBtn.classList.add('active'); holdBtn.setAttribute('aria-pressed', 'true');
+    syncStageState();
     paint();
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => holdBtn.addEventListener(ev, () => {
     if (holdOriginal) {
       holdOriginal = false; holdBtn.classList.remove('active'); holdBtn.setAttribute('aria-pressed', 'false');
+      syncStageState();
       paint();
     }
   }));
   holdBtn.addEventListener('keydown', e => {
     if ((e.key === ' ' || e.key === 'Enter') && !holdOriginal) {
       e.preventDefault();
-      holdOriginal = true; holdBtn.classList.add('active'); paint();
+      holdOriginal = true; holdBtn.classList.add('active'); syncStageState(); paint();
     }
   });
   holdBtn.addEventListener('keyup', e => {
     if ((e.key === ' ' || e.key === 'Enter') && holdOriginal) {
-      holdOriginal = false; holdBtn.classList.remove('active'); paint();
+      holdOriginal = false; holdBtn.classList.remove('active'); syncStageState(); paint();
     }
   });
 
@@ -2878,7 +2996,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     if (!hasImage) return;
     const wasComp = comparing, wasHold = holdOriginal;
     comparing = false; holdOriginal = false;
-    stageWrap.classList.remove('comparing');
+    syncStageState();
     syncSplitUI();
     paint();
     const multiCut = shots.length > 1 && !sourceIsSample;
@@ -2887,7 +3005,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
       : `mute-studio-${state.toneId}-${Date.now()}.jpg`;
     const restore = () => {
       comparing = wasComp; holdOriginal = wasHold;
-      stageWrap.classList.toggle('comparing', comparing);
+      syncStageState();
       syncSplitUI();
       paint();
     };
@@ -3562,23 +3680,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     return datePart + '  ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
 
-  /* 편집 스테이지에서 타임스탬프가 아래쪽(우하단 고정)에 켜지면 비교 버튼을 스탬프 높이만큼 올려 자리를 비워 준다 */
-  function syncTsLift() {
-    const bottomStamp = ts.fmt !== 'off';
-    stageWrap.classList.toggle('ts-on', bottomStamp);
-    if (!bottomStamp) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.height || !canvas.height) return;
-    const unit = Math.min(canvas.width, canvas.height);
-    const Hpx = Math.max(8, unit * (TS_SIZE_MUL[ts.size] || TS_SIZE_MUL.md));
-    // 사진 아래 여백 + 스탬프가 차지하는 높이(하단 여백 + 글자 높이)를 화면 배율로 환산한
-    // 스탬프 꼭대기보다 버튼(bottom 기준)이 위에 오도록 올린다.
-    const belowPhoto = Math.max(0, stageWrap.getBoundingClientRect().bottom - rect.bottom);
-    const stampTop = belowPhoto + (unit * TS_EDGE_RATIO + Hpx) * (rect.height / canvas.height);
-    const lift = Math.max(0, Math.ceil(stampTop + 8 - 10));
-    stageWrap.style.setProperty('--ts-lift', lift + 'px');
-  }
-
+  /* 편집 스테이지의 타임스탬프는 항상 우하단 고정이고 비교 버튼은 사진 바깥 하단 바로에 있어 별도 보정이 필요 없다 */
   // 어떤 2D 컨텍스트든(뷰파인더·편집 스테이지·고해상도 촬영본·ZIP 내보내기) 같은 비율로 스탬프를 그린다.
   function drawTimestamp(c, w, h, d, tstate) {
     const st = tstate || ts;
