@@ -1254,11 +1254,16 @@ body[data-view="camera"] .edit-only { display: none !important; }
   min-height: 280px;
   max-height: var(--stage-h);
   display: grid; place-items: center;
+  /* 핀치 줌 제스처를 직접 처리 — 이 영역에서만 브라우저 확대·스크롤을 막는다 */
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
 }
 canvas#camCanvas {
   max-width: 100%; max-height: var(--stage-h);
   width: auto; height: auto;
   display: block; background: #070708;
+  touch-action: none;
 }
 @media (min-width: 900px) {
   .cam-stage { height: var(--stage-h); min-height: 0; max-height: none; }
@@ -1348,6 +1353,26 @@ canvas#camCanvas {
   font-family: var(--font-sans); font-size: 10.5px; font-weight: 600;
   letter-spacing: .01em; text-transform: none; color: #f2f2f0;
 }
+
+/* 카메라 핀치 줌 — 뷰파인더 하단 중앙의 작은 배율 칩.
+   평소 1.0x에서는 숨기고, 핀치 중이거나 1.0x보다 확대됐을 때만 노출. 탭하면 1.0x로 복귀. */
+.cam-zoom-chip {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) translateY(4px);
+  z-index: 3; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 58px; height: 30px; padding: 0 12px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: #f2f2f0; background: rgba(8,8,9,.62);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+  cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.cam-zoom-chip::after { content: ""; position: absolute; inset: -8px; } /* 손가락 히트 영역 46px */
+.cam-zoom-chip.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.cam-zoom-chip:active { background: rgba(255,255,255,.16); }
+.cam-zoom-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cam-zoom-chip { transition: none; } }
 
 /* 카메라 톤 목록 — 작은 원형 프리뷰 스와치 + 이름 + 한 줄 설명의 한 줄짜리 필터 리스트, 선택한 톤만 반전 바 */
 .cam-tone-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
@@ -1871,6 +1896,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
           </span>
           <span class="stage-chip cam-hud-chip cam-hud-mode"><span id="camModeChip">1:1 · 후면</span></span>
         </div>
+        <button id="camZoomChip" class="cam-zoom-chip" type="button" aria-label="1.0x 배율 · 탭하면 1.0x로 복귀" aria-hidden="true" tabindex="-1"><span id="camZoomVal">1.0x</span></button>
         <div class="cam-flash" id="camFlash" aria-hidden="true"></div>
         <div class="cam-msg" id="camMsg" hidden>
           <span class="cam-msg-badge">CAMERA OFF</span>
@@ -3964,6 +3990,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   const camToneGrid = $('camToneGrid');
   const camToneChip = $('camToneChip');
   const camModeChip = $('camModeChip');
+  const camZoomChip = $('camZoomChip');
+  const camZoomVal = $('camZoomVal');
   const camRatios = $('camRatios');
   const camVignette = $('camVignette');
   const camVignetteVal = $('camVignetteVal');
@@ -3990,8 +4018,18 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   const CAM_RATIO = { '1:1': 1, '4:5': 4 / 5, '3:4': 3 / 4, '16:9': 16 / 9 };
   // 그레인·비네트 값은 편집 탭과 공유하는 state.vignette / state.grain(0~100%)을 그대로 쓴다
   const CAM_PREVIEW_LONG = 480; // 실시간 미리보기 저해상도 캔버스 (긴 변)
+  const CAM_ZOOM_MIN = 1;       // 핀치 줌 배율 범위 — 1.0x ~ 4.0x
+  const CAM_ZOOM_MAX = 4;
+  const CAM_ZOOM_DOUBLE = 2;    // 더블탭 토글 배율 (1.0x ↔ 2.0x)
   let currentView = 'edit';
-  const cam = { active: false, ready: false, paused: false, facing: 'environment', ratio: '1:1', stream: null, raf: 0, lastFrame: 0 };
+  const cam = {
+    active: false, ready: false, paused: false, facing: 'environment', ratio: '1:1',
+    stream: null, raf: 0, lastFrame: 0,
+    zoom: 1, pinching: false,                 // 전체 배율(하드웨어 × 디지털)
+    hwRange: null, hwValue: null,             // 트랙이 알려준 네이티브 zoom capability / 현재 적용한 하드웨어 배율
+    hwBusy: false, hwPending: false
+  };
+  const camPinch = { active: false, startDist: 0, startZoom: 1, maxTouches: 0, gesture: null, lastTap: null };
   let lastCapture = null;
 
   function camAspect() { return CAM_RATIO[cam.ratio] || 1; }
@@ -4000,6 +4038,14 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     if (vw / vh > ar) { sh = vh; sw = vh * ar; sx = (vw - sw) / 2; sy = 0; }
     else { sw = vw; sh = vw / ar; sx = 0; sy = (vh - sh) / 2; }
     return { sx, sy, sw, sh };
+  }
+  // 비율 크롭 위에 디지털 줌(중앙 확대)을 얹은 크롭 — 미리보기·셔터 촬영이 같은 함수를 써서 화각이 100% 일치한다
+  function camCropZoomed(vw, vh, ar, digital) {
+    const b = camCrop(vw, vh, ar);
+    const z = Math.max(1, digital || 1);
+    if (z <= 1.0001) return b;
+    const sw = b.sw / z, sh = b.sh / z;
+    return { sx: b.sx + (b.sw - sw) / 2, sy: b.sy + (b.sh - sh) / 2, sw, sh };
   }
   function camViewDims() {
     const ar = camAspect();
@@ -4087,6 +4133,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     camStage.classList.remove('cam-live');
     camMsg.hidden = false;
     camShutterBtn.disabled = true;
+    cam.pinching = false;
+    syncCamZoomUI();
     try { camVideo.pause(); } catch (_) {}
   }
   function hideCamUnavailable() {
@@ -4099,6 +4147,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     }
     cam.stream = null;
     cam.ready = false;
+    cam.hwRange = null; cam.hwValue = null; cam.hwBusy = false; cam.hwPending = false;
     camStage.classList.remove('cam-live');
     camShutterBtn.disabled = true;
     try { camVideo.pause(); } catch (_) {}
@@ -4110,6 +4159,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     cam.paused = false;
     cam.ready = false;
     stopCamStream();
+    resetCamZoom(); // 카메라를 새로 열거나 전면/후면을 전환하면 1.0x로 리셋
     if (IS_MINI_APP) {
       showCamUnavailable('피클 앱 안에서는 실시간 카메라를 열 수 없어요', '아래 버튼을 누르면 기기의 기본 카메라가 열리고, 찍은 사진이 선택한 톤으로 편집 화면에 바로 들어와요.');
       camRetryBtn.hidden = true;
@@ -4132,6 +4182,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
         return;
       }
       cam.stream = stream;
+      camReadZoomCapability(); // 하드웨어 zoom capability가 있으면 네이티브 줌을 우선 사용
       camVideo.srcObject = stream;
       await new Promise(resolve => {
         if (camVideo.readyState >= 2 && camVideo.videoWidth) { resolve(); return; }
@@ -4174,7 +4225,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     const dims = camViewDims();
     const w = dims.w, h = dims.h;
     if (camCanvas.width !== w || camCanvas.height !== h) { camCanvas.width = w; camCanvas.height = h; }
-    const r = camCrop(camVideo.videoWidth, camVideo.videoHeight, camAspect());
+    const r = camCropZoomed(camVideo.videoWidth, camVideo.videoHeight, camAspect(), camDigitalZoom());
     camCtx.save();
     camCtx.setTransform(1, 0, 0, 1, 0, 0);
     camCtx.clearRect(0, 0, w, h);
@@ -4251,7 +4302,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   function captureCamFrame() {
     if (!cam.ready || !camVideo.videoWidth) return null;
     const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
-    const r = camCrop(vw, vh, camAspect());
+    // 미리보기와 똑같은 줌 크롭으로 잘라 화각·배율을 100% 일치시킨다
+    const r = camCropZoomed(vw, vh, camAspect(), camDigitalZoom());
     const outW = Math.max(1, Math.round(r.sw)), outH = Math.max(1, Math.round(r.sh));
 
     // 원본(톤 전) 캔버스 — 전면 카메라는 미리보기와 똑같이 좌우반전해서 저장
@@ -4274,7 +4326,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
 
     return {
       dataUrl: out.toDataURL('image/jpeg', 0.94),
-      rawCanvas: raw, w: outW, h: outH, dt,
+      rawCanvas: raw, w: outW, h: outH, dt, zoom: cam.zoom,
       toneId: state.toneId, vignette: state.vignette, grain: state.grain, ratio: cam.ratio, facing: cam.facing
     };
   }
@@ -4285,7 +4337,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     try { camVideo.pause(); } catch (_) {}
     camPreviewImg.src = cap.dataUrl;
     const t = TONES.find(x => x.id === cap.toneId) || TONES[0];
-    camPreviewMeta.textContent = cap.ratio + ' · ' + t.ko + (ts.fmt !== 'off' ? ' · ' + tsSummaryText() : '');
+    camPreviewMeta.textContent = cap.ratio + (cap.zoom > 1.01 ? ' · ' + camZoomText(cap.zoom) : '') + ' · ' + t.ko + (ts.fmt !== 'off' ? ' · ' + tsSummaryText() : '');
     camSaveHint.hidden = true;
     camSaveHint.textContent = '';
     camPreviewModal.classList.remove('show');
@@ -4345,6 +4397,175 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     setView('edit');
     showNotice('촬영한 사진을 편집 화면으로 옮겼어요. 세부 수치를 조정하거나 다른 컷과 함께 ZIP으로 저장할 수 있어요.');
   }
+
+  /* ---------------------------------------------------------------
+     카메라 핀치 줌 — 뷰파인더 두 손가락 핀치 인/아웃(1.0x ~ 4.0x)
+     · 기기가 track.getCapabilities().zoom + applyConstraints({ advanced: [{ zoom }] })를
+       지원하면 하드웨어 광학/네이티브 줌을 우선 적용하고, 부족한 배율만 디지털 줌으로 보충.
+     · 미지원(iOS Safari 다수)이면 전부 디지털 줌(프리뷰·저장본 모두 같은 중앙 크롭).
+     · 배율 칩은 핀치 중이거나 1.0x 초과일 때만 노출, 탭하면 1.0x 복귀.
+     · 더블탭으로 1.0x ↔ 2.0x 토글.
+  --------------------------------------------------------------- */
+  function camZoomText(z) { return z.toFixed(1) + 'x'; }
+  function camClampZoom(z) {
+    z = Math.min(CAM_ZOOM_MAX, Math.max(CAM_ZOOM_MIN, Number(z) || CAM_ZOOM_MIN));
+    return Math.round(z * 10) / 10; // 배율 칩 표기(소수점 1자리)와 정확히 맞도록 0.1 단위
+  }
+  // 하드웨어 줌을 제외한, 실제 픽셀 크롭에 적용해야 하는 디지털 배율
+  function camDigitalZoom() {
+    if (cam.hwRange && cam.hwValue !== null && cam.hwValue > 0) return Math.max(1, cam.zoom / cam.hwValue);
+    return Math.max(1, cam.zoom);
+  }
+  function syncCamZoomUI() {
+    const show = cam.pinching || cam.zoom > 1.01;
+    camZoomVal.textContent = camZoomText(cam.zoom);
+    camZoomChip.classList.toggle('show', show);
+    camZoomChip.setAttribute('aria-hidden', show ? 'false' : 'true');
+    camZoomChip.tabIndex = show ? 0 : -1;
+    camZoomChip.setAttribute('aria-label', camZoomText(cam.zoom) + ' 배율 · 탭하면 1.0x로 복귀');
+  }
+  function setCamZoom(z, opts) {
+    const next = camClampZoom(z);
+    const changed = next !== cam.zoom;
+    cam.zoom = next;
+    syncCamZoomUI();
+    if (changed) camApplyHardwareZoom();
+    if (changed && cam.ready && (opts && opts.render)) renderCamFrame();
+  }
+  function resetCamZoom() {
+    cam.zoom = CAM_ZOOM_MIN;
+    cam.pinching = false;
+    cam.hwRange = null; cam.hwValue = null; cam.hwBusy = false; cam.hwPending = false;
+    if (camPinch) { camPinch.active = false; camPinch.gesture = null; camPinch.lastTap = null; }
+    syncCamZoomUI();
+  }
+  function camReadZoomCapability() {
+    cam.hwRange = null; cam.hwValue = null;
+    const track = cam.stream && cam.stream.getVideoTracks ? cam.stream.getVideoTracks()[0] : null;
+    if (!track || typeof track.getCapabilities !== 'function') return;
+    try {
+      const caps = track.getCapabilities();
+      const z = caps && caps.zoom;
+      // 1.0x를 표현할 수 있는 줌 범위일 때만 하드웨어 줌을 쓴다 (min > 1이면 디지털 전용)
+      if (z && typeof z.min === 'number' && typeof z.max === 'number' && z.min <= CAM_ZOOM_MIN + 1e-6 && z.max > z.min) {
+        cam.hwRange = { min: z.min, max: z.max, step: (typeof z.step === 'number' && z.step > 0) ? z.step : 0.1 };
+      }
+    } catch (_) { cam.hwRange = null; cam.hwValue = null; }
+  }
+  function camHwTarget(z) {
+    if (!cam.hwRange) return null;
+    const r = cam.hwRange, step = r.step || 0.1;
+    const c = Math.min(r.max, Math.max(r.min, z));
+    const q = r.min + Math.round((c - r.min) / step) * step; // step에 맞춰 양자화 (OverconstrainedError 방지)
+    return Math.min(r.max, Math.max(r.min, Math.round(q * 1000) / 1000));
+  }
+  function camApplyHardwareZoom() {
+    if (!cam.hwRange || !cam.stream) return;
+    const track = cam.stream.getVideoTracks()[0];
+    if (!track || typeof track.applyConstraints !== 'function') { cam.hwRange = null; cam.hwValue = null; return; }
+    const target = camHwTarget(cam.zoom);
+    if (target === null) return;
+    if (cam.hwValue !== null && Math.abs(cam.hwValue - target) < 0.001) return;
+    if (cam.hwBusy) { cam.hwPending = true; return; }
+    cam.hwBusy = true;
+    const streamRef = cam.stream;
+    let p;
+    try { p = track.applyConstraints({ advanced: [{ zoom: target }] }); }
+    catch (_) { p = Promise.reject(_); }
+    Promise.resolve(p).then(() => {
+      if (cam.stream !== streamRef) return;
+      cam.hwValue = target;
+    }, () => {
+      if (cam.stream !== streamRef) return;
+      cam.hwRange = null; cam.hwValue = null; // 하드웨어 줌 실패 → 디지털 줌으로 폴백
+    }).then(() => {
+      cam.hwBusy = false;
+      if (cam.hwPending) { cam.hwPending = false; camApplyHardwareZoom(); }
+    });
+  }
+
+  function camTouchDist(a, b) { return Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1; }
+  function camIsZoomChipTarget(target) { return !!(target && target.closest && target.closest('#camZoomChip')); }
+
+  camStage.addEventListener('touchstart', e => {
+    if (camIsZoomChipTarget(e.target)) return; // 배율 칩 탭은 칩의 click 핸들러에게 맡긴다
+    if (!cam.ready) return;
+    if (e.touches.length >= 2) {
+      e.preventDefault();
+      cam.pinching = true;
+      camPinch.active = true;
+      camPinch.maxTouches = 2;
+      camPinch.startDist = camTouchDist(e.touches[0], e.touches[1]);
+      camPinch.startZoom = cam.zoom;
+      camPinch.gesture = null;
+      camPinch.lastTap = null;
+      syncCamZoomUI();
+    } else if (e.touches.length === 1 && !camPinch.active) {
+      const t = e.touches[0];
+      camPinch.maxTouches = 1;
+      camPinch.gesture = { x: t.clientX, y: t.clientY, t: performance.now(), moved: false };
+    }
+  }, { passive: false });
+
+  camStage.addEventListener('touchmove', e => {
+    if (!cam.ready) return;
+    if (camPinch.active && e.touches.length >= 2) {
+      e.preventDefault();
+      const d = camTouchDist(e.touches[0], e.touches[1]);
+      setCamZoom(camPinch.startZoom * (d / camPinch.startDist));
+    } else if (e.touches.length === 1 && camPinch.gesture) {
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - camPinch.gesture.x, t.clientY - camPinch.gesture.y) > 12) camPinch.gesture.moved = true;
+    }
+  }, { passive: false });
+
+  camStage.addEventListener('touchend', e => {
+    if (camIsZoomChipTarget(e.target)) return;
+    if (camPinch.active) {
+      if (e.touches.length < 2) {
+        camPinch.active = false;
+        cam.pinching = false;
+        camPinch.gesture = null;
+        camPinch.maxTouches = 0;
+        if (cam.ready) syncCamZoomUI();
+      }
+      return;
+    }
+    if (e.touches.length === 0 && camPinch.gesture) {
+      const g = camPinch.gesture;
+      camPinch.gesture = null;
+      const oneFingerTap = camPinch.maxTouches <= 1 && !g.moved && (performance.now() - g.t) < 300;
+      camPinch.maxTouches = 0;
+      if (!cam.ready || !oneFingerTap || !e.changedTouches || !e.changedTouches[0]) return;
+      const t = e.changedTouches[0];
+      const now = performance.now();
+      const lt = camPinch.lastTap;
+      if (lt && (now - lt.t) < 320 && Math.hypot(t.clientX - lt.x, t.clientY - lt.y) < 32) {
+        e.preventDefault();
+        camPinch.lastTap = null;
+        setCamZoom(cam.zoom > 1.05 ? CAM_ZOOM_MIN : CAM_ZOOM_DOUBLE); // 더블탭: 1.0x ↔ 2.0x
+        return;
+      }
+      camPinch.lastTap = { t: now, x: t.clientX, y: t.clientY };
+    }
+  }, { passive: false });
+
+  camStage.addEventListener('touchcancel', () => {
+    camPinch.active = false;
+    camPinch.gesture = null;
+    camPinch.maxTouches = 0;
+    if (cam.ready) { cam.pinching = false; syncCamZoomUI(); }
+  }, { passive: false });
+
+  // iOS Safari의 페이지 핀치 확대(제스처 이벤트)가 뷰파인더 위에서 새지 않게 막는다
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => camStage.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+
+  camZoomChip.addEventListener('click', () => {
+    camPinch.lastTap = null;
+    camPinch.active = false;
+    cam.pinching = false;
+    setCamZoom(CAM_ZOOM_MIN);
+  });
 
   tabEdit.addEventListener('click', () => setView('edit'));
   tabCamera.addEventListener('click', () => setView('camera'));
@@ -4468,6 +4689,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   syncCamToneChips();
   syncRatioSeg();
   syncCamControls();
+  syncCamZoomUI();
   document.body.setAttribute('data-view', 'edit');
   loadSample();
 })();
