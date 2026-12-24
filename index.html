@@ -60,7 +60,7 @@
     "세부 수치 미세 조정 (탈색 강도·밝기·대비·선명도·수평)",
     "여러 장 일괄 보정 (썸네일 컷 전환 · 전체 ZIP 다운로드)",
     "비네트(Vignette) · 필름 그레인(Grain) 강도 조절 (0~100%, 편집·카메라 공통)",
-    "실시간 흑백 카메라 (12 톤 뷰파인더 · Full/1:1/4:5/3:4/16:9 · 전후면 전환)",
+    "실시간 흑백 카메라 (12 톤 뷰파인더 · 4:3 원본(기본)/Full/1:1/4:5/3:4/16:9 · 전후면 전환)",
     "옛날 필카 타임스탬프 (날짜만·날짜+시간 · 필름 오렌지/빈티지 옐로우/모노 화이트 · 위치·크기 선택)",
     "홈 화면에 앱처럼 설치 (PWA)",
     "100% 브라우저 내 처리 (서버 업로드 없음)"
@@ -131,7 +131,7 @@
     {
       "@type": "Question",
       "name": "실시간 카메라 모드는 어떻게 쓰나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "화면 하단의 [카메라] 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, 화면을 꽉 채우는 Full(기본)과 1:1·4:5·3:4·16:9 비율, 비네트, 필름 그레인(0~100%), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 전면·후면 전환과 셔터, 찍은 뒤 다시 찍기·사진 저장·편집기로 열기를 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 [기본 카메라로 촬영] 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요." }
+      "acceptedAnswer": { "@type": "Answer", "text": "화면 하단의 [카메라] 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, 아이폰 기본 카메라처럼 좌우가 안 잘리는 4:3 원본 화각(기본)과 화면을 꽉 채우는 Full, 1:1·4:5·3:4·16:9 비율, 비네트, 필름 그레인(0~100%), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 전면·후면 전환과 셔터, 찍은 뒤 다시 찍기·사진 저장·편집기로 열기를 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 [기본 카메라로 촬영] 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요." }
     },
     {
       "@type": "Question",
@@ -1245,7 +1245,7 @@ body[data-view="camera"] .edit-only { display: none !important; }
 .ts-dot.white { background: #ffffff; box-shadow: 0 0 0 1px rgba(128,128,128,.55) inset; }
 
 /* ================================================================
-   Camera mode (v8) — 풀스크린 뷰파인더(기본 Full) + 플로팅 HUD + 접이식 바텀 시트
+   Camera mode (v9) — 헤더 없는 풀블리드 무대 + 4:3 원본 화각 뷰파인더(기본) + 플로팅 HUD + 접이식 바텀 시트
    ================================================================ */
 .studio[hidden] { display: none !important; }
 
@@ -1355,7 +1355,7 @@ canvas#camCanvas {
 .cam-ratio-chip[aria-expanded="true"]::after { transform: rotate(-135deg) translate(-1px, -1px); }
 .cam-ratios {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 9;
-  display: flex; align-items: center; gap: 2px; padding: 4px;
+  display: flex; align-items: center; gap: 1px; padding: 4px; max-width: calc(100vw - 20px);
   background: rgba(16,16,19,.86);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   border: 1px solid var(--cam-glass-line); border-radius: 999px;
@@ -1363,7 +1363,7 @@ canvas#camCanvas {
 }
 .cam-ratios[hidden] { display: none !important; }
 .cam-ratio-opt {
-  min-height: 36px; padding: 0 11px; border: 0; border-radius: 999px;
+  min-height: 36px; padding: 0 9px; border: 0; border-radius: 999px;
   background: transparent; color: rgba(242,242,240,.78);
   font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
   cursor: pointer; white-space: nowrap;
@@ -1426,10 +1426,12 @@ canvas#camCanvas {
 .cam-drawer.open { transform: none; opacity: 1; }
 .cam-drawer[hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .cam-drawer { transition: none; } }
-.cam-drawer-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.cam-drawer-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .cam-drawer-title { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(242,242,240,.62); white-space: nowrap; flex: 0 0 auto; }
 .cam-drawer-title em { font-style: normal; opacity: .6; margin-left: 4px; }
-.cam-drawer-now { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 600; color: #f2f2f0; text-align: right; line-height: 1.35; white-space: normal; word-break: keep-all; }
+/* v9: 요약은 항상 한 줄 — 넘치면 말줄임(줄바꿈 금지) */
+.cam-drawer-now { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 600; color: #f2f2f0; text-align: right; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) { .cam-drawer-now { font-size: 11px; } }
 
 /* 톤 스트립 — 원형 스와치 가로 스크롤 */
 .cam-tone-grid {
@@ -1656,32 +1658,27 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
    PC(≥900px): 가운데 세로형 뷰파인더 하나만 깔끔하게
    ================================================================ */
 @media (max-width: 899px) {
-  body[data-view="camera"] { overflow: hidden; height: 100vh; height: 100dvh; }
+  body[data-view="camera"] { overflow: hidden; height: 100vh; height: 100dvh; background: #070708; }
   body[data-view="camera"] .app {
-    height: 100vh; height: 100dvh; gap: 8px;
-    padding: max(8px, env(safe-area-inset-top)) 0 var(--tabbar-h); /* 탭바 자리만큼만 비우고 뷰파인더는 좌우 끝까지 */
+    height: 100vh; height: 100dvh; gap: 0;
+    padding: env(safe-area-inset-top) 0 var(--tabbar-h); /* 상단 헤더를 숨겨 뷰파인더 무대가 위·옆 끝까지 닿는다 (상태표시줄 안전영역만 비움) */
+    background: #070708;
   }
   body[data-view="camera"] .site-nav,
   body[data-view="camera"] .privacy-banner,
   body[data-view="camera"] .notice-tip,
   body[data-view="camera"] .content,
   body[data-view="camera"] .site-footer { display: none !important; }
-  body[data-view="camera"] .topbar {
-    flex: 0 0 auto; flex-wrap: nowrap; row-gap: 0; gap: 8px;
-    margin: 0 10px; padding-bottom: 8px;
-  }
-  body[data-view="camera"] .brand > div:not(.brand-badge) { display: none; }
-  body[data-view="camera"] .brand-badge { width: 32px; height: 32px; font-size: 15px; }
-  body[data-view="camera"] .top-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px; margin-left: auto; }
-  body[data-view="camera"] .top-actions .btn { min-height: 40px; padding: 0 10px; font-size: 12px; }
+  /* v9: 카메라 모드에서는 최상단 M · 다크 헤더를 숨겨 세로 화면을 넓힌다 (사진 편집으로 돌아가면 다시 노출) */
+  body[data-view="camera"] .topbar { display: none !important; }
 
   body[data-view="camera"] #cameraStudio { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; }
   body[data-view="camera"] .cam-shell { flex: 1 1 auto; min-height: 0; width: 100%; border: 0; border-radius: 0; }
 }
 @media (min-width: 900px) {
-  body[data-view="camera"] { overflow: hidden; height: 100vh; height: 100dvh; }
+  body[data-view="camera"] { overflow: hidden; height: 100vh; height: 100dvh; background: #070708; }
   body[data-view="camera"] .app {
-    height: 100vh; height: 100dvh; gap: 12px;
+    height: 100vh; height: 100dvh; gap: 0;
     padding-top: 14px; padding-bottom: var(--tabbar-h);
   }
   body[data-view="camera"] .site-nav,
@@ -1689,7 +1686,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   body[data-view="camera"] .notice-tip,
   body[data-view="camera"] .content,
   body[data-view="camera"] .site-footer { display: none !important; }
-  body[data-view="camera"] .topbar { flex: 0 0 auto; }
+  body[data-view="camera"] .topbar { display: none !important; }
   body[data-view="camera"] #cameraStudio { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
   body[data-view="camera"] .cam-shell { flex: 0 1 auto; width: min(100%, 560px); height: 100%; }
 }
@@ -1980,7 +1977,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   </main>
 
   <!-- ============================================================
-       [실시간 흑백 카메라 모드 v8] — 풀스크린 뷰파인더(기본 Full) + 플로팅 HUD + 접이식 톤·효과/날짜 시트
+       [실시간 흑백 카메라 모드 v9] — 헤더 숨김 + 4:3 원본 화각(기본) 뷰파인더 + 플로팅 HUD + 접이식 톤·효과/날짜 시트
        ============================================================ -->
   <main class="studio camera-studio" id="cameraStudio" hidden aria-label="뮤트 스튜디오 실시간 카메라">
     <section class="cam-shell" id="camShell" aria-label="실시간 카메라 뷰파인더">
@@ -1995,9 +1992,10 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
           </button>
           <span class="cam-hud-spacer" aria-hidden="true"></span>
           <div class="cam-ratio-wrap">
-            <button id="camRatioChip" class="cam-glass-pill cam-ratio-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="camRatios" aria-label="촬영 비율 Full — 눌러서 변경">Full</button>
+            <button id="camRatioChip" class="cam-glass-pill cam-ratio-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="camRatios" aria-label="촬영 비율 4:3 (기본) — 눌러서 변경">4:3</button>
             <div class="cam-ratios" id="camRatios" role="group" aria-label="촬영 비율" hidden>
-              <button class="cam-ratio-opt active" type="button" data-ratio="full" aria-pressed="true">Full</button>
+              <button class="cam-ratio-opt active" type="button" data-ratio="4:3" aria-pressed="true" aria-label="4:3 — 원본 화각 전체 (기본)">4:3</button>
+              <button class="cam-ratio-opt" type="button" data-ratio="full" aria-pressed="false" aria-label="Full — 화면 꽉 채우기">Full</button>
               <button class="cam-ratio-opt" type="button" data-ratio="1:1" aria-pressed="false">1:1</button>
               <button class="cam-ratio-opt" type="button" data-ratio="4:5" aria-pressed="false">4:5</button>
               <button class="cam-ratio-opt" type="button" data-ratio="3:4" aria-pressed="false">3:4</button>
@@ -2040,7 +2038,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
       <div class="cam-drawer cam-drawer-fx" id="camSheetFx" role="region" aria-label="효과와 날짜" hidden>
         <div class="cam-drawer-head">
           <span class="cam-drawer-title">효과 · 날짜 <em>Effects</em></span>
-          <span class="cam-drawer-now" id="camFxSummary">비네트 0% · 그레인 OFF · 타임스탬프 OFF</span>
+          <span class="cam-drawer-now" id="camFxSummary">비네트 0% · 그레인 OFF · OFF</span>
         </div>
         <div class="range-ctl" aria-label="카메라 비네트 조절">
           <div class="range-head">
@@ -2264,7 +2262,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
       </li>
       <li class="faq-item">
         <h3>실시간 카메라 모드는 어떻게 쓰나요?</h3>
-        <p>화면 하단의 <strong>카메라</strong> 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, 화면을 꽉 채우는 <strong>Full</strong>(기본)과 <strong>1:1 · 4:5 · 3:4 · 16:9</strong> 비율, 비네트, 필름 그레인(0~100%), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 톤·효과·날짜는 셔터 바의 버튼으로 접이식 시트를 열어 고르고, 뷰파인더를 한 번 탭하면 바로 닫혀요. 전면·후면 전환과 미니멀 셔터 버튼, 찍은 뒤 <strong>다시 찍기 · 편집기로 열기 · 사진 저장</strong>을 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 <strong>기본 카메라로 촬영</strong> 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요.</p>
+        <p>화면 하단의 <strong>카메라</strong> 탭을 누르면 실시간 흑백 카메라가 열려요. 12가지 톤을 누르면 뷰파인더에 바로 입혀지고, 아이폰 기본 카메라처럼 좌우가 안 잘리는 <strong>4:3</strong> 원본 화각(기본)과 화면을 꽉 채우는 <strong>Full</strong>, <strong>1:1 · 4:5 · 3:4 · 16:9</strong> 비율, 비네트, 필름 그레인(0~100%), 옛날 카메라 타임스탬프를 골라 촬영할 수 있어요. 톤·효과·날짜는 셔터 바의 버튼으로 접이식 시트를 열어 고르고, 뷰파인더를 한 번 탭하면 바로 닫혀요. 전면·후면 전환과 미니멀 셔터 버튼, 찍은 뒤 <strong>다시 찍기 · 편집기로 열기 · 사진 저장</strong>을 지원해요. 카메라 권한이 없거나 앱 안에서 실시간 카메라를 열 수 없을 때는 <strong>기본 카메라로 촬영</strong> 버튼으로 찍은 사진을 그대로 편집 화면에 불러와요.</p>
       </li>
       <li class="faq-item">
         <h3>옛날 카메라 타임스탬프는 어떻게 넣나요?</h3>
@@ -4150,8 +4148,10 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   camVideo.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;';
   document.body.appendChild(camVideo);
 
-  // Full = 뷰파인더 셸을 꽉 채우는 가변 비율(현재 화면 비율 그대로 촬영), 나머지는 고정 비율 중앙 크롭
+  // v9 기본 '4:3' = 카메라 스트림의 원본 프레임 비율 그대로(좌우 크롭 0%, 아이폰 기본 카메라 1x와 같은 최대 화각)
+  // 'full' = 뷰파인더 셸을 꽉 채우는 가변 비율(현재 화면 비율 그대로 촬영), 나머지는 고정 비율 중앙 크롭
   const CAM_RATIO = { '1:1': 1, '4:5': 4 / 5, '3:4': 3 / 4, '16:9': 16 / 9 };
+  const CAM_NATIVE = '4:3'; // 기본 비율 키 — 라벨은 4:3, 실제 모양은 스트림 원본(세로 3:4 / 가로 4:3)
   // 그레인·비네트 값은 편집 탭과 공유하는 state.vignette / state.grain(0~100%)을 그대로 쓴다
   const CAM_PREVIEW_LONG = 480; // 실시간 미리보기 저해상도 캔버스 (긴 변)
   const CAM_ZOOM_MIN = 1;       // 핀치 줌 배율 범위 — 1.0x ~ 4.0x
@@ -4159,7 +4159,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   const CAM_ZOOM_DOUBLE = 2;    // 더블탭 토글 배율 (1.0x ↔ 2.0x)
   let currentView = 'edit';
   const cam = {
-    active: false, ready: false, paused: false, facing: 'environment', ratio: 'full',
+    active: false, ready: false, paused: false, facing: 'environment', ratio: CAM_NATIVE,
     stream: null, raf: 0, lastFrame: 0,
     zoom: 1, pinching: false,                 // 전체 배율(하드웨어 × 디지털)
     hwRange: null, hwValue: null,             // 트랙이 알려준 네이티브 zoom capability / 현재 적용한 하드웨어 배율
@@ -4174,7 +4174,20 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     const sw = camStage.clientWidth || 0, sh = camStage.clientHeight || 0;
     return (sw > 0 && sh > 0) ? sw / sh : 3 / 4;
   }
-  function camAspect() { return cam.ratio === 'full' ? camFullAspect() : (CAM_RATIO[cam.ratio] || 1); }
+  // 카메라 스트림의 실제 프레임 비율 — 세로로 들어오면 3:4(0.75), 가로로 들어오면 4:3(1.333)
+  function camVideoAspect() {
+    const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+    return (vw > 0 && vh > 0) ? vw / vh : 0;
+  }
+  // 4:3 원본 화각 — 메타데이터 전에는 화면 방향으로 어림하고, 준비되면 videoWidth/videoHeight를 그대로 따른다
+  function camNativeAspect() {
+    return camVideoAspect() || (camFullAspect() >= 1 ? 4 / 3 : 3 / 4);
+  }
+  function camAspect() {
+    if (cam.ratio === 'full') return camFullAspect();
+    if (cam.ratio === CAM_NATIVE) return camNativeAspect();
+    return CAM_RATIO[cam.ratio] || 1;
+  }
   function camCrop(vw, vh, ar) {
     let sx, sy, sw, sh;
     if (vw / vh > ar) { sh = vh; sw = vh * ar; sx = (vw - sw) / 2; sy = 0; }
@@ -4183,7 +4196,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
   }
   // 비율 크롭 위에 디지털 줌(중앙 확대)을 얹은 크롭 — 미리보기·셔터 촬영이 같은 함수를 써서 화각이 100% 일치한다
   function camCropZoomed(vw, vh, ar, digital) {
-    const b = camCrop(vw, vh, ar);
+    // 4:3(원본 화각)은 프레임 비율이 그대로라 1px도 자르지 않고 통째로 쓴다 (부동소수 오차 방지)
+    const b = (cam.ratio === CAM_NATIVE && Math.abs(vw / vh - ar) < 0.0005) ? { sx: 0, sy: 0, sw: vw, sh: vh } : camCrop(vw, vh, ar);
     const z = Math.max(1, digital || 1);
     if (z <= 1.0001) return b;
     const sw = b.sw / z, sh = b.sh / z;
@@ -4273,7 +4287,7 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     camFlipLabel.textContent = cam.facing === 'user' ? '후면' : '전면';
     camFlipBtn.setAttribute('aria-label', cam.facing === 'user' ? '후면 카메라로 전환' : '전면 카메라로 전환');
     camRatioChip.textContent = camRatioLabel();
-    camRatioChip.setAttribute('aria-label', '촬영 비율 ' + camRatioLabel() + ' — 눌러서 변경');
+    camRatioChip.setAttribute('aria-label', '촬영 비율 ' + camRatioLabel() + (cam.ratio === CAM_NATIVE ? ' (기본)' : '') + ' — 눌러서 변경');
     const t = TONES.find(x => x.id === state.toneId) || TONES[0];
     camToneChip.textContent = t.ko;
     camToneBadge.setAttribute('aria-label', '현재 톤 ' + t.ko + ' — 눌러서 톤 바꾸기');
@@ -4284,7 +4298,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
 
   function syncCamFxSummary() {
     if (!camFxSummary) return;
-    camFxSummary.textContent = '비네트 ' + state.vignette + '% · 그레인 ' + grainLabel(state.grain) + ' · 타임스탬프 ' + TS_FMT_LABEL[ts.fmt];
+    // v9: 시트 헤더 안에 한 줄로 들어가도록 짧게 — 비네트 · 그레인 · 타임스탬프
+    camFxSummary.textContent = '비네트 ' + state.vignette + '% · 그레인 ' + grainLabel(state.grain) + ' · ' + TS_FMT_LABEL[ts.fmt];
   }
 
   function syncRatioSeg() {
@@ -4341,7 +4356,8 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     hideCamUnavailable();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: cam.facing, width: { ideal: 1920 }, height: { ideal: 1920 } },
+        // v9: 아이폰 기본 카메라 1x와 같은 4:3 센서 화각을 최대 해상도로 요청 (세로 비율을 강제하지 않아 기기 방향 그대로 들어온다)
+        video: { facingMode: cam.facing, width: { ideal: 4096 }, height: { ideal: 3072 } },
         audio: false
       });
       if (!cam.active || currentView !== 'camera') {
@@ -4743,7 +4759,14 @@ body.share-primary .batch-actions #zipBtn { font-size: 12px; min-height: 40px; }
     setCamZoom(CAM_ZOOM_MIN);
   });
 
-  // 셸 크기가 바뀌면(회전·주소창·창 크기) Full 비율 캔버스를 다시 맞춘다
+  // 스트림 프레임 비율이 바뀌면(기기 회전 등) 4:3 원본 화각 캔버스도 바로 다시 맞춘다
+  camVideo.addEventListener('resize', () => {
+    if (currentView !== 'camera') return;
+    fitCamCanvas();
+    if (cam.ready) renderCamFrame();
+  });
+
+  // 셸 크기가 바뀌면(회전·주소창·창 크기) 비율에 맞춘 캔버스를 다시 맞춘다
   if (typeof ResizeObserver === 'function') {
     let camFitPending = 0;
     new ResizeObserver(() => {
